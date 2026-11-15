@@ -1,0 +1,677 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage[no-math]{fontspec}
+\fi
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[pagebackref=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{pdfcomment}
+
+% Hover previews for internal references (no layout change).
+\makeatletter
+\let\CG@origref\ref
+\let\CG@origeqref\eqref
+\newcommand{\CG@gettip}[1]{\@ifundefined{CGTip@#1}{Reference: #1}{\csname CGTip@#1\endcsname}}
+\DeclareRobustCommand{\CGref}[1]{\pdftooltip{\CG@origref{#1}}{\CG@gettip{#1}}}
+\DeclareRobustCommand{\CGeqref}[1]{\pdftooltip{\CG@origeqref{#1}}{\CG@gettip{#1}}}
+% one line per label:
+\expandafter\gdef\csname CGTip@sec:setting\endcsname{Section: Setting, notation and status conventions}
+\expandafter\gdef\csname CGTip@sec:D\endcsname{Section: The function D = G - A}
+\expandafter\gdef\csname CGTip@sec:mu\endcsname{Section: The Moebius function, its mask and its sum written through D}
+\expandafter\gdef\csname CGTip@sec:perm\endcsname{Section: The permutation ensemble on the squarefree mask}
+\expandafter\gdef\csname CGTip@sec:cond\endcsname{Section: The energy ratio at infinity: a conditional theorem and its converse}
+\expandafter\gdef\csname CGTip@sec:local\endcsname{Section: Scale-local energies of the permutation ensemble}
+\expandafter\gdef\csname CGTip@sec:exc\endcsname{Section: Excursions: what the ensemble sees and what it cannot see}
+\expandafter\gdef\csname CGTip@sec:uncond\endcsname{Section: The unconditional scale: short windows}
+\expandafter\gdef\csname CGTip@sec:open\endcsname{Section: What remains open}
+\expandafter\gdef\csname CGTip@app:symbols\endcsname{Appendix: List of symbols}
+\expandafter\gdef\csname CGTip@eq:h\endcsname{Equation: h(u) = log |2 sin(pi u)|}
+\expandafter\gdef\csname CGTip@eq:G\endcsname{Equation: G(s) = integral from 1 to infinity of h(u) u\textasciicircum{}(-s-1) du, Re s > 0}
+\expandafter\gdef\csname CGTip@eq:D\endcsname{Equation: D(s) = G(s) - A(s)}
+\expandafter\gdef\csname CGTip@eq:identity\endcsname{Equation: D(s) = (pi/s) cot(pi s/2) zeta(s) (identity taken from Castor and Pollux I)}
+\expandafter\gdef\csname CGTip@eq:M-Q\endcsname{Equation: M(x) = sum of mu(n) for n <= x; Q(x) = sum of mu(n)\textasciicircum{}2 for n <= x}
+\expandafter\gdef\csname CGTip@eq:a-rho\endcsname{Equation: a\_rho = 1/(rho zeta'(rho)) for a simple nontrivial zero rho}
+\expandafter\gdef\csname CGTip@eq:D1\endcsname{Equation: D(1) = -pi\textasciicircum{}2/2}
+\expandafter\gdef\csname CGTip@eq:Cg\endcsname{Equation: C\_g = log 2 - G(1) = log 2 + pi\textasciicircum{}2/2 - A(1)}
+\expandafter\gdef\csname CGTip@eq:cot-line\endcsname{Equation: cot(pi rho/2) = (1 - i sinh(pi gamma))/cosh(pi gamma) for rho = 1/2 + i gamma; modulus one}
+\expandafter\gdef\csname CGTip@eq:Dprime\endcsname{Equation: D'(rho) = (pi/rho) cot(pi rho/2) zeta'(rho) at a zero rho of zeta}
+\expandafter\gdef\csname CGTip@eq:a-D\endcsname{Equation: a\_rho = pi cot(pi rho/2)/(rho\textasciicircum{}2 D'(rho)); under RH |a\_rho|\textasciicircum{}2 = pi\textasciicircum{}2/(|rho|\textasciicircum{}4 |D'(rho)|\textasciicircum{}2)}
+\expandafter\gdef\csname CGTip@eq:mu-series\endcsname{Equation: sum of mu(n) n\textasciicircum{}(-s) = pi cot(pi s/2)/(s D(s)), Re s > 1}
+\expandafter\gdef\csname CGTip@eq:bohr\endcsname{Equation: mu(n) as a Bohr mean of n\textasciicircum{}(sigma+it) pi cot(pi s/2)/(s D(s))}
+\expandafter\gdef\csname CGTip@eq:perron\endcsname{Equation: M(x) as a Perron integral of pi cot(pi s/2) x\textasciicircum{}s/(s\textasciicircum{}2 D(s))}
+\expandafter\gdef\csname CGTip@eq:mask\endcsname{Equation: sum of mu(n)\textasciicircum{}2 n\textasciicircum{}(-s) = zeta(s)/zeta(2s) = D(s)(1 - tan\textasciicircum{}2(pi s/2))/(4 D(2s))}
+\expandafter\gdef\csname CGTip@eq:neumann\endcsname{Equation: formal Neumann series of 1/D in powers of G/A}
+\expandafter\gdef\csname CGTip@eq:Omega\endcsname{Equation: Omega\_N = sign assignments on the mask with total M(N); cardinality binomial(Q, Q\_+)}
+\expandafter\gdef\csname CGTip@eq:path\endcsname{Equation: permuted path M\_eps(n) = sum of eps\_m over m <= n in the mask}
+\expandafter\gdef\csname CGTip@eq:energy-def\endcsname{Equation: normalized energy E\_eps(N) = N\textasciicircum{}(-2) sum of M\_eps(n)\textasciicircum{}2}
+\expandafter\gdef\csname CGTip@eq:mean-path\endcsname{Equation: mean path E[M\_eps(n)] = Q(n) M(N)/Q}
+\expandafter\gdef\csname CGTip@eq:kappa\endcsname{Equation: off-diagonal covariance kappa\_N = (Q ebar\textasciicircum{}2 - 1)/(Q - 1), ebar = M(N)/Q}
+\expandafter\gdef\csname CGTip@eq:var\endcsname{Equation: Var M\_eps(n) = Q(n)(Q - Q(n))(1 - ebar\textasciicircum{}2)/(Q - 1)}
+\expandafter\gdef\csname CGTip@eq:second-moment\endcsname{Equation: exact second moment of the permuted path}
+\expandafter\gdef\csname CGTip@eq:null\endcsname{Equation: null energy N(N) = 1/pi\textasciicircum{}2 + M(N)\textasciicircum{}2/(3N) + explicit error terms}
+\expandafter\gdef\csname CGTip@eq:energy-M\endcsname{Equation: energy of M as a double sum over zeros, e\textasciicircum{}(i omega u)/(2 + i omega), omega = gamma - gamma'}
+\expandafter\gdef\csname CGTip@eq:S2\endcsname{Equation: S\_2 = sum of |a\_rho|\textasciicircum{}2 = pi\textasciicircum{}2 sum of 1/(|rho|\textasciicircum{}4 |D'(rho)|\textasciicircum{}2)}
+\expandafter\gdef\csname CGTip@eq:ratio\endcsname{Equation: predicted ratio r = (S\_2/2)/(1/pi\textasciicircum{}2 + S\_2/3)}
+\expandafter\gdef\csname CGTip@eq:J-1\endcsname{Equation: J\_(-1)(T) = sum over 0 < gamma <= T of |zeta'(rho)|\textasciicircum{}(-2) << T}
+\expandafter\gdef\csname CGTip@eq:J-1-D\endcsname{Equation: (H3) in D-form: sum over 0 < gamma <= T of 1/(|rho|\textasciicircum{}2 |D'(rho)|\textasciicircum{}2) << T}
+\expandafter\gdef\csname CGTip@eq:phi\endcsname{Equation: phi(y) = e\textasciicircum{}(-y/2) M(e\textasciicircum{}y)}
+\expandafter\gdef\csname CGTip@eq:H4\endcsname{Equation: (H4) uniform mean of phi\textasciicircum{}2 over shifted windows equals S\_2}
+\expandafter\gdef\csname CGTip@eq:ng\endcsname{Equation: Ng's strong weak Mertens: integral of M(x)\textasciicircum{}2/x\textasciicircum{}2 from 1 to X is asymptotic to S\_2 log X}
+\expandafter\gdef\csname CGTip@eq:logavg-E\endcsname{Equation: logarithmic average of the energy of M tends to S\_2/2}
+\expandafter\gdef\csname CGTip@eq:logavg-N\endcsname{Equation: logarithmic average of the null energy tends to 1/pi\textasciicircum{}2 + S\_2/3}
+\expandafter\gdef\csname CGTip@eq:conv-hyp\endcsname{Equation: hypothesis of the converse: integral of M\textasciicircum{}2/x\textasciicircum{}2 up to Y is << (log Y)\textasciicircum{}A}
+\expandafter\gdef\csname CGTip@eq:Ek\endcsname{Equation: scale-local energy E\_k(eps) = <eps, P\_k eps>}
+\expandafter\gdef\csname CGTip@eq:Ek-null\endcsname{Equation: null mean of E\_k = (1 - kappa\_N) tr P\_k + kappa\_N |P\_k 1|\textasciicircum{}2}
+\expandafter\gdef\csname CGTip@eq:Rk\endcsname{Equation: R\_k = E\_k divided by its null mean}
+\expandafter\gdef\csname CGTip@eq:Delta\endcsname{Equation: deviation Delta\_N(n) = M(n) - (Q(n)/Q) M(N)}
+\expandafter\gdef\csname CGTip@eq:Delta-explicit\endcsname{Equation: Delta\_N(n) = sum over rho of a\_rho (n\textasciicircum{}rho - (Q(n)/Q) N\textasciicircum{}rho) + O(1)}
+\expandafter\gdef\csname CGTip@eq:MT\endcsname{Equation: Matomaki-Teravainen: sum of mu over (x, x+H] is O(H (log x)\textasciicircum{}(-1/3+eps)) for H >= x\textasciicircum{}theta, theta > 0.55}
+\expandafter\gdef\csname CGTip@eq:W\endcsname{Equation: window energy W(x,H) = integral over the window of (M(y) - M(x))\textasciicircum{}2 dy}
+\expandafter\gdef\csname CGTip@eq:W-bound\endcsname{Equation: max height << H (log x)\textasciicircum{}(-1/3+eps) and W(x,H) << H\textasciicircum{}3 (log x)\textasciicircum{}(-2/3+2 eps)}
+\expandafter\gdef\csname CGTip@eq:height\endcsname{Equation: an excursion of height eta >= 4 inside the window costs W >= eta\textasciicircum{}3/16}
+\expandafter\gdef\csname CGTip@eq:chain\endcsname{Equation: chaining gives M(X) << X (log X)\textasciicircum{}(-1/3+eps)}
+\expandafter\gdef\csname CGTip@eq:chain-power\endcsname{Equation: a power saving W << H\textasciicircum{}(3-delta) gives M(X) << X\textasciicircum{}(1 - theta delta/3 + eps)}
+\expandafter\gdef\csname CGTip@prop:D-consequences\endcsname{Proposition - Consequences of the identity: D(1) = -pi\textasciicircum{}2/2; the non-real zeros of D are the nontrivial zeros of zeta; |cot(pi rho/2)| = 1 on the critical line; D'(rho) = (pi/rho) cot(pi rho/2) zeta'(rho).}
+\expandafter\gdef\csname CGTip@prop:mu-D\endcsname{Proposition - Moebius through D: Dirichlet series, Bohr mean and Perron integral of M written with pi cot(pi s/2)/(s D(s)).}
+\expandafter\gdef\csname CGTip@prop:mask\endcsname{Proposition - The mask through D: sum of mu(n)\textasciicircum{}2 n\textasciicircum{}(-s) = D(s)(1 - tan\textasciicircum{}2(pi s/2))/(4 D(2s)); the pole at s = 1 has residue 6/pi\textasciicircum{}2.}
+\expandafter\gdef\csname CGTip@rem:neumann\endcsname{Remark - Neumann series: 1/D = -(1/A) sum of (G/A)\textasciicircum{}j where |G| < |A|; region not determined here.}
+\expandafter\gdef\csname CGTip@rem:mult\endcsname{Remark - Multiplicativity: the formulas of this section use the Euler product; permuted sign sequences have none.}
+\expandafter\gdef\csname CGTip@def:ensemble\endcsname{Definition - Permutation ensemble: all sign assignments on the squarefree mask up to N with the same total M(N), uniform probability; permuted path and normalized energy.}
+\expandafter\gdef\csname CGTip@prop:moments\endcsname{Proposition - First two moments of the permuted path: mean Q(n)M(N)/Q, covariance (1-kappa)I + kappa J, variance with finite population correction.}
+\expandafter\gdef\csname CGTip@prop:null\endcsname{Proposition - Null energy: expected normalized energy equals 1/pi\textasciicircum{}2 + M(N)\textasciicircum{}2/(3N) up to explicit error terms.}
+\expandafter\gdef\csname CGTip@exp:recorded\endcsname{Experiment - Recorded data: N = 30 enumeration; energies between 0.01278 and 0.01798 for N from 10\textasciicircum{}4 to 10\textasciicircum{}5; ratio about 0.137; S\_2 estimate 0.029994.}
+\expandafter\gdef\csname CGTip@prop:energy-M\endcsname{Proposition - Energy of M (recorded, conditional): double sum over zeros with kernel e\textasciicircum{}(i omega u)/(2 + i omega).}
+\expandafter\gdef\csname CGTip@hyp:H\endcsname{Hypothesis - (H1) RH; (H2) simple zeros; (H3) J\_(-1)(T) << T; (H4) uniform mean of phi\textasciicircum{}2 over shifted windows.}
+\expandafter\gdef\csname CGTip@thm:cond\endcsname{Theorem - Energy ratio at infinity: under (H1)-(H4) the logarithmic averages of the energy of M and of the null energy converge to S\_2/2 and to 1/pi\textasciicircum{}2 + S\_2/3; their ratio converges to r.}
+\expandafter\gdef\csname CGTip@prop:converse\endcsname{Proposition - Converse: if the integral of M\textasciicircum{}2/x\textasciicircum{}2 up to Y is << (log Y)\textasciicircum{}A for some A, then zeta has no zeros with Re s > 1/2.}
+\expandafter\gdef\csname CGTip@cor:bounded\endcsname{Corollary - If the normalized energy of M is bounded in N, then RH holds.}
+\expandafter\gdef\csname CGTip@warn:pointwise\endcsname{Warning - The measured 0.137 is a pointwise ratio over a finite range; the theorem controls logarithmic averages; the pointwise ratio oscillates by the cross terms.}
+\expandafter\gdef\csname CGTip@prop:local\endcsname{Proposition - Scale-local energies: for any orthogonal decomposition, the null mean of <eps, P\_k eps> is (1 - kappa\_N) tr P\_k + kappa\_N |P\_k 1|\textasciicircum{}2.}
+\expandafter\gdef\csname CGTip@rem:rank\endcsname{Remark - Rank: the null covariance is identity plus rank one; it has no line spectrum, while the energy of M has the line spectrum of the differences gamma - gamma'.}
+\expandafter\gdef\csname CGTip@def:Delta\endcsname{Definition - Deviation from the null mean path: Delta\_N(n) = M(n) - (Q(n)/Q) M(N).}
+\expandafter\gdef\csname CGTip@prop:Delta\endcsname{Proposition - Explicit form of the deviation (conditional): Delta\_N(n) = sum over rho of a\_rho (n\textasciicircum{}rho - (Q(n)/Q) N\textasciicircum{}rho) + O(1), with a\_rho written through D'.}
+\expandafter\gdef\csname CGTip@rem:blind\endcsname{Remark - What the ensemble sees: only the mask and M(N); the phases N\textasciicircum{}(i gamma) enter through the single number M(N).}
+\expandafter\gdef\csname CGTip@rem:horizon\endcsname{Remark - Open: confront the truncated deviation with the horizon thresholds of the excursion skeleton manuscript.}
+\expandafter\gdef\csname CGTip@prop:MT-window\endcsname{Proposition - Short windows (unconditional): maximal height << H (log x)\textasciicircum{}(-1/3+eps) and window energy << H\textasciicircum{}3 (log x)\textasciicircum{}(-2/3+2 eps), for H >= x\textasciicircum{}theta, theta > 0.55.}
+\expandafter\gdef\csname CGTip@rem:chain\endcsname{Remark - Chaining: blocks of length X\textasciicircum{}theta give M(X) << X (log X)\textasciicircum{}(-1/3+eps), weaker than the classical zero-free-region bound.}
+\expandafter\gdef\csname CGTip@prop:power\endcsname{Proposition - Power saving: if W(x,H) << H\textasciicircum{}(3-delta) for H = x\textasciicircum{}theta, then M(X) << X\textasciicircum{}(1 - theta delta/3 + eps).}
+\expandafter\gdef\csname CGTip@rem:chowla\endcsname{Remark - The energy deficit is a weighted aggregate of two-point correlations of mu; what is missing is uniformity in the shift up to N.}
+\makeatother
+
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 1},
+  linkbordercolor={1 0 0},
+  citebordercolor={0 0.3 1},
+  urlbordercolor={0 0.6 0.6},
+  filebordercolor={0 0.6 0.6},
+  linktoc=all,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdfstartview=FitH,
+  pdftitle={The Catalan permutation ensemble of the Moebius sum written through G-A},
+  pdfauthor={V. Casa\~na-Giner},
+  pdfsubject={Moebius sum, permutation ensemble, energy deficit, log-sine functions G and A},
+  pdfkeywords={Moebius function, Mertens function, log-sine, Riemann zeta function, permutation ensemble, energy}
+}
+% Back-references in the bibliography.
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{%
+  \ifcase #1 %
+    \relax
+  \or
+    \ (Cited on p.~#2.)%
+  \else
+    \ (Cited on pp.~#2.)%
+  \fi}
+
+% In \cite[note]{key} the note (e.g. a section number) is linked too.
+\makeatletter
+\let\CG@origcite\cite
+\renewcommand*{\cite}[2][]{\def\CG@citekey{#2}%
+  \ifx\relax#1\relax\CG@origcite{#2}\else\CG@origcite[#1]{#2}\fi}
+\def\@cite#1#2{{\@citestyle[\citeform{#1}\if@tempswa, \hyper@link{cite}{cite.\CG@citekey}{#2}\fi]}}
+\makeatother
+
+\geometry{margin=1in}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{3}
+\setlength{\emergencystretch}{1.5em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{experiment}[theorem]{Experiment}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{warning}[theorem]{Warning}
+
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Rez}{\operatorname{Re}}
+\newcommand{\Imz}{\operatorname{Im}}
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Res}{\operatorname{Res}}
+
+\title{The Catalan permutation ensemble of the M\"obius sum written through $G-A$}
+\author{V\'ictor Casa\~na-Giner}
+\email{vcasana1@alumno.uned.es}
+
+\begin{document}
+
+\begin{abstract}
+Let $h(u)=\log|2\sin\pi u|$, let $G(s)=\int_1^\infty h(u)u^{-s-1}\dd u$ and let $A$ be the auxiliary function of \emph{Castor and Pollux~I}, so that $D=G-A$ satisfies $D(s)=\frac{\pi}{s}\cot\frac{\pi s}{2}\,\zeta(s)$. This note rewrites the M\"obius function, the squarefree mask and the M\"obius sum $M(x)$ through $D$, and then studies the ensemble of all rearrangements of the signs of $\mu$ on the squarefree mask up to $N$ with the same total $M(N)$. The ensemble has an exact mean path $Q(n)M(N)/Q$, an exact covariance of the form identity plus rank one, and a null energy $\pi^{-2}+M(N)^2/(3N)$ up to explicit error terms. The energy of $M$ itself is $12$--$16\,\%$ of the null energy over $N\in[10^4,10^5]$. We prove that, under the Riemann Hypothesis, simple zeros and the Gonek--Hejhal bound $J_{-1}(T)\ll T$ (written as a bound on $|D'|$ at the zeros of $D$), the ratio of logarithmic averages converges to $(S_2/2)/(\pi^{-2}+S_2/3)$ with $S_2=\pi^2\sum_\rho|\rho|^{-4}|D'(\rho)|^{-2}$; and, conversely, that bounded normalized energy of $M$ already implies the Riemann Hypothesis. The only unconditional statements at infinity live on short windows and follow from the Matom\"aki--Ter\"av\"ainen theorem.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Setting, notation and status conventions}\label{sec:setting}
+
+Throughout,
+\begin{equation}\label{eq:h}
+h(u)=\log\bigl|2\sin\pi u\bigr|,\qquad u\in\mathbb{R}\setminus\mathbb{Z},
+\end{equation}
+\begin{equation}\label{eq:G}
+G(s)=\int_1^\infty h(u)\,u^{-s-1}\dd u,\qquad \Rez s>0,
+\end{equation}
+and $A(s)$ is the auxiliary function of \emph{Castor and Pollux~I} \cite{CasanaCastorPollux2026}. We write
+\begin{equation}\label{eq:D}
+D(s)=G(s)-A(s).
+\end{equation}
+The identity
+\begin{equation}\label{eq:identity}
+D(s)=\frac{\pi}{s}\cot\frac{\pi s}{2}\,\zeta(s)
+\end{equation}
+is taken from \cite{CasanaCastorPollux2026} and is used here as given; it also provides the meromorphic continuation of $D$ to the whole plane.
+
+For $x\ge1$,
+\begin{equation}\label{eq:M-Q}
+M(x)=\sum_{n\le x}\mu(n),\qquad Q(x)=\sum_{n\le x}\mu(n)^2 ,
+\end{equation}
+so that $Q(x)$ counts the squarefree integers up to $x$. The nontrivial zeros of $\zeta$ are written $\rho=\beta+i\gamma$, and for a simple zero
+\begin{equation}\label{eq:a-rho}
+a_\rho=\frac{1}{\rho\,\zeta'(\rho)} .
+\end{equation}
+The letter $\gamma$ is used only for imaginary parts of zeros; Euler's constant does not appear.
+
+\emph{Status conventions.} Statements proved in this note carry a proof. Statements taken from the author's earlier notes on the Catalan line and from \cite{CasanaCastorPollux2026,CasanaLogSine2026} are marked \emph{recorded} and are not re-derived here. Statements from the literature are cited with their hypotheses. Conditional statements list their hypotheses by name.
+
+\section{The function $D=G-A$}\label{sec:D}
+
+\begin{proposition}\label{prop:D-consequences}
+Assume \CGeqref{eq:identity}. Then:
+\begin{itemize}[leftmargin=2em]
+\item[(a)] $D$ is regular at $s=1$ and
+\begin{equation}\label{eq:D1}
+D(1)=-\frac{\pi^2}{2}.
+\end{equation}
+\item[(b)] The zeros of $D$ off the real axis are exactly the nontrivial zeros of $\zeta$, with the same multiplicities. $D(2s)$ has a simple pole at $s=1$ with residue $\zeta(2)/2=\pi^2/12$.
+\item[(c)] For $\rho=\tfrac12+i\gamma$,
+\begin{equation}\label{eq:cot-line}
+\cot\frac{\pi\rho}{2}=\frac{1-i\sinh(\pi\gamma)}{\cosh(\pi\gamma)},\qquad \Bigl|\cot\frac{\pi\rho}{2}\Bigr|=1 .
+\end{equation}
+\item[(d)] At every nontrivial zero $\rho$ of $\zeta$,
+\begin{equation}\label{eq:Dprime}
+D'(\rho)=\frac{\pi}{\rho}\cot\frac{\pi\rho}{2}\,\zeta'(\rho),
+\end{equation}
+hence, for a simple zero,
+\begin{equation}\label{eq:a-D}
+a_\rho=\frac{\pi\cot(\pi\rho/2)}{\rho^{2}\,D'(\rho)},\qquad\text{and under RH}\quad |a_\rho|^2=\frac{\pi^2}{|\rho|^{4}\,|D'(\rho)|^{2}} .
+\end{equation}
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) Near $s=1$, $\zeta(s)=(s-1)^{-1}+O(1)$ and $\cot\frac{\pi s}{2}=-\tan\frac{\pi(s-1)}{2}=-\frac{\pi}{2}(s-1)+O((s-1)^3)$. The product in \CGeqref{eq:identity} tends to $\pi\cdot(-\frac{\pi}{2})=-\pi^2/2$.
+
+(b) $\cot(\pi s/2)$ has no zeros and no poles off the real axis, and $1/s$ has none either; so off the real axis $D$ and $\zeta$ have the same zeros with the same multiplicities, and the zeros of $\zeta$ off the real axis are its nontrivial zeros. Near $s=1$, $\cot(\pi s)=(\pi(s-1))^{-1}+O(s-1)$, so $D(2s)=\frac{\pi}{2s}\cot(\pi s)\,\zeta(2s)=\frac{\zeta(2)}{2(s-1)}+O(1)$.
+
+(c) With $\cot(iy)=-i\coth y$ and the addition formula for the cotangent,
+$\cot(\tfrac{\pi}{4}+iy)=\frac{-i\coth y-1}{1-i\coth y}=\frac{1-2i\sinh y\cosh y}{\cosh 2y}$,
+and $y=\pi\gamma/2$ gives \CGeqref{eq:cot-line}. The squared modulus is $(1+\sinh^2\pi\gamma)/\cosh^2\pi\gamma=1$.
+
+(d) Differentiate \CGeqref{eq:identity} and use $\zeta(\rho)=0$. Then \CGeqref{eq:a-D} follows from \CGeqref{eq:a-rho}, and the modulus from (c).
+\end{proof}
+
+The constant $C_g$ of \cite{CasanaLogSine2026} is (recorded) $C_g=\log2-G(1)=0.7437948618\ldots$; by \CGeqref{eq:D1},
+\begin{equation}\label{eq:Cg}
+C_g=\log 2-G(1)=\log 2+\frac{\pi^2}{2}-A(1).
+\end{equation}
+The term $\pi^2/2=3\zeta(2)$ is the same $\zeta(2)$ that fixes the density $6/\pi^2$ of the mask and the constant $1/\pi^2$ of the null energy below. $C_g$ does not enter any quantity attached to the zeros of $D$.
+
+\section{The M\"obius function, its mask and its sum written through $D$}\label{sec:mu}
+
+\begin{proposition}\label{prop:mu-D}
+Assume \CGeqref{eq:identity}. For $\sigma=\Rez s>1$,
+\begin{equation}\label{eq:mu-series}
+\sum_{n\ge1}\frac{\mu(n)}{n^{s}}=\frac{\pi\cot(\pi s/2)}{s\,D(s)} .
+\end{equation}
+For every $n\ge1$ and every fixed $\sigma>1$,
+\begin{equation}\label{eq:bohr}
+\mu(n)=\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}\frac{\pi\cot(\pi s/2)}{s\,D(s)}\,n^{\sigma+it}\dd t,\qquad s=\sigma+it .
+\end{equation}
+For $x>1$ not an integer and $c>1$,
+\begin{equation}\label{eq:perron}
+M(x)=\frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}\frac{\pi\cot(\pi s/2)}{s^{2}\,D(s)}\,x^{s}\dd s .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $\sigma>1$ the series $\sum\mu(n)n^{-s}$ converges absolutely to $1/\zeta(s)$ (classical, \cite[\S1.1]{TitchmarshHB1986}); substitute \CGeqref{eq:identity}. The Bohr mean \CGeqref{eq:bohr} follows by termwise integration, which is allowed by uniform convergence on the vertical line, since $\frac{1}{2T}\int_{-T}^{T}(n/m)^{it}\dd t\to\delta_{mn}$. Perron's formula $M(x)=\frac{1}{2\pi i}\int_{(c)}x^{s}\,(s\zeta(s))^{-1}\dd s$ is classical (\cite[Lemma 3.12]{TitchmarshHB1986} applied to $1/\zeta$); substitute \CGeqref{eq:identity} once more.
+\end{proof}
+
+\begin{proposition}\label{prop:mask}
+Assume \CGeqref{eq:identity}. For $\sigma>1$,
+\begin{equation}\label{eq:mask}
+\sum_{n\ge1}\frac{\mu(n)^2}{n^{s}}=\frac{\zeta(s)}{\zeta(2s)}=\frac{D(s)\bigl(1-\tan^{2}(\pi s/2)\bigr)}{4\,D(2s)} .
+\end{equation}
+The right-hand side has a simple pole at $s=1$ with residue $6/\pi^2$; the pole comes from the double pole of $\tan^2(\pi s/2)$ against the simple pole of $D(2s)$.
+\end{proposition}
+
+\begin{proof}
+The identity $\sum\mu(n)^2n^{-s}=\zeta(s)/\zeta(2s)$ is classical. From \CGeqref{eq:identity}, $\zeta(s)=sD(s)/(\pi\cot(\pi s/2))$ and $\zeta(2s)=2sD(2s)/(\pi\cot(\pi s))$, so the quotient is $\frac{D(s)}{2D(2s)}\cdot\frac{\cot(\pi s)}{\cot(\pi s/2)}$. The duplication formula $\cot(\pi s)=\frac{\cot^2(\pi s/2)-1}{2\cot(\pi s/2)}$ gives $\frac{\cot(\pi s)}{\cot(\pi s/2)}=\frac{1-\tan^2(\pi s/2)}{2}$, which is \CGeqref{eq:mask}. Near $s=1$: $\tan\frac{\pi s}{2}=-\frac{2}{\pi(s-1)}+O(s-1)$, so $1-\tan^2(\pi s/2)=-\frac{4}{\pi^2(s-1)^2}+O(1)$; with \CGeqref{eq:D1} and Proposition~\CGref{prop:D-consequences}(b),
+$\frac{D(s)(1-\tan^2(\pi s/2))}{4D(2s)}=\frac{(-\pi^2/2)\cdot(-4/(\pi^2(s-1)^2))}{4\cdot\zeta(2)/(2(s-1))}(1+O(s-1))=\frac{1}{\zeta(2)(s-1)}+O(1)$,
+and $1/\zeta(2)=6/\pi^2$.
+\end{proof}
+
+\begin{remark}\label{rem:neumann}
+Wherever $|G(s)|<|A(s)|$ one has the formal expansion
+\begin{equation}\label{eq:neumann}
+\frac{1}{D(s)}=-\frac{1}{A(s)}\sum_{j\ge0}\Bigl(\frac{G(s)}{A(s)}\Bigr)^{j},
+\end{equation}
+and $G^{j}$ is the transform \CGeqref{eq:G} of the $j$-fold multiplicative convolution of $h\,\mathbf 1_{(1,\infty)}$ with respect to $\dd u/u$. The region where $|G|<|A|$ holds on a vertical line with $\sigma>1$ is not determined in this note, and $A$ for $\sigma>1$ is the continuation given by \CGeqref{eq:identity}.
+\end{remark}
+
+\begin{remark}\label{rem:mult}
+All three formulas of Proposition~\CGref{prop:mu-D} and the formula \CGeqref{eq:mask} rest on the multiplicativity of $\mu$ and $\mu^2$. The rearranged sign sequences of Section~\CGref{sec:perm} are not multiplicative, their Dirichlet series have no Euler product and no expression through $D$; this is the reason why the ensemble below sees $D$ only through two numbers.
+\end{remark}
+
+\section{The permutation ensemble on the squarefree mask}\label{sec:perm}
+
+\begin{definition}\label{def:ensemble}
+Fix $N\ge2$. The \emph{mask} is $\mathcal M_N=\{n\le N:\mu(n)\ne0\}$, with $Q=|\mathcal M_N|=Q(N)$, and $Q_\pm=\#\{n\in\mathcal M_N:\mu(n)=\pm1\}$, so that $Q_++Q_-=Q$ and $Q_+-Q_-=M(N)$. The \emph{permutation ensemble} is
+\begin{equation}\label{eq:Omega}
+\Omega_N=\Bigl\{\varepsilon:\mathcal M_N\to\{-1,+1\}:\ \sum_{m\in\mathcal M_N}\varepsilon_m=M(N)\Bigr\},\qquad |\Omega_N|=\binom{Q}{Q_+},
+\end{equation}
+with the uniform probability $\mathbb P$; $\Ex$ and $\Var$ refer to it. Its elements are exactly the rearrangements of the signs of $\mu$ on the mask. For $\varepsilon\in\Omega_N$ the \emph{permuted path} and the \emph{normalized energy} are
+\begin{equation}\label{eq:path}
+M_\varepsilon(n)=\sum_{m\le n,\ m\in\mathcal M_N}\varepsilon_m\qquad(1\le n\le N),
+\end{equation}
+\begin{equation}\label{eq:energy-def}
+\mathcal E_\varepsilon(N)=\frac{1}{N^{2}}\sum_{n\le N}M_\varepsilon(n)^{2},\qquad \mathcal E(N)=\mathcal E_{\mu|_{\mathcal M_N}}(N)=\frac{1}{N^{2}}\sum_{n\le N}M(n)^{2}.
+\end{equation}
+Each $M_\varepsilon$ is a lattice path with steps $\pm1$ on the mask and $0$ off it; between consecutive returns to zero it decomposes into Dyck-type excursions, which is the origin of the name \emph{Catalan} for this ensemble in the author's notes.
+\end{definition}
+
+\begin{proposition}\label{prop:moments}
+Let $\bar\varepsilon=M(N)/Q$. For $1\le n\le N$ and $m\ne m'$ in $\mathcal M_N$,
+\begin{equation}\label{eq:mean-path}
+\Ex\,M_\varepsilon(n)=\frac{Q(n)}{Q}\,M(N),
+\end{equation}
+\begin{equation}\label{eq:kappa}
+\Ex\,\varepsilon_m=\bar\varepsilon,\qquad \Ex\,\varepsilon_m\varepsilon_{m'}=\kappa_N:=\frac{Q\bar\varepsilon^{\,2}-1}{Q-1},\qquad \Ex\,[\varepsilon\varepsilon^{\mathsf T}]=(1-\kappa_N)I+\kappa_N J,
+\end{equation}
+where $I$ is the identity and $J$ the all-ones matrix on $\mathbb R^{\mathcal M_N}$;
+\begin{equation}\label{eq:var}
+\Var\,M_\varepsilon(n)=\frac{Q(n)\,(Q-Q(n))}{Q-1}\,(1-\bar\varepsilon^{\,2}),
+\end{equation}
+\begin{equation}\label{eq:second-moment}
+\Ex\,M_\varepsilon(n)^{2}=\frac{Q(n)^2}{Q^2}M(N)^2+\frac{Q(n)\,(Q-Q(n))}{Q-1}\,(1-\bar\varepsilon^{\,2}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Under $\mathbb P$ the vector $\varepsilon$ is a uniformly random arrangement of $Q_+$ plus signs and $Q_-$ minus signs, so every $\varepsilon_m$ has the same law, with mean $(Q_+-Q_-)/Q=\bar\varepsilon$; summing over the $Q(n)$ positions $m\le n$ gives \CGeqref{eq:mean-path}. For $m\ne m'$, $\sum_{m\ne m'}\varepsilon_m\varepsilon_{m'}=(\sum_m\varepsilon_m)^2-\sum_m\varepsilon_m^2=M(N)^2-Q$ identically on $\Omega_N$, and by exchangeability each of the $Q(Q-1)$ ordered pairs has the same expectation, which is $(M(N)^2-Q)/(Q(Q-1))=\kappa_N$; the diagonal entries are $\Ex\varepsilon_m^2=1$. This is \CGeqref{eq:kappa}. Then $M_\varepsilon(n)$ is a sum of $Q(n)$ draws without replacement from a population of size $Q$ with values $\pm1$, mean $\bar\varepsilon$ and variance $1-\bar\varepsilon^{\,2}$; the variance of such a sum is $Q(n)(1-\bar\varepsilon^{\,2})\frac{Q-Q(n)}{Q-1}$, which is \CGeqref{eq:var}, and \CGeqref{eq:second-moment} is mean squared plus variance.
+\end{proof}
+
+\begin{proposition}\label{prop:null}
+Let $\mathcal N(N)=\Ex\,\mathcal E_\varepsilon(N)$. Then
+\begin{equation}\label{eq:null}
+\mathcal N(N)=\frac{1}{\pi^{2}}+\frac{M(N)^{2}}{3N}+O\!\Bigl(N^{-1/2}\Bigr)+O\!\Bigl(\frac{M(N)^2}{N^{3/2}}\Bigr)+O\!\Bigl(\frac{M(N)^2}{N^{2}}\Bigr).
+\end{equation}
+In particular $\mathcal N(N)=\pi^{-2}+M(N)^2/(3N)+o(1)$, since $M(N)=o(N)$ (prime number theorem).
+\end{proposition}
+
+\begin{proof}
+Write $c=6/\pi^2$ and use the classical $Q(x)=cx+O(\sqrt x)$. Sum \CGeqref{eq:second-moment} over $n\le N$ and divide by $N^2$. First term: $\sum_{n\le N}Q(n)^2=c^2N^3/3+O(N^{5/2})$ and $Q^2=c^2N^2+O(N^{3/2})$, so
+$N^{-2}\frac{M(N)^2}{Q^2}\sum_{n\le N}Q(n)^2=\frac{M(N)^2}{3N}\bigl(1+O(N^{-1/2})\bigr)$.
+Second term: $\sum_{n\le N}Q(n)(Q-Q(n))=Q\sum_{n\le N}Q(n)-\sum_{n\le N}Q(n)^2=cN\cdot\frac{cN^2}{2}-\frac{c^2N^3}{3}+O(N^{5/2})=\frac{c^2N^3}{6}+O(N^{5/2})$, and dividing by $N^2(Q-1)=cN^3(1+O(N^{-1/2}))$ gives $\frac{c}{6}(1+O(N^{-1/2}))=\pi^{-2}+O(N^{-1/2})$; the factor $1-\bar\varepsilon^{\,2}$ contributes $O(\bar\varepsilon^{\,2})=O(M(N)^2/N^2)$.
+\end{proof}
+
+The two constants of \CGeqref{eq:null} were recorded in the author's notes with the continuum computations $\frac{6}{\pi^2}\int_0^1t(1-t)\dd t=\pi^{-2}$ and $M(N)^2\int_0^1t^2\dd t=M(N)^2/3$, and \CGeqref{eq:null} reproduces the measured null means at $N=10^4$ and $10^5$ to five digits (recorded).
+
+\begin{experiment}\label{exp:recorded}
+(Recorded from the author's notes; no computation is redone here.)
+At $N=30$ the ensemble has $\binom{19}{8}=75582$ elements; the mean path is exactly $Q(n)M(30)/Q$ and is never a lattice path. The true path $M$ attains the minimum of $\max_n|M_\varepsilon(n)|$ over $\Omega_{30}$, but this minimum is forced by $|M(30)|=3$ and is shared by $29.49\,\%$ of the ensemble; for every cutoff $N$ tested between $10^4$ and $10^5$, $M$ is no longer minimax.
+For $N\in[10^4,10^5]$ the normalized energy $\mathcal E(N)$ of \CGeqref{eq:energy-def} ranges over $[0.01278,\,0.01798]$, while the ratio $\mathcal E(N)/\mathcal N(N)$ stays between $0.12$ and $0.16$, about $0.137$. The logarithmic-slope estimator $\widehat S_2(A,B)=\frac{1}{\log(B/A)}\sum_{A<n\le B}M(n)^2/n^2$ gives $\widehat S_2(10^4,10^5)=0.029994$; the cumulative estimator from $n=1$ converges too slowly ($0.192$ at $10^5$).
+\end{experiment}
+
+\begin{proposition}\label{prop:energy-M}
+(Recorded; formal and conditional.) Under RH, simple zeros, and convergence of the sums below, with $u=\log N$ and $\omega=\gamma-\gamma'$,
+\begin{equation}\label{eq:energy-M}
+\mathcal E(N)=\sum_{\rho,\rho'}\frac{a_\rho\,\overline{a_{\rho'}}}{2+i\omega}\,e^{i\omega u}+o(1),
+\end{equation}
+the sum running over pairs of nontrivial zeros. It is obtained by inserting the explicit formula $M(x)=\sum_\rho a_\rho x^\rho+O(1)$ (\cite[\S14.27]{TitchmarshHB1986}, \cite[\S2]{OdlyzkoTeRiele1985}, with the hypotheses stated there) into $\mathcal E(N)=N^{-2}\int_1^{N+1}M(x)^2\dd x$ and using $N^{-2}\int_1^N x^{\rho+\bar\rho'}\dd x=N^{i\omega}/(2+i\omega)$ when $\beta=\beta'=\tfrac12$.
+\end{proposition}
+
+The diagonal $\omega=0$ of \CGeqref{eq:energy-M} is governed by
+\begin{equation}\label{eq:S2}
+S_2=\sum_{\rho}|a_\rho|^{2}=\sum_{\rho}\frac{1}{|\rho|^{2}\,|\zeta'(\rho)|^{2}}=\pi^{2}\sum_{\rho}\frac{1}{|\rho|^{4}\,|D'(\rho)|^{2}}\qquad(\text{under RH, by }\CGeqref{eq:a-D}),
+\end{equation}
+and the diagonal of the null \CGeqref{eq:null} by $\pi^{-2}+S_2/3$, because $M(N)^2/N=|\sum_\rho a_\rho N^{i\gamma}|^2$ has diagonal $S_2$. Their quotient is the predicted ratio
+\begin{equation}\label{eq:ratio}
+\mathsf r=\frac{S_2/2}{\pi^{-2}+S_2/3}.
+\end{equation}
+With $\widehat S_2=0.029994$ from Experiment~\CGref{exp:recorded}, $\mathsf r\approx0.135$, against the measured $0.137$ (recorded). The deficit of the true path with respect to the ensemble is therefore not a new phenomenon: on the diagonal it is forced by \CGeqref{eq:null} and \CGeqref{eq:energy-M} with no free parameter. Everything that is not forced lives at $\omega\ne0$.
+
+\section{The energy ratio at infinity: a conditional theorem and its converse}\label{sec:cond}
+
+\begin{hypothesis}\label{hyp:H}
+\begin{itemize}[leftmargin=2em]
+\item[(H1)] The Riemann Hypothesis: every nontrivial zero has $\beta=\tfrac12$.
+\item[(H2)] All nontrivial zeros are simple.
+\item[(H3)] The Gonek--Hejhal bound in the case $k=1$ (\cite{Gonek1989}, \cite[Introduction]{Ng2004}):
+\begin{equation}\label{eq:J-1}
+J_{-1}(T)=\sum_{0<\gamma\le T}\frac{1}{|\zeta'(\rho)|^{2}}\ll T .
+\end{equation}
+By \CGeqref{eq:Dprime} and \CGeqref{eq:cot-line}, under (H1) this is the same as
+\begin{equation}\label{eq:J-1-D}
+\sum_{0<\gamma\le T}\frac{1}{|\rho|^{2}\,|D'(\rho)|^{2}}\ll T .
+\end{equation}
+\item[(H4)] Let
+\begin{equation}\label{eq:phi}
+\varphi(y)=e^{-y/2}M(e^{y}),\qquad y\ge0,\qquad \varphi(y)=0\ \ (y<0).
+\end{equation}
+For every compact $K\subset\mathbb R$ and every fixed $U\ge0$,
+\begin{equation}\label{eq:H4}
+\lim_{L\to\infty}\ \sup_{\eta\in K}\ \Bigl|\frac{1}{L}\int_{U}^{U+L}\varphi(u+\eta)^{2}\dd u-S_2\Bigr|=0 .
+\end{equation}
+\end{itemize}
+\end{hypothesis}
+
+Under (H1)--(H3), Ng \cite{Ng2004} proves that $\varphi$ has a limiting distribution and a strong form of the weak Mertens conjecture,
+\begin{equation}\label{eq:ng}
+\int_1^{X}\frac{M(x)^{2}}{x^{2}}\dd x\sim S_2\log X\qquad(X\to\infty),
+\end{equation}
+which is \CGeqref{eq:H4} at $\eta=0$ (statement as in \cite{Ng2004}; hypotheses as there). The uniformity in bounded shifts $\eta$ required in (H4) is the form of Ng's almost periodicity needed below; it is listed as a hypothesis and not re-derived here. Under (H3), partial summation in \CGeqref{eq:J-1} shows that $S_2$ in \CGeqref{eq:S2} converges.
+
+\begin{theorem}\label{thm:cond}
+Assume (H1)--(H4). Then for every fixed $U\ge0$,
+\begin{equation}\label{eq:logavg-E}
+\lim_{L\to\infty}\frac{1}{L}\int_{U}^{U+L}\mathcal E(e^{u})\dd u=\frac{S_2}{2},
+\end{equation}
+\begin{equation}\label{eq:logavg-N}
+\lim_{L\to\infty}\frac{1}{L}\int_{U}^{U+L}\mathcal N(e^{u})\dd u=\frac{1}{\pi^{2}}+\frac{S_2}{3},
+\end{equation}
+and consequently the ratio of the two logarithmic averages tends to $\mathsf r$ of \CGeqref{eq:ratio}. Here $\mathcal E(e^u)$ and $\mathcal N(e^u)$ are evaluated at $N=\lfloor e^u\rfloor$.
+\end{theorem}
+
+\begin{proof}
+Write $N=\lfloor e^u\rfloor$. Since $M$ is constant on $[n,n+1)$, $\sum_{n\le N}M(n)^2=\int_1^{N+1}M(x)^2\dd x$, and replacing $N+1$ by $e^u$ changes $\mathcal E$ by $O(M(N)^2/N^2)=O(N^{-1})$. With $x=e^u t$,
+\[
+\mathcal E(e^{u})=\frac{1}{e^{2u}}\int_1^{e^u}M(x)^2\dd x+O(e^{-u})=\int_{e^{-u}}^{1}t\,\varphi(u+\log t)^2\dd t+O(e^{-u}),
+\]
+using $M(e^ut)^2=e^{u}t\,\varphi(u+\log t)^2$. Averaging over $u\in[U,U+L]$ and exchanging the order of integration,
+\[
+\frac1L\int_U^{U+L}\mathcal E(e^u)\dd u=\int_0^1 t\Bigl[\frac1L\int_U^{U+L}\varphi(u+\log t)^2\dd u\Bigr]\dd t+O(L^{-1}) ,
+\]
+where $\varphi=0$ on the negative axis takes care of $t<e^{-u}$. For $t\in[\delta,1]$ the shift $\log t$ lies in the compact $[\log\delta,0]$, and (H4) gives the inner bracket $\to S_2$ uniformly. For $t\in(0,\delta)$ the bracket is bounded: by \CGeqref{eq:ng} the integral $\int_a^{a+L}\varphi^2\le\int_1^{e^{a+L}}M^2x^{-2}\dd x\ll a+L$ for $a\ge0$ (and the part on the negative axis is zero), so the bracket is $\ll(U+L)/L\ll1$ for $L\ge U$. Hence the contribution of $(0,\delta)$ is $O(\delta^2)$ uniformly in $L$. Letting $L\to\infty$ and then $\delta\to0$ gives \CGeqref{eq:logavg-E}, since $\int_0^1 t\,S_2\dd t=S_2/2$.
+
+For \CGeqref{eq:logavg-N}, insert \CGeqref{eq:null}: the constant gives $\pi^{-2}$; the term $M(N)^2/(3N)=\varphi(\log N)^2/3$ differs from $\varphi(u)^2/3$ by $O(\varphi(u)^2/N)$ after the change $N\to e^u$ (the step function $M$ is constant on $[N,N+1)$ and $e^{-\log N}-e^{-u}=O(N^{-2})$), and $\frac1L\int_U^{U+L}\varphi(u)^2\dd u\to S_2$ by (H4) at $\eta=0$; the error terms of \CGeqref{eq:null} are $O(N^{-1/2})+O(N^{-1/2}\varphi^2)+O(N^{-1}\varphi^2)$, whose logarithmic averages tend to zero because $\sup_{N\ge N_0}N^{-1/2}\to0$ and the average of $\varphi^2$ is bounded.
+\end{proof}
+
+\begin{proposition}\label{prop:converse}
+Suppose that for some $A\ge0$
+\begin{equation}\label{eq:conv-hyp}
+\int_1^{Y}\frac{M(x)^{2}}{x^{2}}\dd x\ll(\log Y)^{A}\qquad(Y\ge2).
+\end{equation}
+Then $\zeta(s)\ne0$ for $\Rez s>\tfrac12$, i.e.\ (H1) holds.
+\end{proposition}
+
+\begin{proof}
+For $\sigma>1$ one has $\frac{1}{s\zeta(s)}=\int_1^\infty M(x)x^{-s-1}\dd x$ (partial summation of \CGeqref{eq:mu-series}, classical). Split $[1,\infty)$ into $[X,2X]$, $X=2^j$. By Cauchy--Schwarz and \CGeqref{eq:conv-hyp},
+\[
+\Bigl|\int_X^{2X}M(x)x^{-s-1}\dd x\Bigr|\le\Bigl(\int_X^{2X}\frac{M(x)^2}{x^2}\dd x\Bigr)^{1/2}\Bigl(\int_X^{2X}x^{-2\sigma}\dd x\Bigr)^{1/2}\ll(\log 2X)^{A/2}X^{\frac12-\sigma}.
+\]
+The sum over $j$ converges uniformly on compact subsets of $\{\sigma>\tfrac12\}$, so the integral defines a holomorphic function there, which coincides with $1/(s\zeta(s))$ for $\sigma>1$. Thus $1/(s\zeta(s))$ is holomorphic in $\sigma>\tfrac12$ and $\zeta$ has no zeros there. The argument is the classical one behind \cite[Theorem 14.25(C)]{TitchmarshHB1986}.
+\end{proof}
+
+\begin{corollary}\label{cor:bounded}
+If $\sup_N\mathcal E(N)<\infty$, then (H1) holds. In particular the deficit $\mathcal E(N)/\mathcal N(N)$ cannot be shown to be a bounded, let alone a convergent, quantity by any argument that does not prove the Riemann Hypothesis.
+\end{corollary}
+
+\begin{proof}
+$\int_X^{2X}M(x)^2x^{-2}\dd x\le X^{-2}\int_1^{2X+1}M(x)^2\dd x=X^{-2}(2X)^2\,\mathcal E(2X)\ll1$, and summing over $X=2^j\le Y$ gives \CGeqref{eq:conv-hyp} with $A=1$. For the second sentence, $\mathcal N(N)\ge\pi^{-2}+o(1)$ by \CGeqref{eq:null}, so a bounded ratio forces a bounded $\mathcal E(N)$.
+\end{proof}
+
+\begin{warning}\label{warn:pointwise}
+The number $0.137$ of Experiment~\CGref{exp:recorded} is a pointwise ratio $\mathcal E(N)/\mathcal N(N)$ measured for $N\in[10^4,10^5]$. The pointwise $\mathcal E(N)$ oscillates (its range $[0.01278,0.01798]$ is the trace of the cross terms $e^{i\omega u}/(2+i\omega)$, $\omega\ne0$, of \CGeqref{eq:energy-M}), and under (H1)--(H4) it has no pointwise limit; what Theorem~\CGref{thm:cond} controls is the logarithmic average. The value of $\mathsf r$ requires the true $S_2$, not the window estimate $\widehat S_2(10^4,10^5)$.
+\end{warning}
+
+Under (H1)--(H4) the quantity controlled by the Catalan line beyond RH is therefore a single statement about $D$: the bound \CGeqref{eq:J-1-D} on $|D'|$ at the zeros of $D$. A pointwise lower bound $|D'(\rho)|\gg|\rho|^{-B}$ would be, by \CGeqref{eq:Dprime}, the same as $|\zeta'(\rho)|\gg|\rho|^{1-B}$, which is not known for any $B$; the averaged form \CGeqref{eq:J-1-D} is what is needed, and it is the Gonek--Hejhal conjecture.
+
+\section{Scale-local energies of the permutation ensemble}\label{sec:local}
+
+\begin{proposition}\label{prop:local}
+Let $I=\sum_k P_k$ be any orthogonal decomposition of $\mathbb R^{\mathcal M_N}$ into orthogonal projectors, $d_k=\tr P_k$, and $\mathbf 1$ the all-ones vector. For $\varepsilon\in\Omega_N$ put
+\begin{equation}\label{eq:Ek}
+\mathcal E_k(\varepsilon)=\langle\varepsilon,P_k\varepsilon\rangle,\qquad\sum_k\mathcal E_k(\varepsilon)=\|\varepsilon\|^2=Q .
+\end{equation}
+Then
+\begin{equation}\label{eq:Ek-null}
+\Ex\,\mathcal E_k=(1-\kappa_N)\,d_k+\kappa_N\,\|P_k\mathbf 1\|^{2},
+\end{equation}
+with $\kappa_N$ as in \CGeqref{eq:kappa}; in particular $\Ex\,\mathcal E_k=(1-\kappa_N)d_k$ whenever $P_k\mathbf 1=0$, and $\kappa_N=O(M(N)^2/N^2)+O(N^{-1})=o(1)$. The parameter-free statistic
+\begin{equation}\label{eq:Rk}
+\mathcal R_k(\varepsilon)=\frac{\mathcal E_k(\varepsilon)}{(1-\kappa_N)d_k+\kappa_N\|P_k\mathbf 1\|^2}
+\end{equation}
+has null mean $1$ for every $k$.
+\end{proposition}
+
+\begin{proof}
+$\Ex\langle\varepsilon,P_k\varepsilon\rangle=\tr\bigl(P_k\,\Ex[\varepsilon\varepsilon^{\mathsf T}]\bigr)=(1-\kappa_N)\tr P_k+\kappa_N\tr(P_kJ)$ by \CGeqref{eq:kappa}, and $\tr(P_kJ)=\mathbf 1^{\mathsf T}P_k\mathbf 1=\|P_k\mathbf 1\|^2$.
+\end{proof}
+
+\begin{remark}\label{rem:rank}
+The null covariance \CGeqref{eq:kappa} is the identity plus a rank-one matrix. The global deficit of Section~\CGref{sec:perm} is the projection of $\mathcal R_k$ onto the constant direction $\mathbf 1$; every $k$ with $P_k\mathbf 1=0$ carries information that the scalar energy cannot see, and any anisotropy $\mathcal R_k\not\approx1$ across the eigenspaces is arithmetic content that an ensemble with fixed mask and fixed count cannot produce (recorded observation of the author's notes, which also record a specific decomposition built from the Gram form of the divisor defect on the orientation bits; that decomposition is not reproduced here). The null has no line spectrum in $u$; the true path has, by \CGeqref{eq:energy-M}, the line spectrum $\{\gamma-\gamma'\}$. The separation between the two is one of rank, not of statistics.
+\end{remark}
+
+\section{Excursions: what the ensemble sees and what it cannot see}\label{sec:exc}
+
+\begin{definition}\label{def:Delta}
+The deviation of the true path from the null mean path \CGeqref{eq:mean-path} is
+\begin{equation}\label{eq:Delta}
+\Delta_N(n)=M(n)-\frac{Q(n)}{Q}\,M(N),\qquad 1\le n\le N .
+\end{equation}
+\end{definition}
+
+\begin{proposition}\label{prop:Delta}
+(Conditional.) Under (H1), (H2) and the hypotheses of the explicit formula for $M$ in \cite[\S14.27]{TitchmarshHB1986},
+\begin{equation}\label{eq:Delta-explicit}
+\Delta_N(n)=\sum_{\rho}a_\rho\Bigl(n^{\rho}-\frac{Q(n)}{Q}N^{\rho}\Bigr)+O(1)
+=\sum_{\rho}\frac{\pi\cot(\pi\rho/2)}{\rho^{2}D'(\rho)}\Bigl(n^{\rho}-\frac{Q(n)}{Q}N^{\rho}\Bigr)+O(1),
+\end{equation}
+the sum over zeros being understood as in the explicit formula. Under (H1) and with $Q(n)/Q=n/N+O(N^{-1/2})$, the bracket equals $\sqrt n\,\bigl(n^{i\gamma}-\sqrt{n/N}\,N^{i\gamma}\bigr)+O(\sqrt N\,N^{-1/2})$, so each zero contributes to the excursion its own oscillation minus the chord correction $\sqrt{n/N}\,N^{i\gamma}$.
+\end{proposition}
+
+\begin{proof}
+Insert $M(x)=\sum_\rho a_\rho x^\rho-2+O(x^{-2})$ (the form of the explicit formula in \cite[\S14.27]{TitchmarshHB1986} and \cite[\S2]{OdlyzkoTeRiele1985}) at $x=n$ and $x=N$ into \CGeqref{eq:Delta}; the constants give $-2(1-Q(n)/Q)=O(1)$. Then use \CGeqref{eq:a-D}. For the last claim, $Q(n)/Q=\frac{cn+O(\sqrt n)}{cN+O(\sqrt N)}=n/N+O(N^{-1/2})$ and $|N^\rho|=\sqrt N$ under (H1).
+\end{proof}
+
+\begin{remark}\label{rem:blind}
+Every statistic of the ensemble $\Omega_N$ is a function of the pair $(\mathcal M_N,M(N))$ only. The mask has the Dirichlet series \CGeqref{eq:mask}, a quotient $D(s)/D(2s)$ times an elementary factor, and $M(N)$ is the Perron integral \CGeqref{eq:perron} of $1/D$. The phases $N^{i\gamma}$ and the cross frequencies $\gamma-\gamma'$ of \CGeqref{eq:energy-M} reach the ensemble through the single number $M(N)$ and nowhere else. Hence whatever in the true path exceeds the null fluctuation \CGeqref{eq:var} is information about the zeros of $D$ that $(\mathcal M_N,M(N))$ does not carry; the deviation \CGeqref{eq:Delta-explicit} is that information, zero by zero.
+\end{remark}
+
+\begin{remark}\label{rem:horizon}
+The manuscript \cite{CasanaExcursion2026} works excursion by excursion and detects the excursions that reach the scale $\sqrt x$ through horizon thresholds. The natural confrontation is between \CGeqref{eq:Delta-explicit} truncated to $|\gamma|\le T$ and those thresholds, with $T$ chosen by the excursion's length. It is not carried out in this note.
+\end{remark}
+
+\section{The unconditional scale: short windows}\label{sec:uncond}
+
+Matom\"aki and Ter\"av\"ainen \cite[Theorem 1.1]{MatomakiTeravainen2023} prove: for fixed $\theta>0.55$ and $\varepsilon>0$, for $x$ large and $H\ge x^{\theta}$,
+\begin{equation}\label{eq:MT}
+\sum_{x<n\le x+H}\mu(n)=O\!\Bigl(\frac{H}{(\log x)^{1/3-\varepsilon}}\Bigr).
+\end{equation}
+Define the \emph{window energy} (denoted $E_2(x,H)$ in the author's notes)
+\begin{equation}\label{eq:W}
+\mathcal W(x,H)=\int_x^{x+H}\bigl(M(y)-M(x)\bigr)^{2}\dd y .
+\end{equation}
+
+\begin{proposition}\label{prop:MT-window}
+Fix $\theta>0.55$ and $\varepsilon>0$. For $x$ large and $H\ge x^{\theta}$,
+\begin{equation}\label{eq:W-bound}
+\max_{x<y\le x+H}\bigl|M(y)-M(x)\bigr|\ll\frac{H}{(\log x)^{1/3-\varepsilon}},\qquad
+\mathcal W(x,H)\ll\frac{H^{3}}{(\log x)^{2/3-2\varepsilon}} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If $y-x\ge x^\theta$, apply \CGeqref{eq:MT} to the interval $(x,y]$ of length $y-x\le H$. If $y-x<x^\theta$, the trivial bound $|M(y)-M(x)|\le y-x<x^\theta\le H$ is smaller than $H(\log x)^{-1/3+\varepsilon}$ as soon as $H\ge x^{\theta}(\log x)^{1/3-\varepsilon}$; for $x^\theta\le H<x^\theta(\log x)^{1/3-\varepsilon}$ replace $\theta$ by a slightly smaller $\theta'>0.55$ in the first case so that $x^{\theta'}(\log x)^{1/3-\varepsilon}\le x^\theta\le H$. Square and integrate over the window for $\mathcal W$.
+\end{proof}
+
+\begin{remark}\label{rem:chain}
+Chaining $X^{1-\theta}$ consecutive windows of length $H=X^{\theta}$ gives
+\begin{equation}\label{eq:chain}
+M(X)\ll\frac{X}{(\log X)^{1/3-\varepsilon}},
+\end{equation}
+which is weaker than the classical bound obtained from the Vinogradov--Korobov zero-free region. The author's notes record a chained bound with an arbitrary power of $\log X$; the chaining shown here gives only \CGeqref{eq:chain}, and the recorded statement is left as recorded. The window bound \CGeqref{eq:W-bound} is cancellation at scale $H\le x$ with a logarithmic saving; it does not extend to $H\asymp x$, where under (H1)--(H4) the logarithmic average of $M(x)^2/x$ is $S_2>0$.
+\end{remark}
+
+\begin{proposition}\label{prop:power}
+Let $\eta\ge4$ and suppose $|M(y_0)-M(x)|=\eta$ for some $y_0\in(x,x+H]$. Then
+\begin{equation}\label{eq:height}
+\mathcal W(x,H)\ge\frac{\eta^{3}}{16}.
+\end{equation}
+Consequently, if for some fixed $\delta>0$ and $\theta>0.55$ one had $\mathcal W(x,H)\ll H^{3-\delta}$ for $H=x^{\theta}$ and all large $x$, then
+\begin{equation}\label{eq:chain-power}
+M(X)\ll X^{\,1-\theta\delta/3+\varepsilon}\qquad(\varepsilon>0),
+\end{equation}
+which would improve on every known unconditional bound for $M(X)$.
+\end{proposition}
+
+\begin{proof}
+Since $|M(y)-M(y')|\le|y-y'|+1$ for all $y,y'$, every $y$ with $|y-y_0|\le\eta/2-1$ satisfies $|M(y)-M(x)|\ge\eta/2$. As $y_0-x\ge\eta$ (at least $\eta$ steps are needed to reach height $\eta$), the interval $[y_0-(\eta/2-1),y_0]$ lies inside $(x,x+H]$, has length $\eta/2-1\ge\eta/4$ for $\eta\ge4$, and contributes at least $(\eta/2)^2\cdot\eta/4=\eta^3/16$ to $\mathcal W(x,H)$. For \CGeqref{eq:chain-power}, \CGeqref{eq:height} gives $\max_{y}|M(y)-M(x)|\ll H^{1-\delta/3}$ on every window of length $H=x^{\theta}$, and chaining $X^{1-\theta}$ windows gives $M(X)\ll X^{1-\theta}\cdot X^{\theta(1-\delta/3)}=X^{1-\theta\delta/3}$, up to the $X^{\varepsilon}$ absorbing the variation of $x^\theta$ along the chain.
+\end{proof}
+
+\section{What remains open}\label{sec:open}
+
+The ratio $\mathsf r$ of \CGeqref{eq:ratio} is a theorem at infinity only under (H1)--(H4), and by Corollary~\CGref{cor:bounded} even its boundedness is the Riemann Hypothesis. Beyond (H1) the Catalan line needs exactly \CGeqref{eq:J-1-D}: an averaged lower bound for $|D'|$ on the zeros of $D$, which is Gonek--Hejhal. Nothing in Sections~\CGref{sec:D}--\CGref{sec:mu} bears on \CGeqref{eq:J-1-D}: the identity \CGeqref{eq:identity} transports the question to $D$ without changing it.
+
+\begin{remark}\label{rem:chowla}
+Expanding $M(n)^2$, the energy $\sum_{n\le N}M(n)^2$ is an aggregate over shifts $k$ of the correlations $\sum_m\mu(m)\mu(m+k)$ with triangular weights; the logarithmic weight of Theorem~\CGref{thm:cond} is the regime of the logarithmically averaged two-point Chowla--Elliott theorem of Tao \cite{Tao2016}, which holds for each fixed shift. What separates the measured $0.137$ from an unconditional statement is uniformity in the shift up to $N$, and nothing else.
+\end{remark}
+
+The unconditional content of the line is Proposition~\CGref{prop:MT-window}; the realistic target is the power saving of Proposition~\CGref{prop:power}, which would be a new theorem on $M(X)$ without being the Riemann Hypothesis. The scale-local statistics of Proposition~\CGref{prop:local}, restricted to windows of length $x^{\theta}$ and to eigenspaces with $P_k\mathbf 1=0$, are the place where a saving of a power of $\log x$ could be proved from \CGeqref{eq:MT}; whether the window length allows it has not been checked.
+
+\clearpage
+\appendix
+
+\section{List of symbols}\label{app:symbols}
+
+\begin{longtable}{@{}p{0.22\textwidth}p{0.72\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+$h(u)$ & $\log|2\sin\pi u|$, \CGeqref{eq:h}. \\
+$G(s)$ & $\int_1^\infty h(u)u^{-s-1}\dd u$, $\Rez s>0$, \CGeqref{eq:G}. \\
+$A(s)$ & Auxiliary function of \cite{CasanaCastorPollux2026}. \\
+$D(s)$ & $G(s)-A(s)=\frac{\pi}{s}\cot\frac{\pi s}{2}\zeta(s)$, \CGeqref{eq:D}, \CGeqref{eq:identity}. \\
+$C_g$ & $\log2-G(1)$, \CGeqref{eq:Cg}. \\
+$\mu(n)$, $M(x)$, $Q(x)$ & M\"obius function; $\sum_{n\le x}\mu(n)$; $\sum_{n\le x}\mu(n)^2$, \CGeqref{eq:M-Q}. \\
+$\rho=\beta+i\gamma$ & Nontrivial zero of $\zeta$; $\gamma$ its imaginary part. \\
+$a_\rho$ & $1/(\rho\zeta'(\rho))$, \CGeqref{eq:a-rho}, \CGeqref{eq:a-D}. \\
+$\omega$ & $\gamma-\gamma'$, difference of two imaginary parts. \\
+$S_2$ & $\sum_\rho|a_\rho|^2$, \CGeqref{eq:S2}. \\
+$J_{-1}(T)$ & $\sum_{0<\gamma\le T}|\zeta'(\rho)|^{-2}$, \CGeqref{eq:J-1}. \\
+$\widehat S_2(A,B)$ & $\frac{1}{\log(B/A)}\sum_{A<n\le B}M(n)^2/n^2$, Experiment~\CGref{exp:recorded}. \\
+$N$, $u$ & Cutoff; $u=\log N$. \\
+$\mathcal M_N$, $Q$, $Q_\pm$ & Squarefree mask up to $N$; its size $Q(N)$; numbers of $+1$ and $-1$ on it, Definition~\CGref{def:ensemble}. \\
+$\Omega_N$, $\mathbb P$, $\Ex$, $\Var$ & Permutation ensemble, \CGeqref{eq:Omega}; uniform probability, expectation, variance. \\
+$\varepsilon$, $M_\varepsilon(n)$ & Sign assignment on the mask; permuted path, \CGeqref{eq:path}. \\
+$\bar\varepsilon$, $\kappa_N$ & $M(N)/Q$; off-diagonal covariance, \CGeqref{eq:kappa}. \\
+$I$, $J$, $\mathbf 1$ & Identity, all-ones matrix, all-ones vector on $\mathbb R^{\mathcal M_N}$. \\
+$\mathcal E_\varepsilon(N)$, $\mathcal E(N)$ & Normalized energy of a permuted path; of $M$, \CGeqref{eq:energy-def}. \\
+$\mathcal N(N)$ & Null energy $\Ex\,\mathcal E_\varepsilon(N)$, \CGeqref{eq:null}. \\
+$\mathsf r$ & $(S_2/2)/(\pi^{-2}+S_2/3)$, \CGeqref{eq:ratio}. \\
+$\varphi(y)$ & $e^{-y/2}M(e^y)$, \CGeqref{eq:phi}. \\
+$U$, $L$, $\eta$ (Sect.~\CGref{sec:cond}) & Start and length of the averaging window in $u$; shift in (H4). \\
+$t$ & Scaling variable in $(0,1]$ in the proof of Theorem~\CGref{thm:cond}. \\
+$P_k$, $d_k$, $\mathcal E_k$, $\mathcal R_k$ & Orthogonal projectors; their traces; scale-local energies and ratios, \CGeqref{eq:Ek}--\CGeqref{eq:Rk}. \\
+$\Delta_N(n)$ & $M(n)-\frac{Q(n)}{Q}M(N)$, \CGeqref{eq:Delta}. \\
+$\theta$, $H$, $x$, $y$ & Exponent $>0.55$; window length $\ge x^\theta$; window start; running point, Section~\CGref{sec:uncond}. \\
+$\mathcal W(x,H)$ & Window energy, \CGeqref{eq:W}. \\
+$\eta$ (Sect.~\CGref{sec:uncond}) & Height of an excursion inside a window, Proposition~\CGref{prop:power}. \\
+$\delta$ & Power saving in $\mathcal W\ll H^{3-\delta}$; also the small parameter in the proof of Theorem~\CGref{thm:cond}. \\
+$c$ & $6/\pi^2$ in the proof of Proposition~\CGref{prop:null}; abscissa in \CGeqref{eq:perron}. \\
+$j$, $k$ & Index of the Neumann series \CGeqref{eq:neumann}; index of eigenspaces and of shifts. \\
+\end{longtable}
+
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{CasanaCastorPollux2026}
+V.~Casa\~na-Giner, \emph{Castor and Pollux I}, manuscript (version 5, 2026), repository \href{https://github.com/vcasana1/PaperMath}{github.com/vcasana1/PaperMath}, branch \texttt{castor-pollux-I}.
+
+\bibitem{CasanaExcursion2026}
+V.~Casa\~na-Giner, \emph{The excursion skeleton of the M\"obius sum}, manuscript (\texttt{excursion\_area\_section}, version 40, 2026).
+
+\bibitem{CasanaLogSine2026}
+V.~Casa\~na-Giner, \emph{A log-sine analogue of Euler's constant: the decay rate of a sine product at primes}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24144024}{doi:10.5281/zenodo.24144024}.
+
+\bibitem{Gonek1989}
+S.~M.~Gonek, On negative moments of the Riemann zeta-function, \emph{Mathematika} \textbf{36} (1989), 71--88, \href{https://doi.org/10.1112/S0025579300013589}{doi:10.1112/S0025579300013589}.
+
+\bibitem{MatomakiTeravainen2023}
+K.~Matom\"aki and J.~Ter\"av\"ainen, On the M\"obius function in all short intervals, \emph{J. Eur. Math. Soc.} \textbf{25} (2023), no.~4, 1207--1225, \href{https://doi.org/10.4171/JEMS/1205}{doi:10.4171/JEMS/1205}; \href{https://arxiv.org/abs/1911.09076}{arXiv:1911.09076}.
+
+\bibitem{Ng2004}
+N.~Ng, The distribution of the summatory function of the M\"obius function, \emph{Proc. London Math. Soc.} (3) \textbf{89} (2004), 361--389; \href{https://arxiv.org/abs/math/0310381}{arXiv:math/0310381}.
+
+\bibitem{OdlyzkoTeRiele1985}
+A.~M.~Odlyzko and H.~J.~J.~te Riele, Disproof of the Mertens conjecture, \emph{J. Reine Angew. Math.} \textbf{357} (1985), 138--160, \href{https://doi.org/10.1515/crll.1985.357.138}{doi:10.1515/crll.1985.357.138}.
+
+\bibitem{Tao2016}
+T.~Tao, The logarithmically averaged Chowla and Elliott conjectures for two-point correlations, \emph{Forum Math. Pi} \textbf{4} (2016), e8, 36 pp., \href{https://doi.org/10.1017/fmp.2016.6}{doi:10.1017/fmp.2016.6}.
+
+\bibitem{TitchmarshHB1986}
+E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D.~R.~Heath-Brown, Oxford University Press, Oxford, 1986.
+
+\end{thebibliography}
+}
+
+\end{document}
