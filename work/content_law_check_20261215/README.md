@@ -1,0 +1,23 @@
+# Content law ρ(θ) — check and the factor-2 conjecture (2026-12-15, Claude)
+
+Definition used (a reconstruction; compare with the author's definition of ρ^γ(θ)):
+x_k = (γ_k − τ_k)·log(τ_k/2π)/2π (spacings); x^(p)_k = (1/π)Σ_m sin(m τ_k log p)/(m p^{m/2});
+ρ(p) = ⟨x, x^(p)⟩/⟨x^(p), x^(p)⟩; θ = log p / log(T/2π). Fit ρ = 1 − cθ² below Nyquist (θ < 1/2).
+
+## 1. content_law_check_v1 (.py, _output.txt, zeta/graph CSV, content_law_v1.png)
+* Zeta: c tracks π²Var(x) and grows with height: c = 0.63, 0.79, 0.87, 0.98, 1.08 at T = 6.7e3 … 1.1e6
+  against π²Var(x) = 0.86 … 1.13. So "1 − θ²" holds only where π²Var(x) ≈ 1; Var(x) grows like log log T.
+* Chaotic quantum graph (complete graph, 6 vertices, Neumann): c = 2.363 ± 0.127, π²Var(x) = 2.362.
+* Above θ = 1/2 single-orbit content is aliased (θ ↔ 1 − θ) and cannot be read.
+* NOTE: one zeta window of this first script is k = 1 900 000 … 2 001 052, inside the untouched
+  test set (AGENTS §4). It was used only to evaluate; nothing was tuned on it.
+
+## 2. content_law_conjecture_v1 (.py, _output.txt, .csv, .png) — all k < 1 400 737
+* Independent random phases (synthetic, and Lagrange inversion): c = 2π²Var(x) (ratio 1.99 at small amplitude).
+* Truncated zeta F_Y = M + S_Y, Y = (T/2π)^θc, levels by the sublevel rule (U02439), k = 100 000 … 140 000:
+  arithmetic phases p^{it}: c/(π²Var) = 1.84, 1.57, 1.41, 1.12, 0.88, 0.74 for θc = 0.25 … 0.50;
+  same primes and heights with random phase offsets: 1.75 … 1.91 throughout. True zeros, same window: 0.90 ± 0.07.
+* Reading (conjecture, not proved): the halving appears once products of primes (pseudo-orbits) reach
+  the Heisenberg length, np ≈ T/2π; their phase is locked to p through the RvM phase, as in the
+  Berry–Keating Riemann–Siegel lookalike duality (long pseudo-orbits = conjugates of short ones).
+  The graph's secular determinant has the same self-inversive duality (n ↔ 2B − n).

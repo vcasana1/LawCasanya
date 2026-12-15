@@ -606,3 +606,11 @@
 * `work/notes/catalan_GA_v1/`: note `catalan_permutations_GA_v1` (tex, txt, pdf, zip). Moebius, squarefree mask and M(x) written through D = G - A; exact moments of the sign-permutation ensemble on the mask (null energy 1/pi^2 + M(N)^2/(3N)); conditional energy-ratio theorem (RH, simple zeros, J_{-1}(T) << T, uniform Ng-type mean) and converse (bounded normalized energy => RH); short-window bounds from Matomaki-Teravainen.
 * `work/castor_pollux_J_terms_v2/`: program `J_terms_v2.py` with output, CSV and figure. Three terms T1 (0<u<1, renormalized), T2 (u>1), T3 (counterterm) of J(s) = int_0^inf Q(u) u^{-s-3} du, Q(u) = (1/2pi^2) sum sin^2(pi m u)/m^3, for sigma in [1/2,1], t = 14.1347, 20, 50. Check against -(G-A)/((s+1)(s+2)): relative error <= 1e-6. |T1| ~ |T3| ~ 0.17/t nearly cancel; |J| ~ 1e-4 (t=20), ~1e-5 (t=50); |J| = 3.9e-22 only at sigma = 1/2, t = 14.1347.
 * Open: no lower bound for |J| in 2/3 < sigma < 1.
+
+## 2026-12-15 23:05 UTC — [claude] — content law ρ(θ): check on zeta and a quantum graph; factor-2 conjecture
+* New: `work/content_law_check_20261215/` (two programs with outputs, CSVs, two PNG figures, README).
+* Definition of ρ is a reconstruction (regression of γ_k − τ_k on the first-order displacement of each prime); compare with the author's ρ^γ(θ).
+* Results: below θ = 1/2, ρ ≈ 1 − cθ² with c ≈ π²Var(x): zeta c = 0.63 … 1.08 for T = 6.7e3 … 1.1e6 (grows with Var(x) ~ log log T), chaotic quantum graph c = 2.363 ± 0.127 vs π²Var(x) = 2.362. Independent random phases give 2π²Var(x) instead.
+* Factor 2: truncated zeta (sublevel rule, k = 100 000 … 140 000): arithmetic phases c/(π²Var) falls 1.84 → 0.74 as θc goes 0.25 → 0.50; random phase offsets keep 1.75 … 1.91. Conjectured mechanism: pseudo-orbits np ≈ T/2π phase-locked to p (Riemann–Siegel lookalike duality). Not proved.
+* Test set: the first program evaluates (no tuning) one window k = 1 900 000 … 2 001 052, inside the untouched test set; the conjecture program uses only k < 1 400 737.
+* Open: analytic derivation of the factor 1/2; check against the author's own ρ^γ definition.
