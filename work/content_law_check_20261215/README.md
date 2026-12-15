@@ -30,3 +30,11 @@ kappa defined by rho(θ) ≈ exp(−κ·2π²Var(x)θ²); κ_log from −log ρ 
   truncated zeta arithmetic 0.47 (θc = 0.45), 0.40 (0.50); same with random prime phases 1.03, 1.04.
 * Reading: κ < 1 in every exact spectrum tested, including Poisson (no level correlations), so the reduction does not
   need level repulsion; its size depends on the system. κ ≈ 1/2 is specific to zeta's arithmetic phases, not universal.
+
+## 4. Mirror law (2026-12-16) — see mirror_law_note_v1.md
+* Stationary-phase lemma on RvM points: sum_k cos(τ_k log n)/d̄ ≈ −2π√n cos(2πn); integer n ⇒ coherent phase −1.
+* Second-order aliasing formula Δ2(p) matches the measured second-order Lagrange term (corr 0.997, ratio 1.014); random phases ≈ 0.
+* Mirror law ρ ≈ ρ_direct + ⟨[ζ_Y^λ](n)/λ⟩_{n≈T/2πp} e^{−2π²Var(1−θ)²}, λ = 1 − θ, Y = (T/2π)^{1/2}:
+  truncated model rms 0.022 (vs 0.155); true zeros weighted rms 0.043 → 0.029 (vs 0.067 → 0.056), no fitted parameter.
+* κ measured rises with height 0.384 → 0.530 (L = 7.1 → 11.7); asymptotics give κ → 1: the ½ is a finite-height effect.
+* Open: small-θ overshoot ≈ 0.03–0.04; rigorous resummation; Riemann–Siegel cutoff from the approximate functional equation.

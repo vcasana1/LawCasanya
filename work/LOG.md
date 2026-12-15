@@ -620,3 +620,10 @@
 * κ (log fit): random independent phases 1.01–1.20; zeta true zeros 0.48 ± 0.04; truncated zeta arithmetic 0.47/0.40, random phases 1.03/1.04; graphs GOE 0.62, GUE 0.72, Poisson 0.79 (± 0.04–0.05).
 * Conclusion: the reduction appears in every exact spectrum, Poisson included, so it is not a level-correlation effect; κ = 1/2 is zeta-specific (arithmetic phases). All zeta windows k < 1 400 737.
 * Open: analytic κ for zeta from the Heisenberg-dual pseudo-orbit terms.
+
+## 2026-12-16 01:10 UTC — [claude] — mirror law for the prime content; κ → 1 asymptotically
+* New in `work/content_law_check_20261215/`: mirror_law_v1 (.py, output, figure), mirror_law_note_v1.md, kappa_vs_height_v1.csv, mirror_true_rows_k*.csv; README section 4.
+* Mechanism: products of primes n with 2πnp in the window alias onto p with the same phase (e^{2πin} = 1, stationary-phase lemma on RvM points). Second-order formula verified (corr 0.997). Resummed: coefficients of ζ_Y^{1−θ} near T/(2πp), dephased at the dual frequency, Y = (T/2π)^{1/2}.
+* Fit without parameters: truncated rms 0.022 (vs 0.155); true zeros 0.029–0.043 (vs 0.056–0.067).
+* κ measured 0.384 → 0.530 for L = 7.1 → 11.7; mirror/direct ~ (log T)^{−(1−θ)} ⇒ κ → 1. The ½ is not an asymptotic constant.
+* Open: small-θ overshoot (≈ 0.03–0.04), rigorous resummation, justification of the RS cutoff. All windows k < 1 400 737.
