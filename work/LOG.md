@@ -614,3 +614,9 @@
 * Factor 2: truncated zeta (sublevel rule, k = 100 000 … 140 000): arithmetic phases c/(π²Var) falls 1.84 → 0.74 as θc goes 0.25 → 0.50; random phase offsets keep 1.75 … 1.91. Conjectured mechanism: pseudo-orbits np ≈ T/2π phase-locked to p (Riemann–Siegel lookalike duality). Not proved.
 * Test set: the first program evaluates (no tuning) one window k = 1 900 000 … 2 001 052, inside the untouched test set; the conjecture program uses only k < 1 400 737.
 * Open: analytic derivation of the factor 1/2; check against the author's own ρ^γ definition.
+
+## 2026-12-16 00:20 UTC — [claude] — κ by symmetry class; same-fit comparison
+* New in `work/content_law_check_20261215/`: graph_symmetry_test_v1 (.py, output, CSV), kappa_logfit_comparison_v1 (.py, output); README section 3.
+* κ (log fit): random independent phases 1.01–1.20; zeta true zeros 0.48 ± 0.04; truncated zeta arithmetic 0.47/0.40, random phases 1.03/1.04; graphs GOE 0.62, GUE 0.72, Poisson 0.79 (± 0.04–0.05).
+* Conclusion: the reduction appears in every exact spectrum, Poisson included, so it is not a level-correlation effect; κ = 1/2 is zeta-specific (arithmetic phases). All zeta windows k < 1 400 737.
+* Open: analytic κ for zeta from the Heisenberg-dual pseudo-orbit terms.

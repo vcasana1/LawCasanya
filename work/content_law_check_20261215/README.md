@@ -21,3 +21,12 @@ x_k = (γ_k − τ_k)·log(τ_k/2π)/2π (spacings); x^(p)_k = (1/π)Σ_m sin(m 
   the Heisenberg length, np ≈ T/2π; their phase is locked to p through the RvM phase, as in the
   Berry–Keating Riemann–Siegel lookalike duality (long pseudo-orbits = conjugates of short ones).
   The graph's secular determinant has the same self-inversive duality (n ↔ 2B − n).
+
+## 3. Symmetry classes and same-fit comparison (2026-12-16)
+kappa defined by rho(θ) ≈ exp(−κ·2π²Var(x)θ²); κ_log from −log ρ = aθ² (ρ > 0.1), the fair fit when Var(x) is large.
+* graph_symmetry_test_v1: quantum graphs with 15 bonds, unitary S (self-inversive secular determinant in all three):
+  GOE (Neumann) κ_log = 0.62 ± 0.04, GUE (random fluxes) 0.72 ± 0.05, Poisson (decoupled Dirichlet bonds) 0.79 ± 0.04.
+* kappa_logfit_comparison_v1: independent random phases κ_log = 1.01 … 1.20; zeta true zeros (k = 100 000 … 140 000) 0.48 ± 0.04;
+  truncated zeta arithmetic 0.47 (θc = 0.45), 0.40 (0.50); same with random prime phases 1.03, 1.04.
+* Reading: κ < 1 in every exact spectrum tested, including Poisson (no level correlations), so the reduction does not
+  need level repulsion; its size depends on the system. κ ≈ 1/2 is specific to zeta's arithmetic phases, not universal.

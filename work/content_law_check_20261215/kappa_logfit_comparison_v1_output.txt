@@ -1,0 +1,9 @@
+class                           Var(x)  kappa_q  kappa_log
+synthetic random A=0.04            0.0477  0.936    1.006+-0.050
+synthetic random A=0.06            0.1015  0.906    1.064+-0.027
+synthetic random A=0.08            0.1599  0.910    1.199+-0.021
+zeta true zeros                     0.1025  0.451    0.484+-0.041
+zeta truncated arithmetic thc=0.45 0.0991  0.439    0.469+-0.042
+zeta truncated random thc=0.45     0.0945  0.903    1.030+-0.049
+zeta truncated arithmetic thc=0.5  0.1038  0.380    0.403+-0.040
+zeta truncated random thc=0.5      0.0980  0.909    1.044+-0.049
