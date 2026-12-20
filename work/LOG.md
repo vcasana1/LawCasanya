@@ -627,3 +627,7 @@
 * Fit without parameters: truncated rms 0.022 (vs 0.155); true zeros 0.029–0.043 (vs 0.056–0.067).
 * κ measured 0.384 → 0.530 for L = 7.1 → 11.7; mirror/direct ~ (log T)^{−(1−θ)} ⇒ κ → 1. The ½ is not an asymptotic constant.
 * Open: small-θ overshoot (≈ 0.03–0.04), rigorous resummation, justification of the RS cutoff. All windows k < 1 400 737.
+
+## 2026-12-20 03:40 UTC — [claude] — TP: theorems publishable on their own
+
+Selection of 61 groups of theorems of Theorems and Proofs v14 (repo Theorems_and_Proofs, commit 58c4bdb) that can stand as papers or notes, with status (unconditional / external inputs / RH star) and the missing step where there is one. About 125 of the 576 proved own theorems were read; proofs not re-checked, novelty against the literature not checked. File: `work/notes/TP-teoremas-publicables-v1.md`. Open: read the remaining theorems; literature search per block.
