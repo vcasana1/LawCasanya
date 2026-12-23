@@ -1,0 +1,12 @@
+G zeros 137 Im range 15.00 298.24 Re min/mean/max/std 0.082 0.434 1.127 0.239
+zeta zeros <=300: 138
+<r> Im(G): 0.717 +- 0.014
+<r> zeta : 0.614 +- 0.017
+<r> A    : 0.9997 +- 0.0001
+refs: Poisson 0.386, GOE 0.531, GUE 0.600, lattice 1
+A spacings: min 2.00077 max 2.05529 std 0.00967
+100 N_G 29 N_zeta 29
+200 N_G 79 N_zeta 79
+300 N_G 137 N_zeta 138
+mean |ImG - nearest gamma| / mean gap: 0.183 (uniform would be 0.25)
+G zeros per zeta gap: 0,1,2,3+ = [1, 135, 1] 0 of 137 gaps

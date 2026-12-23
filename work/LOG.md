@@ -662,3 +662,6 @@ On the author's order, his papers and notes on the Valdivia question were added 
 ## 2026-12-23 10:39 UTC — [claude] — LIBRARY-TOTAL: program and output of the local synchronisation
 * Added to `work/library/`: `library_total_sync_mac_2026-12-23.py` (the renaming program that was run in the author's folder), `library_total_sync_mac_2026-12-23_output.txt` (checks before and after) and `library_total_sync_mac_2026-12-23_rename_map.tsv` (232 renames; the same table as written on the Mac, compared by hash).
 * Extra check after the previous entry: the 91 files listed in `FUENTES.json` exist in the author's folder with the SHA-256 recorded there.
+
+## 2026-12-23 15:10 UTC — [claude] — Spacing statistics of the zeros of G and A
+* Added `work/ga_stats/ga_zero_stats_v1.py` and its output: A is a lattice (r=0.9997), Im of the zeros of G has r=0.717, and 135 of the 137 gaps between zeta zeros up to 300 hold exactly one zero of G.
