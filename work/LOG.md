@@ -634,3 +634,8 @@ Selection of 61 groups of theorems of Theorems and Proofs v14 (repo Theorems_and
 
 ## 2026-12-23 09:17 UTC — [claude] — Valdivia papers uploaded
 On the author's order, his papers and notes on the Valdivia question were added under `work/valdivia/` (see its README). No content was changed.
+
+## 2026-12-23 09:25 UTC — [claude] — Valdivia: ZFC notes of the session of 20–21 December
+* New: `work/valdivia/nikodym_zfc_session_notes_v1.md` (written by a second Claude session, on the author's order "sube git"). One row was added to `work/valdivia/README.md`. No other file was changed; `nikodym_laver_proof_v1.md` and the author's papers are untouched.
+* Content (statements and ideas of proofs, from the chat record): (sN) for every ideal of sets with (N); three-space property of (sN) for an ideal and its quotient; the ideal of elements whose restriction has (sN), and the set of bad points of the Stone space has no isolated point; (wN) for I⊗J when I, J are P-ideals with (N); Z⊗Z has (N) and is Borel, not F_σδ; constraints on a counterexample; a Baire-category criterion for (sN).
+* Not reviewed. Open in the note: the Σ⁰₃-completeness used for Z⊗Z was cited from memory (it would answer Question 8.3 of Sobota–Żuchowski, arXiv:2510.19744); novelty of Theorem 2.1 not checked; whether σ-algebras satisfy the Baire criterion.

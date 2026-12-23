@@ -6,6 +6,7 @@ The question is not settled in ZFC.
 | File | Content |
 |---|---|
 | `nikodym_laver_proof_v1.md` | (wN) and (sN) in forcing extensions with the Laver property (in Spanish) |
+| `nikodym_zfc_session_notes_v1.md` | ZFC results of the chat session of 20–21 Dec 2026: (sN) for ideals of sets, three-space property, localization, products of P-ideals, a Baire criterion (statements and ideas of proofs) |
 | `nikodym_strong_v4.{tex,txt,pdf}` | Paper, version 4 |
 | `nikodym_strong_v5.{tex,txt,pdf}` | Paper, version 5 (latest) |
 | `Valdivia.pdf` | Note: the problem and the cofinality of the null ideal (in Spanish) |
