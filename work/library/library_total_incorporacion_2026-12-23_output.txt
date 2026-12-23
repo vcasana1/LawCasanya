@@ -1,0 +1,17 @@
+$ python3 build.py --push
+base 224f12b | PDF 574 -> 581 | renombrados 233
+nuevos: 342, 438, 520, 521, 522, 523, 577 | Molto -> 413
+citados que no existen: {'INDEX.md': [], 'FUENTES.json': [], 'REFERENCIAS_TP-v13.md': []}
+PDF sin mención fuera del catálogo: 47
+commit 0a37da2 tree ce54c8e
+push rc 0    224f12b..0a37da2  0a37da2cbd8fa46b229eaf0c9b1aa145e238a1b6 -> main
+
+Check on the remote main after the push:
+local 0a37da2  remoto 0a37da2
+PDF en main: 581 | números contiguos: True
+INDEX.md citados inexistentes: []
+FUENTES.json citados inexistentes: []
+REFERENCIAS_TP-v13.md citados inexistentes: []
+cabecera: **23 de diciembre de 2026.** 581 PDF numerados del 001 al 581
+catálogo == árbol: True
+FUENTES.json entradas: 91 | todas existen: True
