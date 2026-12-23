@@ -1,0 +1,1613 @@
+% CorrectVCG: after \end{document} this file carries every correction rule and the checker (LaTeX ignores them).
+% Never remove that block unless Doktor asks. Before any change run:
+% sed -n '/^# BEGIN CORRECTVCG/,/^# END CORRECTVCG/p' THIS.tex > correctvcg_check.py && python3 correctvcg_check.py --rules && python3 correctvcg_check.py --paper THIS.tex
+% Status report on the question of Valdivia. Same format as nikodym_strong_v5.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage[no-math]{fontspec}
+\fi
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[labelfont=bf,labelsep=space,font=small]{caption}
+\usepackage{fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[authoryear,round,semicolon]{natbib}
+\usepackage[pagebackref=true]{hyperref}
+\usepackage{bookmark}
+\usepackage{pdfcomment}
+
+% Hover previews for internal references and citations (no layout change).
+\makeatletter
+\let\CG@origref\ref
+\let\CG@origeqref\eqref
+\newcommand{\CG@gettip}[1]{\@ifundefined{CGTip@#1}{Reference: #1}{\csname CGTip@#1\endcsname}}
+\newcommand{\CG@getbib}[1]{\@ifundefined{CGBib@#1}{Reference: #1}{\csname CGBib@#1\endcsname}}
+\DeclareRobustCommand{\CGref}[1]{\pdftooltip{\CG@origref{#1}}{\CG@gettip{#1}}}
+\DeclareRobustCommand{\CGeqref}[1]{\pdftooltip{\CG@origeqref{#1}}{\CG@gettip{#1}}}
+\expandafter\gdef\csname CGTip@sec:question\endcsname{Section: The question}
+\expandafter\gdef\csname CGTip@def:props\endcsname{Definition - Properties: A set Deltasubsetmathcal A is a emphNikodym set if every sequence in mathrmba(mathcal A) that is bounded at each element of Delta is norm bounded. It is a emphstrong Nikodym set if every increasing sequence of sets with union Delta has a term that is a Nikodym set. An increasing web in Delta is a family (Delta\_sigma) indexed by the finite sequences sigma in omega, with Delta\_emptyset=Delta, such that for every sigma the sets Delta\_sigma\textasciicircum{}frown n increase to Delta\_sigma. The set Delta is a emphweb Nikodym set if every increasing web in Delta has an infinite branch formed by Nikodym sets. The algebra mathcal A has the properties (N), (sN) or (wN) if Delta=mathcal A is, respectively, a Nikodym set, a strong Nikodym set or a web Nikodym set.}
+\expandafter\gdef\csname CGTip@eq:implications\endcsname{Equation: text(wN) Longrightarrow text(sN) Longrightarrow text(N) .}
+\expandafter\gdef\csname CGTip@sec:glance\endcsname{Section: State at a glance}
+\expandafter\gdef\csname CGTip@tab:state\endcsname{Table: State of the questions}
+\expandafter\gdef\csname CGTip@tab:symbols\endcsname{Table: Symbols}
+\expandafter\gdef\csname CGTip@sec:proved\endcsname{Section: What is proved}
+\expandafter\gdef\csname CGTip@sub:algebras\endcsname{Section: Algebras with (N) and without (sN)}
+\expandafter\gdef\csname CGTip@thm:ch\endcsname{Theorem - Continuum hypothesis: Assume the continuum hypothesis. There is a Boolean algebra of cardinality 2\textasciicircum{}aleph\_0 with (N) and without (sN).}
+\expandafter\gdef\csname CGTip@eq:witness\endcsname{Equation: Delta\_n=Ainmathcal A:A(d)inmathcal Gtext for all dge n}
+\expandafter\gdef\csname CGTip@thm:cof\endcsname{Theorem - Cofinality of the null ideal: Assume mathrmcof(mathcal N)=aleph\_1. There is a Boolean algebra of cardinality aleph\_1 with (N) and without (sN).}
+\expandafter\gdef\csname CGTip@eq:chain\endcsname{Equation: textdiamond principle Rightarrow textCH Rightarrow mathrmcof(mathcal N)=aleph\_1 Rightarrow text(N) does not imply (sN),}
+\expandafter\gdef\csname CGTip@eq:necessary\endcsname{Equation: mathrmcof(mathcal N)>aleph\_1 .}
+\expandafter\gdef\csname CGTip@thm:sacks\endcsname{Theorem - Preservation: Let the continuum hypothesis hold in the ground model and let mathfrak k\textasciicircum{}aleph\_0=mathfrak k. The algebra of Theorem\textasciitilde{}[thm:ch] constructed in the ground model has (N) and does not have (sN) in the side-by-side Sacks extension with mathfrak k generic reals, where 2\textasciicircum{}aleph\_0=mathfrak k.}
+\expandafter\gdef\csname CGTip@sub:zfcsets\endcsname{Section: Results in ZFC for sets}
+\expandafter\gdef\csname CGTip@eq:deltas\endcsname{Equation: Delta\textasciicircum{}Sigma=AinSigma:A(d)text is balanced for all but finitely many d, Delta\textasciicircum{}(2)=AinSigma\_2:e:A(d,e)text is not balancedtext is finite for all but finitely many d.}
+\expandafter\gdef\csname CGTip@thm:sets\endcsname{Theorem - Nikodym, not strong: In ZFC, Delta\textasciicircum{}Sigma is a Nikodym set for mathrmba(Sigma) and it is not a strong Nikodym set.}
+\expandafter\gdef\csname CGTip@thm:web\endcsname{Theorem - Strong, not web: In ZFC, Delta\textasciicircum{}(2) is a strong Nikodym set for mathrmba(Sigma\_2) and it is not a web Nikodym set.}
+\expandafter\gdef\csname CGTip@sub:reductions\endcsname{Section: Reductions of the question in ZFC}
+\expandafter\gdef\csname CGTip@prop:rows\endcsname{Proposition - Rows of measures: Let mathcal A have (N). Then mathcal A does not have (sN) if and only if there are measures nu\_d,kinmathrmba(mathcal A) of norm 1, d,kinmathbb N, such that for every Ainmathcal A there is d\_A with sum\_kge1|nu\_d,k(A)|<infty textfor all dge d\_A .}
+\expandafter\gdef\csname CGTip@eq:rows\endcsname{Equation: sum\_kge1|nu\_d,k(A)|<infty textfor all dge d\_A .}
+\expandafter\gdef\csname CGTip@eq:graded\endcsname{Equation: mathcal A\_mathrmgr=BigAinprod\_dmathcal D\_d:d-mathrmrk\_d(A(d))toinftyBig, gamma\_d,q=inf\_|mu|=1 sup\_Ainmathcal G\textasciicircum{}d\_d-q|mu(A)| .}
+\expandafter\gdef\csname CGTip@thm:graded\endcsname{Theorem - Graded products: In ZFC, mathcal A\_mathrmgr has (N) if and only if liminf\_dgamma\_d,q>0 for every qinomega. If for infinitely many d there is an unbounded sequence in mathrmba(mathcal D\_d) that is bounded at each element of mathcal G\textasciicircum{}d\_d, then mathcal A\_mathrmgr does not have (sN).}
+\expandafter\gdef\csname CGTip@prop:dichotomy\endcsname{Proposition - Dichotomy: Let mathcal A\_mathrmgr have (N) and put underlinegamma\_q=liminf\_dgamma\_d,q. Either underlinegamma\_qge1/4 for all q, or there is q\_0 with underlinegamma\_qle(66/(q-q\_0))\textasciicircum{}1/2 for all q>q\_0.}
+\expandafter\gdef\csname CGTip@prop:size\endcsname{Proposition - Cardinality: Let mathcal A be an infinite Boolean algebra with (N). Then |mathcal A|gemathfrak b. More precisely, there is a probability varpi on mathbb K such that the characteristic functions of the elements of a norming set are never covered by fewer than mathfrak b compact subsets of L\_1(varpi).}
+\expandafter\gdef\csname CGTip@sub:obstructions\endcsname{Section: Obstructions}
+\expandafter\gdef\csname CGTip@eq:grid\endcsname{Equation: mu\_n=frac1n2\textasciicircum{}nsum\_sin P\_n,,jin Q\_nvarphi\_n(s)(j),delta\_(s,j), |mu\_n(Utimes V)|lefrac1sqrt n .}
+\expandafter\gdef\csname CGTip@thm:grids\endcsname{Theorem - Four intersections: Let mathcal A have (N). Let E\_ksubsetmathbb K be finite sets with |E\_k|toinfty and let mu\_k=|E\_k|\textasciicircum{}-1sum\_xin E\_ksigma\_xdelta\_x with sigma\_xin-1,1. Let mathcal Fsubsetmathcal A be a norming set that is the union of an increasing sequence of sets mathcal F\textasciicircum{}(m) with 1inmathcal F\textasciicircum{}(0). Then, for some m, limsup\_ktoinfty sup\_A\_1,dots,A\_4inmathcal F\textasciicircum{}(m)|mu\_k(A\_1wedge A\_2wedge A\_3wedge A\_4)|>0 .}
+\expandafter\gdef\csname CGTip@eq:four\endcsname{Equation: limsup\_ktoinfty sup\_A\_1,dots,A\_4inmathcal F\textasciicircum{}(m)|mu\_k(A\_1wedge A\_2wedge A\_3wedge A\_4)|>0 .}
+\expandafter\gdef\csname CGTip@sec:open\endcsname{Section: What is not proved}
+\expandafter\gdef\csname CGTip@prop:pigeonhole\endcsname{Proposition - Uncountably many conditions: Let Vinmathfrak M and let mathcal Usubsetmathfrak M be an uncountable set with Vwedge Finmathcal G for all Finmathcal U. There are different F\_n,F\_n'inmathcal U, ninmathbb N, with lambda(F\_ntriangle F\_n')to0, and Kinmathbb N, such that int\_Vwedge F\_nr\_k,dlambda=int\_Vwedge F\_n'r\_k,dlambda=0 textfor all ninmathbb Ntext and kge K .}
+\expandafter\gdef\csname CGTip@eq:pigeonhole\endcsname{Equation: int\_Vwedge F\_nr\_k,dlambda=int\_Vwedge F\_n'r\_k,dlambda=0 textfor all ninmathbb Ntext and kge K .}
+\expandafter\gdef\csname CGTip@sec:checks\endcsname{Section: Corrections and checks}
+\expandafter\gdef\csname CGBib@BartoszynskiJudah1995\endcsname{Bartoszynski, T., Judah, H.: Set Theory: On the Structure of the Real Line. A K Peters, Wellesley (1995). https://doi.org/10.1201/9781439863466}
+\expandafter\gdef\csname CGBib@Blass2010\endcsname{Blass, A.: Combinatorial cardinal characteristics of the continuum. In: Foreman, M., Kanamori, A. (eds.) Handbook of Set Theory, pp. 395-489. Springer, Dordrecht (2010). https://doi.org/10.1007/978-1-4020-5764-9\_7}
+\expandafter\gdef\csname CGBib@Darst1967\endcsname{Darst, R.B.: On a theorem of Nikodym with applications to weak convergence and von Neumann algebras. Pacific J. Math. 23(3), 473-477 (1967). https://doi.org/10.2140/pjm.1967.23.473}
+\expandafter\gdef\csname CGBib@KakolLopezPellicerSliwa2026\endcsname{Kakol, J., Lopez-Pellicer, M., Sliwa, W.: On weak*-basic sequences in duals and biduals of spaces C(X) and quojections. Preprint (2026). https://arxiv.org/abs/2601.19873v1}
+\expandafter\gdef\csname CGBib@LopezAlfonsoEtAl2022\endcsname{Lopez-Alfonso, S., Lopez-Pellicer, M., Moll-Lopez, S., Sanchez-Ruiz, L.M.: A survey on Valdivia open question on Nikodym sets. Mathematics 10(15), 2660 (2022). https://doi.org/10.3390/math10152660}
+\expandafter\gdef\csname CGBib@LopezPellicer1997\endcsname{Lopez-Pellicer, M.: Webs and bounded finitely additive measures. J. Math. Anal. Appl. 210(1), 257-267 (1997). https://doi.org/10.1006/jmaa.1997.5401}
+\expandafter\gdef\csname CGBib@Nygaard2014\endcsname{Nygaard, O.: Uniform boundedness deciding sets, and a problem of M. Valdivia. Preprint (2014), withdrawn by the author in 2015. https://arxiv.org/abs/1409.0102v1}
+\expandafter\gdef\csname CGBib@SaxonNarayanaswami1981\endcsname{Saxon, S.A., Narayanaswami, P.P.: Metrizable (LF)-spaces, (db)-spaces, and the separable quotient problem. Bull. Austral. Math. Soc. 23(1), 65-80 (1981). https://doi.org/10.1017/S0004972700006900}
+\expandafter\gdef\csname CGBib@SaxonSanchezRuiz1996\endcsname{Saxon, S.A., Sanchez Ruiz, L.M.: Barrelled countable enlargements and the bounding cardinal. J. London Math. Soc. 53(1), 158-166 (1996). https://doi.org/10.1112/jlms/53.1.158}
+\expandafter\gdef\csname CGBib@Sobota2019\endcsname{Sobota, D.: The Nikodym property and cardinal characteristics of the continuum. Ann. Pure Appl. Logic 170(1), 1-35 (2019). https://doi.org/10.1016/j.apal.2018.07.003}
+\expandafter\gdef\csname CGBib@SobotaZdomskyy2017\endcsname{Sobota, D., Zdomskyy, L.: The Nikodym property in the Sacks model. Topology Appl. 230, 24-34 (2017). https://doi.org/10.1016/j.topol.2017.08.005}
+\expandafter\gdef\csname CGBib@SobotaZdomskyy2023\endcsname{Sobota, D., Zdomskyy, L.: Minimally generated Boolean algebras and the Nikodym property. Topology Appl. 323, 108298 (2023). https://doi.org/10.1016/j.topol.2022.108298. Consulted as https://arxiv.org/abs/2105.12467v1}
+\expandafter\gdef\csname CGBib@SobotaZdomskyy2024a\endcsname{Sobota, D., Zdomskyy, L.: Convergence of measures after adding a real. Arch. Math. Logic 63(1-2), 135-162 (2024). https://doi.org/10.1007/s00153-023-00888-0}
+\expandafter\gdef\csname CGBib@Talagrand1984\endcsname{Talagrand, M.: Propriete de Nikodym et propriete de Grothendieck. Studia Math. 78(2), 165-171 (1984). https://doi.org/10.4064/sm-78-2-165-171}
+\expandafter\gdef\csname CGBib@Valdivia1979\endcsname{Valdivia, M.: On certain barrelled normed spaces. Ann. Inst. Fourier (Grenoble) 29(3), 39-56 (1979). https://doi.org/10.5802/aif.752}
+\expandafter\gdef\csname CGBib@Valdivia2013\endcsname{Valdivia, M.: On Nikodym boundedness property. Rev. R. Acad. Cienc. Exactas Fis. Nat. Ser. A Mat. RACSAM 107(2), 355-372 (2013). https://doi.org/10.1007/s13398-012-0081-7}
+% Author-year citations: the year carries the preview, and an optional note is linked too.
+\newcommand{\CG@year}[1]{\pdftooltip{\citeyear{#1}}{\CG@getbib{#1}}}
+\newcommand{\CG@note}[2]{\hyper@natlinkstart{#1}#2\hyper@natlinkend}
+\DeclareRobustCommand{\citet}[2][]{\citeauthor{#2} (\CG@year{#2}\ifx\relax#1\relax\else, \CG@note{#2}{#1}\fi)}
+\DeclareRobustCommand{\citep}[2][]{(\CG@citelist{#2}\ifx\relax#1\relax\else, \CG@note{\CG@last}{#1}\fi)}
+\newcommand{\CG@citelist}[1]{\def\CG@sep{}%
+  \@for\CG@k:=#1\do{\edef\CG@last{\CG@k}%
+    \CG@sep\def\CG@sep{; }\citeauthor{\CG@last} \CG@year{\CG@last}}}
+\makeatother
+
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 1},
+  linkbordercolor={1 0 0},
+  citebordercolor={0 0.3 1},
+  urlbordercolor={0 0.6 0.6},
+  filebordercolor={0 0.6 0.6},
+  linktoc=all,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdfstartview=FitH,
+  pdftitle={The question of Valdivia on the Nikodym property: state of the results, 21 December 2026},
+  pdfauthor={V\'ictor Casa\~na Giner},
+  pdfsubject={A question of Valdivia on the Nikodym property},
+  pdfkeywords={Nikodym property, strong Nikodym property, finitely additive measures, barrelled spaces, cofinality of the null ideal, Sacks forcing}
+}
+% Back-references in the bibliography.
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{%
+  \ifcase #1 %
+    \relax
+  \or
+    \ (Cited on p.~#2.)%
+  \else
+    \ (Cited on pp.~#2.)%
+  \fi}
+
+\geometry{margin=1in}
+\numberwithin{equation}{section}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\setlength{\bibhang}{1.5em}
+\setlength{\bibsep}{2pt plus 1pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small V. Casa\~na Giner}
+\fancyhead[R]{\small The question of Valdivia: state of the results}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtheoremstyle{racplain}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{}{\bfseries}{}{0.6em}{\thmname{#1}\thmnumber{ #2}\thmnote{ {\mdseries(#3)}}}
+\newtheoremstyle{racdef}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{}{\bfseries}{}{0.6em}{\thmname{#1}\thmnumber{ #2}\thmnote{ {\mdseries(#3)}}}
+\theoremstyle{racplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{racdef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\email}[1]{\href{mailto:#1}{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The question of Valdivia on the Nikodym property: state of the results\par}
+\vspace{14pt}
+\renewcommand{\author}[1]{{\large\bfseries #1\par}}
+\author{V\'ictor Casa\~na Giner}
+\vspace{6pt}
+{\small E-mail: \email{vcasana1@alumno.uned.es}\par
+21 December 2026\par}
+\end{center}
+\vspace{4pt}
+
+\noindent\textbf{Summary}\quad
+Valdivia asked in 2013 whether every algebra with the Nikodym property has the strong Nikodym property. The answer is negative under the continuum hypothesis, and also under the weaker hypothesis that the null ideal has cofinality $\aleph_1$. So an affirmative answer is not provable in ZFC. In ZFC the question remains open. Without additional axioms we know that the corresponding implications between Nikodym sets, strong Nikodym sets and web Nikodym sets fail for subsets of $\sigma$-algebras. We also have two reformulations of the question, and an obstruction for one of the possible routes to a counterexample. This report states all the results obtained until now, says where each proof is, and lists what is not proved.
+
+\tableofcontents
+
+\section{The question}\label{sec:question}
+
+All measures are real valued, finitely additive and bounded. For a Boolean algebra $\mathcal A$ let $\mathrm{ba}(\mathcal A)$ be the space of measures on $\mathcal A$, with the variation norm $\|\eta\|=|\eta|(1)$.
+
+\begin{definition}[Properties]\label{def:props}
+A set $\Delta\subset\mathcal A$ is a \emph{Nikodym set} if every sequence in $\mathrm{ba}(\mathcal A)$ that is bounded at each element of $\Delta$ is norm bounded. It is a \emph{strong Nikodym set} if every increasing sequence of sets with union $\Delta$ has a term that is a Nikodym set. An increasing web in $\Delta$ is a family $(\Delta_\sigma)$ indexed by the finite sequences $\sigma$ in $\omega$, with $\Delta_\emptyset=\Delta$, such that for every $\sigma$ the sets $\Delta_{\sigma^\frown n}$ increase to $\Delta_\sigma$. The set $\Delta$ is a \emph{web Nikodym set} if every increasing web in $\Delta$ has an infinite branch formed by Nikodym sets. The algebra $\mathcal A$ has the properties (N), (sN) or (wN) if $\Delta=\mathcal A$ is, respectively, a Nikodym set, a strong Nikodym set or a web Nikodym set.
+\end{definition}
+
+We have
+\begin{equation}\label{eq:implications}
+\text{(wN)}\ \Longrightarrow\ \text{(sN)}\ \Longrightarrow\ \text{(N)} .
+\end{equation}
+All $\sigma$-algebras have (N) \citep{Darst1967}, (sN) \citep{Valdivia1979} and (wN) \citep{LopezPellicer1997}. \citet[Problem 1]{Valdivia2013} asked whether (N) implies (sN) for every algebra. The question was still open in \citet{LopezAlfonsoEtAl2022}. \citet[Question 6.6]{SobotaZdomskyy2023} asked whether, under the diamond principle, there is a Boolean algebra with (N) and without (sN), and in Question 6.7 whether (N) implies (sN) for minimally generated algebras.
+
+\section{State at a glance}\label{sec:glance}
+
+The proofs are in three files: the article \texttt{nikodym\_strong\_v5} (A), the note \texttt{Valdivia.pdf} on the cofinality of the null ideal (B), and the note \texttt{Valdivia\_rejillas.pdf} on finite grids (C). Table~\CGref{tab:state} gives the answers and Table~\CGref{tab:symbols} the symbols.
+
+\begin{table}[htbp]
+\caption{State of the questions}\label{tab:state}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+Question & Answer & Result here\\
+\midrule
+(N) and not (sN), under the diamond principle & Yes, there is such an algebra & Theorem~\CGref{thm:ch}\\
+\addlinespace
+(N) $\Rightarrow$ (sN) for all algebras & & \\
+\quad under the continuum hypothesis & No & Theorem~\CGref{thm:ch}\\
+\quad if $\mathrm{cof}(\mathcal N)=\aleph_1$ & No & Theorem~\CGref{thm:cof}\\
+\quad under Martin's axiom and $2^{\aleph_0}>\aleph_1$ & Not known & Section~\CGref{sec:open}\\
+\quad in ZFC & Not known. The affirmative answer is not provable & Section~\CGref{sec:open}\\
+\addlinespace
+(N) $\Rightarrow$ (sN) for minimally generated algebras & Not known & Section~\CGref{sec:open}\\
+\addlinespace
+(sN) $\Rightarrow$ (wN) for all algebras & Not known & Section~\CGref{sec:open}\\
+\addlinespace
+Nikodym set $\Rightarrow$ strong Nikodym set, in a $\sigma$-algebra & No, in ZFC & Theorem~\CGref{thm:sets}\\
+\addlinespace
+Strong Nikodym set $\Rightarrow$ web Nikodym set, in a $\sigma$-algebra & No, in ZFC & Theorem~\CGref{thm:web}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{longtable}{@{}p{0.17\textwidth}p{0.78\textwidth}@{}}
+\caption{Symbols}\label{tab:symbols}\\
+\toprule
+Symbol & Meaning\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning\\
+\midrule
+\endhead
+$X$, $\lambda$ & the square $[0,1]^2$ and Lebesgue measure on it\\
+$\mathfrak M$ & the measure algebra of $(X,\lambda)$\\
+$r_k$ & the Rademacher function of index $k\in\mathbb N$ in the first variable\\
+$\mathcal G$ & the balanced elements $A\in\mathfrak M$: $\int_Ar_k\,d\lambda=0$ for all large $k$\\
+$A(d)$ & the coordinate $d\in\omega$ of $A\in\mathfrak M^\omega$, or the section at $d$ of a Borel set $A\subset\omega\times X$\\
+$\mathcal N$, $\mathrm{cof}(\mathcal N)$ & the ideal of Lebesgue null subsets of $[0,1]$, and the least cardinality of a cofinal subset of it\\
+$\mathfrak b$ & the least cardinality of a subset of $\omega^\omega$ without a common bound for eventual domination\\
+$\mathcal D_d$, $\mathcal G^d_i$, $\gamma_{d,q}$ & algebras, chains of sets and norming constants of a graded product, Section~\CGref{sub:reductions}\\
+$\mathcal F$ & a norming set: $\sup_{A\in\mathcal F}|\eta(A)|\ge\gamma\|\eta\|$ for all $\eta$, with a fixed $\gamma>0$\\
+$\mathbb K$ & the Stone space of an algebra $\mathcal A$; the elements of $\mathcal A$ are its clopen subsets\\
+\bottomrule
+\end{longtable}
+
+\section{What is proved}\label{sec:proved}
+
+\subsection{Algebras with (N) and without (sN)}\label{sub:algebras}
+
+\begin{theorem}[Continuum hypothesis]\label{thm:ch}
+Assume the continuum hypothesis. There is a Boolean algebra of cardinality $2^{\aleph_0}$ with (N) and without (sN).
+\end{theorem}
+
+\emph{Proof in} (A), Theorem 1.2. The algebra is a subalgebra $\mathcal A$ of $\mathfrak M^\omega$ whose elements satisfy $A(d)\in\mathcal G$ for all but finitely many $d$. The sets
+\begin{equation}\label{eq:witness}
+\Delta_n=\{A\in\mathcal A:A(d)\in\mathcal G\text{ for all }d\ge n\}
+\end{equation}
+increase to $\mathcal A$, and none of them is a Nikodym set, by the measures $A\mapsto k\int_{A(n)}r_k\,d\lambda$. Property (N) is obtained by a recursion of length $\omega_1$. Balanced sets were used by \citet{Talagrand1984}. The new point is that the balance condition is imposed only in almost all coordinates, while each coordinate contains the whole algebra $\mathfrak M$. Since the diamond principle implies the continuum hypothesis, Theorem~\CGref{thm:ch} answers Question 6.6 of \citet{SobotaZdomskyy2023}.
+
+\begin{theorem}[Cofinality of the null ideal]\label{thm:cof}
+Assume $\mathrm{cof}(\mathcal N)=\aleph_1$. There is a Boolean algebra of cardinality $\aleph_1$ with (N) and without (sN).
+\end{theorem}
+
+\emph{Proof in} (B), Theorem 1, and with all details in (A), Theorem 1.3. The set of all tasks of the recursion is replaced by $\aleph_1$ tasks, which are sufficient by the theorem of Bartoszy\'nski on slaloms \citep[Theorem 2.3.9]{BartoszynskiJudah1995}. \citet[Theorem 7.3]{Sobota2019} obtained algebras of cardinality $\aleph_1$ with (N) from the same hypothesis. We have
+\begin{equation}\label{eq:chain}
+\text{diamond principle}\ \Rightarrow\ \text{CH}\ \Rightarrow\ \mathrm{cof}(\mathcal N)=\aleph_1\ \Rightarrow\ \text{(N) does not imply (sN)},
+\end{equation}
+and $\mathrm{cof}(\mathcal N)=\aleph_1<2^{\aleph_0}$ is consistent \citep[Section 11.5]{Blass2010}. Consequently every model of ZFC in which (N) implies (sN) for all algebras satisfies
+\begin{equation}\label{eq:necessary}
+\mathrm{cof}(\mathcal N)>\aleph_1 .
+\end{equation}
+
+\begin{theorem}[Preservation]\label{thm:sacks}
+Let the continuum hypothesis hold in the ground model and let $\mathfrak k^{\aleph_0}=\mathfrak k$. The algebra of Theorem~\CGref{thm:ch} constructed in the ground model has (N) and does not have (sN) in the side-by-side Sacks extension with $\mathfrak k$ generic reals, where $2^{\aleph_0}=\mathfrak k$.
+\end{theorem}
+
+\emph{Proof in} (A), Theorem 10.5. For $\sigma$-complete algebras the preservation of (N) is due to \citet{SobotaZdomskyy2017}. The existence of some counterexample in these extensions also follows from Theorem~\CGref{thm:cof}. The theorem does not extend to forcings that add a Cohen, a random, an unsplit or a dominating real, because then no infinite algebra of the ground model keeps (N) \citep{SobotaZdomskyy2024a}.
+
+\subsection{Results in ZFC for sets}\label{sub:zfcsets}
+
+Let $\Sigma$ and $\Sigma_2$ be the $\sigma$-algebras of Borel subsets of $\omega\times X$ and $\omega\times\omega\times X$. A Borel subset of $X$ is called balanced if its class is in $\mathcal G$. Put
+\begin{equation}\label{eq:deltas}
+\begin{aligned}
+\Delta^\Sigma&=\{A\in\Sigma:A(d)\text{ is balanced for all but finitely many }d\},\\
+\Delta^{(2)}&=\{A\in\Sigma_2:\{e:A(d,e)\text{ is not balanced}\}\text{ is finite for all but finitely many }d\}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Nikodym, not strong]\label{thm:sets}
+In ZFC, $\Delta^\Sigma$ is a Nikodym set for $\mathrm{ba}(\Sigma)$ and it is not a strong Nikodym set.
+\end{theorem}
+
+\begin{theorem}[Strong, not web]\label{thm:web}
+In ZFC, $\Delta^{(2)}$ is a strong Nikodym set for $\mathrm{ba}(\Sigma_2)$ and it is not a web Nikodym set.
+\end{theorem}
+
+\emph{Proofs in} (A), Theorems 8.1 and 8.4. The second proof uses a lemma of Baire category (Lemma 8.5): if $(w_p)$ are disjoint sets, all their unions are in $\Delta$, and each element of $\Delta$ is bounded for all but finitely many of countably many sequences of measures, then all but finitely many of these sequences are bounded in variation on a tail of $(w_p)$. The sets $\Delta^\Sigma$ and $\Delta^{(2)}$ are closed under complements and under finite disjoint unions, but not under intersections. So these theorems do not decide the questions for algebras.
+
+\subsection{Reductions of the question in ZFC}\label{sub:reductions}
+
+\begin{proposition}[Rows of measures]\label{prop:rows}
+Let $\mathcal A$ have (N). Then $\mathcal A$ does not have (sN) if and only if there are measures $\nu_{d,k}\in\mathrm{ba}(\mathcal A)$ of norm $1$, $d,k\in\mathbb N$, such that for every $A\in\mathcal A$ there is $d_A$ with
+\begin{equation}\label{eq:rows}
+\sum_{k\ge1}|\nu_{d,k}(A)|<\infty\qquad\text{for all }d\ge d_A .
+\end{equation}
+\end{proposition}
+
+\emph{Proof in} (C), Proposition 1. By a theorem in \citet[Theorem 9]{KakolLopezPellicerSliwa2026} the rows can be chosen weak* basic.
+
+For the second reduction let $\mathcal D_d$, $d\in\omega$, be Boolean algebras with (N), and let $\{0,1\}\subset\mathcal G^d_0\subset\cdots\subset\mathcal G^d_d\subset\mathcal D_d$ be sets such that complements, meets and joins of elements of $\mathcal G^d_i$ are in $\mathcal G^d_{i+1}$ for $i<d$. Let $\mathrm{rk}_d(A)$ be the least $i$ with $A\in\mathcal G^d_i$, or $\infty$. Put
+\begin{equation}\label{eq:graded}
+\mathcal A_{\mathrm{gr}}=\Big\{A\in\prod_d\mathcal D_d:d-\mathrm{rk}_d(A(d))\to\infty\Big\},\qquad
+\gamma_{d,q}=\inf_{\|\mu\|=1}\ \sup_{A\in\mathcal G^d_{d-q}}|\mu(A)| .
+\end{equation}
+
+\begin{theorem}[Graded products]\label{thm:graded}
+In ZFC, $\mathcal A_{\mathrm{gr}}$ has (N) if and only if $\liminf_d\gamma_{d,q}>0$ for every $q\in\omega$. If for infinitely many $d$ there is an unbounded sequence in $\mathrm{ba}(\mathcal D_d)$ that is bounded at each element of $\mathcal G^d_d$, then $\mathcal A_{\mathrm{gr}}$ does not have (sN).
+\end{theorem}
+
+\begin{proposition}[Dichotomy]\label{prop:dichotomy}
+Let $\mathcal A_{\mathrm{gr}}$ have (N) and put $\underline\gamma_q=\liminf_d\gamma_{d,q}$. Either $\underline\gamma_q\ge1/4$ for all $q$, or there is $q_0$ with $\underline\gamma_q\le(66/(q-q_0))^{1/2}$ for all $q>q_0$.
+\end{proposition}
+
+\emph{Proofs.} Theorem~\CGref{thm:graded} is in (B), Theorem 9, and in (A), Theorem 9.1. Proposition~\CGref{prop:dichotomy} is in (A), Proposition 9.4. If chains with both conditions of Theorem~\CGref{thm:graded} exist, the answer to the question of Valdivia is negative in ZFC. We do not know whether they exist.
+
+\begin{proposition}[Cardinality]\label{prop:size}
+Let $\mathcal A$ be an infinite Boolean algebra with (N). Then $|\mathcal A|\ge\mathfrak b$. More precisely, there is a probability $\varpi$ on $\mathbb K$ such that the characteristic functions of the elements of a norming set are never covered by fewer than $\mathfrak b$ compact subsets of $L_1(\varpi)$.
+\end{proposition}
+
+\emph{Proof in} (B), Proposition 8, and (A), Proposition 6.8. The inequality $|\mathcal A|\ge\mathfrak b$ is in \citet[Proposition 3.2]{Sobota2019}, by a theorem of \citet{SaxonSanchezRuiz1996}.
+
+\subsection{Obstructions}\label{sub:obstructions}
+
+\citet[Theorem 3]{KakolLopezPellicerSliwa2026} use measures of norm $1$ on finite grids $P_n\times Q_n$, with $|P_n|=2^n$, $|Q_n|=n$ and a bijection $\varphi_n\colon P_n\to\{-1,1\}^{Q_n}$:
+\begin{equation}\label{eq:grid}
+\mu_n=\frac1{n2^n}\sum_{s\in P_n,\,j\in Q_n}\varphi_n(s)(j)\,\delta_{(s,j)},\qquad|\mu_n(U\times V)|\le\frac1{\sqrt n} .
+\end{equation}
+So $(\sqrt n\,\mu_n)$ is unbounded and it is bounded at each clopen subset of a product. Hence the algebra of clopen subsets of a product of two infinite compact spaces of dimension zero does not have (N), and no algebra with (N) has a Stone space that contains such a product.
+
+\begin{theorem}[Four intersections]\label{thm:grids}
+Let $\mathcal A$ have (N). Let $E_k\subset\mathbb K$ be finite sets with $|E_k|\to\infty$ and let $\mu_k=|E_k|^{-1}\sum_{x\in E_k}\sigma_x\delta_x$ with $\sigma_x\in\{-1,1\}$. Let $\mathcal F\subset\mathcal A$ be a norming set that is the union of an increasing sequence of sets $\mathcal F^{(m)}$ with $1\in\mathcal F^{(0)}$. Then, for some $m$,
+\begin{equation}\label{eq:four}
+\limsup_{k\to\infty}\ \sup_{A_1,\dots,A_4\in\mathcal F^{(m)}}|\mu_k(A_1\wedge A_2\wedge A_3\wedge A_4)|>0 .
+\end{equation}
+\end{theorem}
+
+\emph{Proof in} (C), Theorem 2 and Section 4, for more general weights. So the chains of Theorem~\CGref{thm:graded} cannot be obtained from these grids with bounds that are uniform on the members of a countable increasing cover of the generators. Bounds that depend on each quadruple are not excluded. The note (C) gives a family of $2^{\aleph_0}$ sets on the same grids for which every fixed finite intersection has $\mu$-value $0$ for large index, and no countable cover has uniform bounds. That family is not norming.
+
+\section{What is not proved}\label{sec:open}
+
+\emph{The question of Valdivia in ZFC.} There are two possibilities. Either ZFC proves that there is an algebra with (N) and without (sN), or the implication is independent of ZFC. In the second case there is a model in which (N) implies (sN) for all algebras, and it satisfies \CGeqref{eq:necessary}. We do not know such a model, and we do not have a counterexample in ZFC.
+
+\emph{Martin's axiom without the continuum hypothesis.} In this case $\mathfrak b=\mathrm{cof}(\mathcal N)=2^{\aleph_0}$ \citep{Blass2010}, so a counterexample must have cardinality at least $2^{\aleph_0}$ by Proposition~\CGref{prop:size}. We tried to extend the recursion to this case without success. The difficulty is in the following observation.
+
+\begin{proposition}[Uncountably many conditions]\label{prop:pigeonhole}
+Let $V\in\mathfrak M$ and let $\mathcal U\subset\mathfrak M$ be an uncountable set with $V\wedge F\in\mathcal G$ for all $F\in\mathcal U$. There are different $F_n,F_n'\in\mathcal U$, $n\in\mathbb N$, with $\lambda(F_n\triangle F_n')\to0$, and $K\in\mathbb N$, such that
+\begin{equation}\label{eq:pigeonhole}
+\int_{V\wedge F_n}r_k\,d\lambda=\int_{V\wedge F_n'}r_k\,d\lambda=0\qquad\text{for all }n\in\mathbb N\text{ and }k\ge K .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $F\in\mathcal U$ let $K_F\in\mathbb N$ be such that $\int_{V\wedge F}r_k\,d\lambda=0$ for all $k\ge K_F$. There is $K$ such that $\mathcal U'=\{F\in\mathcal U:K_F\le K\}$ is uncountable. The distance $\lambda(F\triangle F')$ makes $\mathfrak M$ a separable metric space, so $\mathcal U'$ has an accumulation point that belongs to $\mathcal U'$. This gives the elements $F_n$ and $F_n'$.
+\end{proof}
+
+At a countable stage the new element $V$ is balanced against the old elements $F$ one after the other, with a number $K_F$ that may grow. By Proposition~\CGref{prop:pigeonhole} this is not possible at an uncountable stage: $V$ must vanish, with the same $K$, on differences of sets that are arbitrarily close. We have neither a construction that avoids this difficulty nor a proof that it cannot be avoided.
+
+\emph{Webs.} We do not know, even under the continuum hypothesis, whether (sN) implies (wN) for all algebras. Theorem~\CGref{thm:web} concerns only sets.
+
+\emph{Minimally generated algebras.} Question 6.7 of \citet{SobotaZdomskyy2023} is open. The algebra of Theorem~\CGref{thm:ch} has an uncountable independent family, so it is not minimally generated. We have not decided this for the algebra of Theorem~\CGref{thm:cof}.
+
+\section{Corrections and checks}\label{sec:checks}
+
+\emph{Withdrawn preprint.} The first version of \citet{Nygaard2014} deduced an affirmative answer to the question of Valdivia from a statement on increasing unions. Its author withdrew it in 2015 because of a gap. The statement does not hold in a Hilbert space, by (A), Proposition 7.1. That metrizable barrelled spaces of this kind exist is classical \citep{SaxonNarayanaswami1981}. The versions 1 to 3 of the article cited the preprint without saying that it is withdrawn. This was corrected in version 4.
+
+\emph{The notes.} The notes (B) and (C) were read step by step, and no false step was found. The changes made when (B) was included in (A) concern the notation, the numbering of the formulas and the references.
+
+\emph{Review.} The proofs were developed and checked step by step with language models. No independent specialist has reviewed them, and this should be done before the article is submitted. The search of the literature found no earlier solution, but it was not exhaustive, and part of the cited works was consulted only through other papers. The file \texttt{nikodym\_strong-fuentes-verificadas.md} says which ones.
+
+\section*{Use of language models}
+
+Language models were used in the development of the constructions and proofs, in the search of the literature and in the writing of the article, the notes and this report.
+
+\begin{thebibliography}{99}
+
+\bibitem[{Bartoszy\'nski and Judah(1995)}]{BartoszynskiJudah1995}
+Bartoszy\'nski, T., Judah, H.: Set Theory: On the Structure of the Real Line. A K Peters, Wellesley (1995). \url{https://doi.org/10.1201/9781439863466}
+
+\bibitem[{Blass(2010)}]{Blass2010}
+Blass, A.: Combinatorial cardinal characteristics of the continuum. In: Foreman, M., Kanamori, A. (eds.) Handbook of Set Theory, pp. 395--489. Springer, Dordrecht (2010). \url{https://doi.org/10.1007/978-1-4020-5764-9_7}
+
+\bibitem[{Darst(1967)}]{Darst1967}
+Darst, R.B.: On a theorem of Nikodym with applications to weak convergence and von Neumann algebras. Pacific J. Math. \textbf{23}(3), 473--477 (1967). \url{https://doi.org/10.2140/pjm.1967.23.473}
+
+\bibitem[{K\k{a}kol et al.(2026)}]{KakolLopezPellicerSliwa2026}
+K\k{a}kol, J., L\'opez-Pellicer, M., \'Sliwa, W.: On weak*-basic sequences in duals and biduals of spaces $C(X)$ and quojections. Preprint (2026). \url{https://arxiv.org/abs/2601.19873v1}
+
+\bibitem[{L\'opez-Alfonso et al.(2022)}]{LopezAlfonsoEtAl2022}
+L\'opez-Alfonso, S., L\'opez-Pellicer, M., Moll-L\'opez, S., S\'anchez-Ruiz, L.M.: A survey on Valdivia open question on Nikod\'ym sets. Mathematics \textbf{10}(15), 2660 (2022). \url{https://doi.org/10.3390/math10152660}
+
+\bibitem[{L\'opez-Pellicer(1997)}]{LopezPellicer1997}
+L\'opez-Pellicer, M.: Webs and bounded finitely additive measures. J. Math. Anal. Appl. \textbf{210}(1), 257--267 (1997). \url{https://doi.org/10.1006/jmaa.1997.5401}
+
+\bibitem[{Nygaard(2014)}]{Nygaard2014}
+Nygaard, O.: Uniform boundedness deciding sets, and a problem of M. Valdivia. Preprint (2014), withdrawn by the author in 2015. \url{https://arxiv.org/abs/1409.0102v1}
+
+\bibitem[{Saxon and Narayanaswami(1981)}]{SaxonNarayanaswami1981}
+Saxon, S.A., Narayanaswami, P.P.: Metrizable (LF)-spaces, (db)-spaces, and the separable quotient problem. Bull. Austral. Math. Soc. \textbf{23}(1), 65--80 (1981). \url{https://doi.org/10.1017/S0004972700006900}
+
+\bibitem[{Saxon and S\'anchez Ruiz(1996)}]{SaxonSanchezRuiz1996}
+Saxon, S.A., S\'anchez Ruiz, L.M.: Barrelled countable enlargements and the bounding cardinal. J. London Math. Soc. \textbf{53}(1), 158--166 (1996). \url{https://doi.org/10.1112/jlms/53.1.158}
+
+\bibitem[{Sobota(2019)}]{Sobota2019}
+Sobota, D.: The Nikodym property and cardinal characteristics of the continuum. Ann. Pure Appl. Logic \textbf{170}(1), 1--35 (2019). \url{https://doi.org/10.1016/j.apal.2018.07.003}
+
+\bibitem[{Sobota and Zdomskyy(2017)}]{SobotaZdomskyy2017}
+Sobota, D., Zdomskyy, L.: The Nikodym property in the Sacks model. Topology Appl. \textbf{230}, 24--34 (2017). \url{https://doi.org/10.1016/j.topol.2017.08.005}
+
+\bibitem[{Sobota and Zdomskyy(2023)}]{SobotaZdomskyy2023}
+Sobota, D., Zdomskyy, L.: Minimally generated Boolean algebras and the Nikodym property. Topology Appl. \textbf{323}, 108298 (2023). \url{https://doi.org/10.1016/j.topol.2022.108298}. Consulted as \url{https://arxiv.org/abs/2105.12467v1}
+
+\bibitem[{Sobota and Zdomskyy(2024)}]{SobotaZdomskyy2024a}
+Sobota, D., Zdomskyy, L.: Convergence of measures after adding a real. Arch. Math. Logic \textbf{63}(1--2), 135--162 (2024). \url{https://doi.org/10.1007/s00153-023-00888-0}
+
+\bibitem[{Talagrand(1984)}]{Talagrand1984}
+Talagrand, M.: Propri\'et\'e de Nikodym et propri\'et\'e de Grothendieck. Studia Math. \textbf{78}(2), 165--171 (1984). \url{https://doi.org/10.4064/sm-78-2-165-171}
+
+\bibitem[{Valdivia(1979)}]{Valdivia1979}
+Valdivia, M.: On certain barrelled normed spaces. Ann. Inst. Fourier (Grenoble) \textbf{29}(3), 39--56 (1979). \url{https://doi.org/10.5802/aif.752}
+
+\bibitem[{Valdivia(2013)}]{Valdivia2013}
+Valdivia, M.: On Nikodym boundedness property. Rev. R. Acad. Cienc. Exactas F\'is. Nat. Ser. A Mat. RACSAM \textbf{107}(2), 355--372 (2013). \url{https://doi.org/10.1007/s13398-012-0081-7}
+
+\end{thebibliography}
+
+\end{document}
+
+# BEGIN CORRECTVCG  (CorrectVCG checker, ignored by LaTeX; extract with the sed line at the top)
+#!/usr/bin/env python3
+r"""CorrectVCG checker (version 26) for Doktor's manuscripts and for Theorems and Proofs (TP).
+
+Every .tex delivered to him carries a copy of this script after \end{document} (LaTeX never reads it).
+Extract it with:   sed -n '/^# BEGIN CORRECTVCG/,/^# END CORRECTVCG/p' FILE.tex > correctvcg_check.py
+Read every rule first:   python3 correctvcg_check.py --rules
+Main uses:
+    python3 correctvcg_check.py --paper FILE.tex                      format + mathematical checks of a manuscript
+    python3 correctvcg_check.py CHAPTER.tex --chapter N --previous OLD  TP chapter
+    python3 correctvcg_check.py --paper NEW.tex --diff OLD.tex --allowed labels.txt   no unrequested change
+    python3 correctvcg_check.py FILE.tex --mark OUT.tex               review marks \VCGreviewed{n}
+    python3 correctvcg_check.py FILE.tex --mark OUT.tex --reviewer codex     Codex marks \VCGreviewedCodex{n}
+    python3 correctvcg_check.py FILE.tex --mark OUT.tex --reviewer chatgpt   ChatGPT marks \VCGreviewedChatGPT{n}
+    python3 correctvcg_check.py FILE.tex --mark OUT.tex --reviewer copilot   Copilot marks \VCGreviewedCopilot{n}
+    python3 correctvcg_check.py FILE.tex --embed OUT.tex              put this checker into a .tex
+Exit code 0 only if there are no ERROR lines.  WARN lines must be read and fixed or justified one by one.
+"""
+import collections
+import re
+import sys
+import argparse
+import os
+from collections import Counter
+
+RULES = r'''
+CorrectVCG RULES (v5). Every correction Doktor (Victor Casana-Giner) has had to make, mathematical and formal.
+They apply to ALL his papers, notes, reviews and to every chapter of the book Theorems and Proofs (TP), not to one paper.
+Read all of them before touching any of his .tex files. The past cases behind each rule are listed (in Spanish) in the
+project docs claude/CorrectVCG-errores-matematicos-v4.md, claude/CorrectVCG-formato-v2.md, claude/CorrectVCG-listado-correcciones-v1.md.
+This block and the checker below travel inside every .tex after \end{document}. NEVER remove them automatically:
+they are removed only when Doktor himself asks for it (final versions).
+
+RULE ZERO. Every error in what I deliver is mine, wherever it came from (source, other author, other AI, one of his drafts).
+"It came from the source" is never an excuse.
+
+THE NINE PATTERNS I REPEAT (check each one, in writing, before delivering anything):
+ 1. Marking a point as corrected without looking at the final output.
+ 2. Not running through the boundary cases: 0, negative values, 1, the first value of every index, empty ranges, degenerate parameters, the sign when dividing.
+ 3. Leaving symbols undefined, without domain, used before being defined, with two meanings, or renamed in only part of the text.
+ 4. Writing "equivalent", "suffices", "necessary", "unconditional" without both directions or the quantitative form.
+ 5. Leaving hard steps as "the same argument", "applies verbatim", "similarly", "as in [ref]".
+ 6. Marking a statement as verified without redoing the computations.
+ 7. Ignoring corrections he already gave: before delivering, run through all the accumulated rules.
+ 8. Fixing only the first occurrence of an error (first paragraph or section) and not the others.
+ 9. Importing results and errors from his papers and drafts without re-proving them, or citing him in the bibliography.
+ And the one that annoys him most: in a revision, changing things that were right and breaking them. Only what he asks, or a proven error, changes; everything else stays letter by letter (checker: --diff OLD --allowed labels.txt).
+
+ONE COMPLETE REVIEW SHOULD SUFFICE. Every review is complete, as if it were the only one: every statement, the whole checklist
+below on each, every occurrence of every error, checker with 0 ERROR. In practice there will be several; none relaxes anything.
+No "Reviewed by" mark is ever shown in Doktor's PDFs (his order, 2026-11-12, repeated 2026-12-10): reviews are recorded
+outside the document (TP: bookbuild/reviews/*.jsonl). The --mark options exist only for files he asks to be marked; a marked
+file keeps each reviewer's own mark (Claude \VCGreviewed{n}, Codex \VCGreviewedCodex{n}, ChatGPT \VCGreviewedChatGPT{n},
+Copilot \VCGreviewedCopilot{n}, n = number of reviews of that statement by that reviewer).
+Each reviewer touches only its own marks; the marks, counters and preamble block of the other reviewers stay letter by letter
+(checker --diff gives ERROR otherwise). Review marks are not text changes and are ignored by every content check and by the
+unrequested-change check. The embedded checker is never replaced by an older version (--embed refuses), and never removed unless
+Doktor asks.
+
+A. WHAT IS ASKED, AND APPLYING A CORRECTION REPORT
+ A1. Deliver exactly the object asked (a chapter of TP is a chapter of TP, not a new version of its source paper; "only that part" means nothing else). A new version of a paper or of TP only when he asks.
+ A2. If object or scope is unclear, ask ONCE before generating. Never regenerate "just in case".
+ A3. For every report: point -> cause (mathematics / generator / text) -> where it is fixed -> LITERAL QUOTE of the corrected text in the FINAL OUTPUT. A point without that quote is not corrected.
+ A4. Every correction in all its occurrences: grep the error and its variants (same symbol, formula, phrase, copies in settings, tooltips, abstract, introduction, other sections, other chapters, the checker, the skill); count before, 0 after. A general correction becomes a global convention, and every place that depended on it is revisited.
+ A5. Never mark corrections as applied in block; each one is checked in the output.
+ A6. Regression: in every new version re-check ALL points of ALL previous rounds.
+ A7. If a report flags some cases of a pattern, search the pattern everywhere: there are usually more.
+ A8. Mathematical errors are serious, never "minor". Referees' style recommendations are not applied. References cite the version actually checked (arXiv stays arXiv).
+
+B. MATHEMATICAL CHECKLIST (each statement and proof, in writing; verified only after redoing every equality and boundary case)
+ B1. Domains: every parameter, variable and index has its domain (N, Z, R, >=1, coprime, prime...) declared before use, in the statement or its setting.
+ B2. First value of every index: substitute it into every sum, product, recurrence and induction; denominators, arithmetic functions and logarithms must be defined there (arguments >=1, nothing divided by 0, log of positive numbers). Counting from 0 or from 1 changes counts by one.
+ B3. Division by zero: no denominator that can vanish for an allowed value of a parameter; the excluded value is treated separately.
+ B4. Sign when dividing or multiplying an inequality by an expression whose sign depends on a parameter: each sign case separately. Excluded terms and the O(1) boundary values stated exactly.
+ B5. Exact versus asymptotic: every "=" is exact; asymptotic steps carry their +o()/+O(); every intermediate equality redone.
+ B6. Numerator and denominator: 1/min = max of reciprocals and conversely; a ratio defined as a/b never reappears as b/a; min/max read literally.
+ B7. Exponents: braces (x^{-1}, never x^-1); x^{1/2+eps} not x^{1/2}+eps; the exponent of the statement equals the one at the end of the proof; the line with the total exponent written.
+ B8. Floors and ceilings, ranges of blocks and windows; constants with all their dependencies; no loose bound passed off as sharp.
+ B9. Symbols: every symbol and named object (norms, operators, transforms and their normalisation, coefficients, hypotheses with names) defined, with domain, before its first use; every new term defined or removed; quantifiers explicit. A letter that occurs once, in a formula of a proof, and nowhere else in the result, its proof or its Setting is undefined (usually a leftover of a renaming: o(log K) after K was renamed Y). A letter that a zero-argument macro of the same unit stands for (\newcommand{\X}{Q}) is the same symbol as that macro: its uses count.
+ B10. Collisions: one symbol, one meaning in the whole text (a fixed parameter is never also a summation index; a letter is never two different constants). In TP the unit is the chapter: chapters are independent papers, so the same letter may mean different things in two chapters.
+ B11. Renaming: a renamed symbol is renamed everywhere; never mix epsilon/varepsilon, phi/varphi, rho/varrho, theta/vartheta for one object, nor the same named hypothesis with different parameter letters.
+ B12. Scope: "equivalent", "iff", "necessary", "suffices", "unconditional", "the theorem holds": both directions, the exact quantitative form used, the exact parameter range proved; a property of a sum is not a property of each summand; write the precise conclusion, not "the theorem holds".
+ B13. Logical status: conditional on a named conjecture / classical unconditional / unconditional only through an external reference (say if it is an unrefereed preprint) / conditional on named hypotheses; every result in the right class; say what depends on which reference. A title that says "unconditional" may not hide a dependence on a cited result (proved only in a reference, e.g. an unrefereed preprint): the title says "unconditional through Theorem N" or the result goes to the conditional class.
+ B14. An example satisfying a numerical inequality does not satisfy the structural hypotheses (multiplicativity, independence, ...) of the theorem it is compared with.
+ B15. Nothing delegated: no "the same argument", "applies verbatim", "similarly", "as in [ref]", "standard" without statement and page at a load-bearing step. Write the intermediate lemma with every substitution, factor, congruence, Fourier inversion, the check that the hypotheses still hold, and every combinatorial fact used.
+ B16. His own work: never cited as bibliography (no bibitem or \cite of Casana-Giner, Casanya, LawCasanya, Rotkiv Aynasac); his name appears only as author of the document itself. Nothing rests on his papers, drafts or compendium: whatever is taken from them is re-proved from scratch (drafts may be wrong; a draft is no authority).
+ B17. Literature checked in LIBRARY TOTAL (GitHub repository vcasana1/LIBRARY-TOTAL-28oct2026, always accessible: git clone --filter=blob:none --no-checkout, then check out only INDEX.md and the PDFs needed; never say it is not reachable) (statement, hypotheses, page) ONCE: recorded at once in the registry claude/<paper>-fuentes-verificadas.md and never reopened (checker --verified). After compiling, look at the bibliography pages as PNG (checker --bib-pdf): DOI or arXiv in each entry, "(Cited on p. ...)", no [?] or ??.
+ B18. When a statement passed B1-B17 with nothing found, go through B1-B4 and B12 again: the errors that escaped were there.
+
+C. FORMAT OF EVERY .tex (canonical preamble of excursion_area_section_v39, in memory topics/latex-pdf-config)
+ C1. Every displayed equation numbered on the right with \label (equation/align/gather/multline); never \[ \], $$ or starred environments for mathematics; \numberwithin{equation}{section}; amsart with reqno.
+ C2. Links: v39 configuration (colorlinks=false, boxes: internal red, citations blue, URL/DOI teal; never hidelinks). All references with \CGref/\CGeqref, never \ref/\eqref; each \label with its CGTip tooltip inline in the preamble (no separate tips file). TOC. Every section with \label.
+ C3. Bibliography: manual thebibliography, AuthorYear keys, DOI in every entry unless none exists (arXiv when appropriate), back-references "(Cited on p./pp. ...)".
+ C4. Author: always \author{V\'ictor Casa\~na-Giner} with the UNED e-mail \email{vcasana1@alumno.uned.es} (order of Doktor, 2026-11-15, for every document and every assistant). Never Rotkiv Ayn\"asac (nor "Rotkin Aynasac") as author and never the address rotkivanyasac@gmail.com.
+ C5. Prose: no itemize/enumerate in a paper; more full stops than semicolons; long paragraphs split. No "Questions"/"Open problems" sections; no heuristics (prove it or leave it out); no paper history (versions, retractions, referees); no "Provenance" paragraphs; no non-standard tags ([N], [C], [LIT]); explicit AMS status.
+ C6. Words and symbols: clock, ordinate(s), envelope forbidden (also in labels, keys, captions), except clockwise/counterclockwise, ordinate in its graph sense and quoted literature titles; mu only Moebius; pi the prime-counting function and pi_RvM his; tau^c_k; no symbol with two meanings.
+ C7. Appendices: \clearpage before \appendix and before each appendix.
+ C8. Figures: PNG (never PDF images), never lower resolution; zip with figures at the root, Python code and its output.
+ C9. Compile with pdflatex several passes: 0 errors, 0 undefined references, 0 multiply defined; a missing package is installed, never removed; the preamble is never changed to compile.
+ C10. His papers: change only what he asks (words, commas, format untouched); propose exact lines and wait for his order; work on a copy and deliver the diff. A new version only when he asks.
+ C11. Deliveries: .tex + .txt (literal copy) + .pdf as loose files and a zip that compiles; new integer version number in every file name; LaTeX and code in English; code in Python with its .txt.
+
+D. THE BOOK THEOREMS AND PROOFS (TP)
+ D1. Single edition: no edition, date, version or "supplement" marks.
+ D2. Hyperlinks to everything. Literature in blue with [Literature]; background chapter of literature theorems.
+ D3. Every entry has SettingBlock or SettingAsIn with the paragraphs defining its symbols and the displays it references (every \ref, \eqref, \CGref, \CGeqref, \autoref, \cref variant); copies identical to the original; settings never truncated.
+ D4. Equation references never resolved to the id of the entry containing them; no self references; equation numbers = real chapter number, no gaps, every quoted number displayed.
+ D5. No generator placeholder ("PROOF NOT LOCATED..."); a cited result carries "cited result" status with its reference. No corrupted text; umlauts as TeX accents.
+ D6. Permanent ids (bookbuild/id_registry.json): never changed or reused; new = max+1.
+ D7. Release with bookbuild/release.sh: VERSION, README version table, AI_GUIDE (where the database is; automatic publication of every version); old atlas/INDEX/SQLite deleted; id_registry.json and reviews/ kept. Say which version and commit were published. "sube git" means everything pending. Process improvements (checker, rules, docs) always go to correctpool at once, with no order needed; papers and drafts are never put on GitHub without his order; TP is released when he asks for a new version.
+ D8. Checks see the symbols the reader sees: a subscripted name (V_T, h_k, S_X) is one symbol, not its base letter; a word in roman type ({\rm RVM}) is a word, not letters; a symbol is defined when it opens a display (also after \tag{...}) or is introduced by reference ("let $A^*$ be as in Lemma ..."). The sentence that the RH framework prescribes ("regarded as proved in this edition") is not an edition mark.
+
+E. HONESTY IN THE ANSWER
+ E1. Classical results are called classical from the first sentence, with their author; never disguised as new.
+ E2. Work inside his programme and his own theorems; literature from LIBRARY TOTAL, not the web.
+ E3. Never "corrected" without having seen it in the output. Report in each answer: the table of A3, the number of changed blocks (--diff) and that all were authorised, the number of reviewed statements and their review number, and what is still pending.
+ E4. Chat in Spanish, formulas in LaTeX display, no "Provenance" or meta paragraphs at the end.
+'''
+
+KINDS = r'(?:Teorema|Lema|Proposici\\?\'?[oó]n|Corolario|Conjetura|Observaci\\?\'?[oó]n|Definici\\?\'?[oó]n|Theorem|Lemma|Proposition|Corollary|Conjecture|Remark|Definition|Hypothesis|Example|Condition|Assumption|Step|Part|Claim|Statement|Criterion|Problem|Principle|Observation|Fact|Question|External input)'
+FORBIDDEN_WORDS = [r'\bclock', r'\bordinates?\b', r'\benvelope']
+OWN_NAMES = [r'Casa(?:\\~n|ñ|n|ny)a', r'Ayn(?:\\"a|ä|a)sac', r'Rotkiv']
+LEFTOVERS = [
+    (r'PROOF NOT LOCATED', 'generator placeholder left in the book'),
+    (r'applies verbatim|verbatim the same|carries over verbatim|the same expansion leads to', 'proof step delegated instead of written out'),
+    (r'H\s{2,}lder|H\?lder|H\ufffdlder', 'corrupted Hölder'),
+    (r'\ufffd', 'mojibake character U+FFFD'),
+    (r'[äöüÄÖÜ]', 'raw umlaut: use TeX accents (\\"o) in TP sources'),
+]
+EDITION_MARKS = [r'\bSupplement\b', r'\bsupplement(?:ary)? (?:to|of) (?:the )?(?:book|edition)',
+                 r'\b(?:new|previous|second|first) edition\b', r'(?<!proved in )\bthis edition\b', r'\bin version v?\d', r'(?<![./\w])v\d+\b(?![.](?:tex|n\d))']
+
+
+def _braced(depth):
+    """Regex for text with balanced braces nested up to depth levels (titles may contain \\ref{...}, \\textnormal{[\\ResolvedLink{..}{..}]})."""
+    p = r'[^{}]*'
+    for _ in range(depth):
+        p = r'(?:[^{}]|\{' + p + r'\})*'
+    return p
+
+
+BRACED = _braced(6)
+
+
+def entries(text):
+    """Split into (uid, title, body) blocks.  A built TP book marks every entry with
+    % BEGIN body/<uid>.tex ... % END body/<uid>.tex; its context paragraphs and displays come before the heading,
+    inside that block, so the block is the unit.  Without markers the text is split at \\ResultHeading."""
+    if '% BEGIN body/U' in text:
+        out = []
+        for m in re.finditer(r'% BEGIN body/(U\d{5})\.tex\n(.*?)% END body/\1\.tex', text, re.S):
+            h = re.search(r'\\ResultHeading\{(U\d{5})\}\{(' + BRACED + r')\}', m.group(2))
+            if h:
+                out.append((m.group(1), h.group(2), m.group(2)))
+        return out
+    parts = re.split(r'(?=\\ResultHeading\{)', text)
+    out = []
+    for p in parts:
+        m = re.match(r'\\ResultHeading\{(U\d{5})\}\{(' + BRACED + r')\}', p)
+        if m:
+            out.append((m.group(1), m.group(2), p))
+    return out
+
+
+def setting_spans(text):
+    """Character spans of the arguments of \\SettingBlock{...} (balanced braces)."""
+    spans = []
+    for m in re.finditer(r'\\SettingBlock\{', text):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            c = text[i]
+            if c == '\\':
+                i += 2
+                continue
+            depth += (c == '{') - (c == '}')
+            i += 1
+        spans.append((m.end(), i))
+    return spans
+
+
+PROOF_MARK = r'\\ProofHeading|\\begin\{proof\}'
+
+
+def tp_statement(b, sp):
+    """Statement of a TP entry: after its Setting (or after its heading notes) and before its proof.
+    The note "PROOF INCLUDED" sits in the heading, so it never marks where the proof starts."""
+    if sp:
+        st = b[sp[-1][1]:]
+    else:
+        m = re.search(r'\\SourceNote\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}', b)
+        st = b[m.end():] if m else b
+    return re.split(PROOF_MARK, st, maxsplit=1)[0]
+
+
+def setting_context(uid, byid, seen=None):
+    """Everything a TP entry may rely on: its own Setting and, through SettingAsIn, the whole chain of earlier entries."""
+    seen = set() if seen is None else seen
+    if uid in seen or uid not in byid:
+        return ''
+    seen.add(uid)
+    b = byid[uid]
+    out = ''.join(b[x:y] for x, y in setting_spans(b))
+    for r in re.findall(r'\\SettingAsIn\{(?:result:)?(U\d{5})\}', b):
+        out += byid.get(r, '') + setting_context(r, byid, seen)
+    return out
+
+
+def balance(s):
+    """Return a list of problems with braces and environments in s."""
+    probs = []
+    s2 = re.sub(r'\\[{}]', '', s)
+    s2 = re.sub(r'(?<!\\)%.*', '', s2)
+    depth = 0
+    for ch in s2:
+        if ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth < 0:
+                probs.append('closing brace without opening brace')
+                depth = 0
+    if depth:
+        probs.append('%d unclosed brace(s)' % depth)
+    stack = []
+    for m in re.finditer(r'\\(begin|end)\{([^}]+)\}', s2):
+        if m.group(1) == 'begin':
+            stack.append(m.group(2))
+        elif not stack or stack[-1] != m.group(2):
+            probs.append('\\end{%s} does not match %s' % (m.group(2), stack[-1] if stack else 'nothing'))
+        else:
+            stack.pop()
+    if stack:
+        probs.append('unclosed environment(s): ' + ', '.join(stack))
+    return probs
+
+
+def check_paper(text, errors, warns):
+    """Format rules for Doktor's manuscripts (LatexRules + excursion_area_section_v39 configuration)."""
+    body = text.split('\\begin{document}', 1)[-1]
+    pre = text.split('\\begin{document}', 1)[0]
+    ctx = lambda m, t=body: t[max(0, m.start() - 50):m.end() + 50].replace('\n', ' ')
+    # Every display numbered on the right and labelled.
+    for m in re.finditer(r'(?<!\\)\\\[|\$\$', body):
+        errors.append('unnumbered display (\\[ or $$): every display must be a numbered, labelled environment: %s' % ctx(m))
+    for m in re.finditer(r'\\begin\{(equation|align|gather|multline|eqnarray)\*\}', body):
+        errors.append('starred (unnumbered) display %s*: %s' % (m.group(1), ctx(m)))
+    for m in re.finditer(r'\\begin\{(equation|align|gather|multline)\}(.*?)\\end\{\1\}', body, re.S):
+        if '\\label' not in m.group(2):
+            warns.append('numbered display without \\label: %s' % ctx(m))
+    if 'reqno' not in pre and 'amsart' in pre:
+        warns.append('amsart without reqno: equation numbers must be on the right')
+    if not re.search(r'\\numberwithin\{equation\}\{section\}', pre):
+        warns.append('missing \\numberwithin{equation}{section}')
+    # Links with border + hover previews + back-references.
+    if re.search(r'hidelinks|colorlinks\s*=\s*true', pre):
+        errors.append('hidelinks/colorlinks=true: use the v39 configuration (colorlinks=false, boxed links)')
+    for need, why in [('pagebackref', 'back-references (Cited on p. ...)'), ('pdfcomment', 'hover tooltips'),
+                      (r'\\CGref', '\\CGref/\\CGeqref macros'), ('pdfborder', 'boxed links'), (r'\\backrefalt', 'Cited on p./pp. format')]:
+        if not re.search(need, pre):
+            errors.append('preamble lacks %s (%s)' % (need.replace('\\\\', '\\'), why))
+    for m in re.finditer(r'(?<![A-Za-z@])\\(eq)?ref\{', body):
+        errors.append('raw \\%sref: use \\CG%sref (hover preview): %s' % (m.group(1) or '', m.group(1) or '', ctx(m)))
+    tips = set(re.findall(r'\\csname CGTip@([^\\]+)\\endcsname', pre))
+    for lb in re.findall(r'\\label\{([^}]+)\}', body):
+        if lb not in tips:
+            warns.append('label %s has no CGTip tooltip in the preamble' % lb)
+    for m in re.finditer(r'\\(section|subsection)\*?\{' + BRACED + r'\}(?!\s*\\label)', body):
+        warns.append('%s without \\label: %s' % (m.group(1), ctx(m)))
+    if '\\tableofcontents' not in body:
+        warns.append('no \\tableofcontents')
+    # Author.
+    au = re.search(r'\\author(?:\[[^\]]*\])?\{([^}]*)\}', text)
+    rotkiv = au and re.search(r'Rotkiv|Rotkin|Ayn(?:\\"a|\\"\{a\}|ä|a)sac', au.group(1))
+    civil = au and re.search(r'Casa(?:\\~n|\\~\{n\}|ñ)a-Giner', au.group(1))
+    if rotkiv:
+        errors.append('author Rotkiv Aynasac is never used (order of 2026-11-15): the author is V\\\'ictor Casa\\~na-Giner with vcasana1@alumno.uned.es (found: %s)' % au.group(1))
+    elif not civil:
+        errors.append('author must be V\\\'ictor Casa\\~na-Giner (found: %s)' % (au.group(1) if au else 'no \\author'))
+    if 'rotkivanyasac@gmail.com' in pre + body:
+        errors.append('e-mail rotkivanyasac@gmail.com is never used: the e-mail is vcasana1@alumno.uned.es')
+    if 'vcasana1@alumno.uned.es' not in pre + body:
+        errors.append('author e-mail vcasana1@alumno.uned.es (UNED) missing')
+    # Bibliography: thebibliography, DOI or arXiv in every item.
+    for m in re.finditer(r'\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})', body, re.S):
+        if not re.search(r'doi|arxiv', m.group(2), re.I):
+            warns.append('reference %s without DOI or arXiv link' % m.group(1))
+    # Prose, not AI-style lists; no Questions/Open problems; no heuristics; no version history.
+    for m in re.finditer(r'\\begin\{(itemize|enumerate|description)\}', body):
+        errors.append('%s list in the paper body: write prose: %s' % (m.group(1), ctx(m)))
+    for m in re.finditer(r'\\section\*?\{[^}]*(Question|Open problem|Open Problem|Problems)[^}]*\}', body):
+        errors.append('section of questions/open problems: %s' % ctx(m))
+    for m in re.finditer(r'\\begin\{heuristic\}|[Hh]euristic(?:ally)?\b', body):
+        warns.append('heuristic material: either prove it or remove it: %s' % ctx(m))
+    for m in re.finditer(r'previous version|earlier version|this version|in version|(?<![A-Za-z0-9.\\])v\d+\b|retract|withdrawn claim|\breferee', body, re.I):
+        errors.append('version-history / referee mention inside the paper: %s' % ctx(m))
+    for m in re.finditer(r'[Pp]rocedencia|[Pp]rovenance', body):
+        errors.append('provenance paragraph: %s' % ctx(m))
+    for m in re.finditer(r'Platt|3\s*\\cdot\s*10\^\{?12', body):
+        warns.append('result depending on numerical zero verification (Platt / 3e12): %s' % ctx(m))
+    # Appendices start on a new page.
+    for m in re.finditer(r'\\appendix', body):
+        if not re.search(r'\\clearpage\s*$', body[:m.start()]):
+            errors.append('\\appendix not preceded by \\clearpage')
+        tail = body[m.end():]
+        for s in re.finditer(r'\\section\{', tail):
+            if not re.search(r'\\clearpage\s*$', tail[:s.start()]):
+                errors.append('appendix section without \\clearpage before it: %s' % tail[s.start():s.start() + 60].replace('\n', ' '))
+
+
+STANDARD_OPS = {'Re', 'Im', 'mod', 'div', 'li', 'Li', 'd', 'e', 'i', 'tr', 'rank', 'supp', 'sgn', 'lcm', 'gcd', 'card', 'meas', 'dist', 'diam', 'ord', 'deg', 'id', 'T'}
+
+
+def lambda_convention(text):
+    """A global convention fixing the domain of the arithmetic functions (terms with argument <= 0 dropped) covers affine arguments."""
+    return re.search(r'defined only for (?:positive )?(?:integers )?\$?[a-z]\s*(?:\\ge|\\geq)\s*1|every sum[^.]{0,60}restricted to arguments|terms? (?:with|whose) (?:an )?argument[^.]{0,60}(?:omitted|excluded|dropped)', text)
+
+
+MATH_ENVS = r'(?:theorem|lemma|proposition|corollary|conjecture|definition|remark|hypothesis|example)'
+
+
+def math_units(text, paper):
+    """Units for the mathematical pass: TP entries, or statement+proof blocks of a manuscript."""
+    if not paper:
+        return [(u, t, b) for u, t, b in entries(text)]
+    out = []
+    for m in re.finditer(r'\\begin\{(' + MATH_ENVS + r')\}(.*?)\\end\{\1\}(\s*\\begin\{proof\}.*?\\end\{proof\})?', text, re.S):
+        lab = re.search(r'\\label\{([^}]+)\}', m.group(2))
+        out.append((lab.group(1) if lab else 'line %d' % (text[:m.start()].count('\n') + 1), m.group(1), m.group(0)))
+    return out
+
+
+def _math_spans(t):
+    """Text of every inline or displayed formula of t."""
+    t = re.sub(r'(?<!\\)%.*', '', t)
+    out = re.findall(r'\$([^$]+)\$', t)
+    out += re.findall(r'\\begin\{(?:equation|align|gather|multline)\*?\}(.*?)\\end\{(?:equation|align|gather|multline)\*?\}', t, re.S)
+    out += re.findall(r'\\\((.*?)\\\)', t, re.S) + re.findall(r'\\\[(.*?)\\\]', t, re.S)
+    # TP displays: \NumberedFormula{n}{target}{body} and \AuditMath{body} (balanced braces)
+    for m in re.finditer(r'\\NumberedFormula\{[^}]*\}\{[^}]*\}\{|\\AuditMath\{', t):
+        i, d = m.end(), 1
+        while d and i < len(t):
+            c = t[i]
+            if c == '\\':
+                i += 2
+                continue
+            d += (c == '{') - (c == '}')
+            i += 1
+        out.append(t[m.end():i - 1])
+    return out
+
+
+def _bound_or_defined_here(v, f):
+    """The letter v is a summation/integration/limit variable of the formula f, is defined by f itself
+    (f starts with "v = ...", "v_k := ..."), is a transpose mark (^T) or names a function space (L^1, L^p)."""
+    w = r'(?<![\\A-Za-z])%s(?![A-Za-z])' % v
+    if re.search(r'\\(?:sum|prod|bigcup|bigcap|max|min|sup|inf|lim|limsup|liminf|int|oint|bigoplus|bigotimes)\s*(?:\\limits)?\s*_\s*(?:\{[^{}]*' + w + r'|' + w + ')', f):
+        return True
+    if re.search(r'(?:\\,)?\s*(?<![A-Za-z])(?:\{\s*(?:\\[,;!]\s*)?(?:d|\\mathrm\{d\})\s*\}|d|\\mathrm\{d\})\s*' + v + r'(?![A-Za-z])', f):
+        return True
+    f0 = re.sub(r'^(?:\s|\\relax|\\boxed\{|\{|\\;|\\begin\{aligned\})*', '', f)
+    if re.match(r'\s*' + v + r'(?![A-Za-z])\s*(?:_\s*(?:\{[^{}]*\}|\w))?\s*(?:\^\s*(?:\{[^{}]*\}|\w))?\s*(?:\([^()]*\))?\s*(?::=|=|\\coloneqq)', f0):
+        return True
+    for lhs in re.findall(r'([^=]*?)(?::=|\\coloneqq)', f0):
+        if re.search(w, lhs):
+            return True
+    if v == 'T' and re.search(r'\^\s*\{?\s*(?:\\(?:mathsf|mathrm|top)\s*\{?\s*)?T', f):
+        return True
+    if v == 'L' and re.search(r'L\s*\^\s*\{?\s*(?:\d|p|q|\\infty)', f):
+        return True
+    if v == 'C' and re.search(r'(?<![\\A-Za-z])C\s*(?:_\s*\{?c\}?\s*)?\^\s*\{?\s*(?:\d|k|r|\\infty)', f):
+        return True
+    if v == 'c' and re.search(r'C\s*_\s*\{?c\}?\s*\^', f):
+        return True
+    return False
+
+
+def check_orphan_letters(units, errors):
+    # TP: the unit is the entry with its Setting chain (ERROR); papers: the result, its proof and the preceding text (WARN)
+    """B9: a single letter that occurs in a formula of a proof and nowhere else in the unit (statement, Setting, proof)
+    is undefined; usually it is a leftover of a renaming (e.g. o(log K) after K was renamed Y)."""
+    for uid, setting, stmt, proof, *whole in units:
+        if not proof:
+            continue
+        everything = setting + ' ' + stmt + ' ' + proof
+        allmath = ' '.join(_math_spans(everything))
+        # a letter that a zero-argument macro of the unit stands for (\newcommand{\Qsf}{Q}) is the same symbol as the
+        # macro: every use of the macro counts as an occurrence of the letter (patch text is applied with the macro expanded)
+        src = (whole[0] if whole else '') + ' ' + everything
+        macro_uses = collections.Counter()
+        for name, body in re.findall(r'\\(?:re)?newcommand\{\\([A-Za-z]+)\}\{\s*(?:\\(?:mathsf|mathrm|mathit)\s*)?\{?\s*([A-Za-z])\s*\}?\s*\}', src):
+            macro_uses[body] += len(re.findall(r'\\%s(?![A-Za-z])' % name, everything))
+        # products of single letters written together (ia_i, py, Ax): runs of 2-3 letters outside commands and \text-like groups
+        plain = re.sub(r'\\(?:mathrm|text|operatorname|mathbb|mathbf|mathcal|mathscr|mathfrak|textnormal|label|ref|eqref|CGref|cite|begin|end)\s*\{[^{}]*\}', ' ', allmath)
+        products = re.findall(r'(?<![\\A-Za-z])[A-Za-z]{2,3}(?![A-Za-z])', plain)
+        seen = set()
+        for f in _math_spans(proof):
+            # a symbol introduced by a reference in the same sentence ("By Lemma 8.4 ... over $(A_X,B_X]$") is defined there
+            i = proof.find(f)
+            sentence = re.split(r'\.\s', proof[max(0, i - 300):i])[-1] if i >= 0 else ''
+            if re.search(r'\\(?:ref|CGref|CGeqref|eqref|cite)\{|\\ResolvedLink\{', sentence):
+                continue
+            g = re.sub(r'\\(?:label|tag|ref|eqref|CGref|CGeqref|cite|ResolvedLink|UniqueTarget)\s*(?:\[[^\]]*\])?\{[^{}]*\}(?:\{[^{}]*\})?', ' ', f)
+            g = re.sub(r'\\(?:mathrm|text|operatorname|mathbb|mathbf|mathcal|mathscr|mathfrak|textnormal|mathsf|mathit|boldsymbol)\s*(?:\{[^{}]*\}|\w)', ' ', g)
+            g = re.sub(r'(?<![A-Za-z\\])[Oo]\s*(?:_\s*(?:\{[^{}]*\}|\\[A-Za-z]+|\w))?\s*(?:\\[,;!]\s*)?(?:\\[Bb]igg?[lr]?|\\left)?\s*[(\[]', ' (', g)
+            g = re.sub(r'(?<![\\A-Za-z])[A-Za-z]\d+', ' ', g)   # labels such as q95, Z1
+            g = re.sub(r'\\(?:rm|it|bf|sf|tt)\b\s*[A-Za-z]+', ' ', g)   # {\rm RVM}: a word in roman type, not letters
+            # 2. column specifications of arrays and tabulars are not letters
+            g = re.sub(r'\\begin\{(?:array|tabular)\}\s*(?:\[[a-z]\])?\s*\{[^{}]*\}', ' ', g)
+            for v in sorted(set(re.findall(r'(?<![\\A-Za-z])([A-Za-z])(?![A-Za-z])', g)) - set('deio')):
+                n = len(re.findall(r'(?<![\\A-Za-z])%s(?![A-Za-z])' % v, allmath)) + sum(run.count(v) for run in products) + macro_uses[v]
+                if n == 1 and v not in seen and not _bound_or_defined_here(v, g):
+                    seen.add(v)
+                    errors.append('MATH %s: the letter %s occurs once, in a formula of the proof, and is defined nowhere in the unit (leftover of a renaming?): %s' % (uid, v, re.sub(r'\s+', ' ', f)[:90]))
+
+
+QUALIFIED = r'through|relative to|via|assuming|given|(?<!un)conditional|modulo|on Theorem|on Conjecture|of the cited'
+
+
+def check_unconditional_titles(text, paper, errors, warns):
+    """B13: a result whose title says "unconditional" may not depend on a cited result (proved only in a reference,
+    e.g. an unrefereed preprint) unless the title says so ("unconditional through Theorem 7.1")."""
+    if not paper:
+        ents = entries(text)
+        cited = {u for u, t, b in ents if re.search(r'\\StateNote\{CITED RESULT', b)}
+        items = [(u, t, set(re.findall(r'result:(U\d{5})', b)) & cited - {u}) for u, t, b in ents]
+    else:
+        body = text.split('\\begin{document}', 1)[-1]
+        envs = list(re.finditer(r'\\begin\{(' + REVIEW_ENVS + r')\}(?:\[((?:[^\[\]]|\[[^\]]*\])*)\])?(.*?)\\end\{\1\}', body, re.S))
+        lab = lambda m: (re.search(r'\\label\{([^}]+)\}', m.group(3)) or [None, None])[1]
+        cited = {lab(m) for m in envs if lab(m) and not re.search(r'\\begin\{proof\}', body[m.end():m.end() + 300])
+                 and (re.search(r'\\cite', m.group(2) or '') or re.search(r'unrefereed|preprint', m.group(3)))}
+        items = []
+        for m in envs:
+            # the environment and its proof, up to the next environment
+            pm = re.match(r'\s*\\begin\{proof\}.*?\\end\{proof\}', body[m.end():], re.S)
+            seg = m.group(3) + (pm.group(0) if pm else '')
+            refs = set(re.findall(r'\\CG(?:eq)?ref\{([^}]+)\}', seg)) & cited - {lab(m)}
+            items.append((lab(m) or m.group(1), m.group(2) or '', refs))
+    for u, title, refs in items:
+        if not refs or not re.search(r'unconditional', title, re.I) or re.search(QUALIFIED, title, re.I):
+            continue
+        strong = re.search(r'(?:^|[:,(]\s*)unconditional\b|unconditional\)?\s*$', re.sub(r'\\\w+\{[^{}]*\}|[{}]', '', title), re.I)
+        msg = 'MATH %s: the title says "unconditional" but the result uses the cited result(s) %s, proved only in a reference: say "through ..." in the title or move it to the conditional class' % (u, ', '.join(sorted(refs)))
+        (errors if strong else warns).append(msg + ('' if strong else ' (check the wording)'))
+
+
+def check_math(text, paper, warns, errors):
+    """Patterns of the mathematical errors that Doktor had to correct (see RULES, section B).
+    These are candidates: every MATH line is checked by hand against RULES section B."""
+    defs = {}
+    # a global convention fixing the domain of lambda/mu (and dropping terms with argument <= 0) covers affine arguments
+    convention = lambda_convention(text)
+    # a letter used as a parameter of a named hypothesis, e.g. LU_k(A,K), and also assigned a value elsewhere
+    params = set(re.findall(r'\\mathrm\{[A-Z]+\}_\{?\w*\}?\(\s*([A-Z])\s*,', text))
+    for v in sorted(params):
+        for m in re.finditer(r'(?<![A-Za-z\\_{])%s\s*(?::=|=)\s*(e\^|\\exp|[0-9])' % v, text):
+            warns.append('MATH symbol %s is a parameter of a named hypothesis and is also assigned a value: %s' % (v, text[max(0, m.start() - 60):m.end() + 30].replace('\n', ' ')))
+            break
+    # TP: a symbol is checked for one meaning per chapter (chapters are independent papers)
+    chap_pos = [m.start() for m in re.finditer(r'\\chapter\*?\{', text)] if not paper else []
+    import bisect
+    def chapter_of(uid):
+        i = text.find('%% BEGIN body/%s.tex' % uid)
+        return bisect.bisect_right(chap_pos, i) if (chap_pos and i >= 0) else 0
+    for uid, kind, b in math_units(text, paper):
+        flat = re.sub(r'\s+', ' ', b)
+        c = lambda m: flat[max(0, m.start() - 60):m.end() + 40]
+        chap = chapter_of(uid)
+        # 3a. division by a parameter whose stated range contains 0
+        for m in re.finditer(r'(?:/\(|/|\\frac\{[^{}]*\}\{)\s*([a-z]?)\s*([a-zA-Z])\s*(?:\)|\})', flat):
+            v = m.group(2)
+            if v in 'nkpqmdNXYTHxzw':
+                continue
+            near = flat[max(0, m.start() - 120):m.end() + 120]
+            if re.search(r'\\mathbf\s*1_\{?%s\s*>\s*0|%s\s*>\s*0|%s\s*\\ne(?:q)?\s*0|%s\s*(?:\\ge|\\geq|>)\s*1' % (v, v, v, v), near):
+                continue
+            if re.search(r'(?<![A-Za-z\\_{])%s\s*(?:\\ge|\\geq|\\geqslant)\s*0|(?<![A-Za-z\\_{])%s\s*\\in\s*\\mathbb\s*\{?[RZ]' % (v, v), flat):
+                warns.append('MATH %s: division by %s while %s=0 is allowed -- treat %s=0 separately: %s' % (uid, v, v, v, c(m)))
+        # 3a. an arithmetic function at an affine argument with no positivity condition in the unit
+        for m in re.finditer(r'\\(lambda|mu|Lambda|Omega|omega|tau|sigma|varphi)\(\s*([^()]*?[a-zA-Z]\s*[a-zA-Z]?\s*[+-]\s*[^()]*?)\)', flat):
+            if not convention and not re.search(r'\\ge\s*1|\\geq\s*1|\\ge 1|>\s*0|\\geq 1|\\mathbb\s*\{?N|positive', flat):
+                warns.append('MATH %s: \\%s(%s) at an affine argument, no condition making it >=1 in this unit' % (uid, m.group(1), m.group(2)[:30]))
+                break
+        # 3a. inequality divided by a factor whose sign depends on a parameter allowed to be negative
+        negs = set(re.findall(r'(?<![A-Za-z\\_{])([a-zA-Z])\s*<\s*0|(?<![A-Za-z\\_{])([a-zA-Z])\s*\\in\s*\\mathbb\s*\{?[RZ]', flat))
+        negs = {x or y for x, y in negs}
+        if negs and re.search(r'[Dd]ivid|[Mm]ultipl\w* (?:both sides|the inequality|by)', flat):
+            warns.append('MATH %s: an inequality is divided or multiplied while %s may be negative -- treat each sign separately' % (uid, ', '.join(sorted(negs))))
+        # 3d. scope claims that need both directions / the quantitative form
+        for m in re.finditer(r'equivalent to|if and only if|\\iff|\\Longleftrightarrow|necessary and sufficient|(?<!in)\bsufficient\b(?!ly)|it suffices|is necessary|is now (?:a theorem|unconditional|\\cite)|holds unconditionally|unconditionally', flat):
+            warns.append('MATH %s: scope claim "%s" -- prove both directions, quantitative form, exact parameter range: %s' % (uid, m.group(0), c(m)))
+        # 3e. unrefereed input used as unconditional
+        if re.search(r'unconditional', flat) and re.search(r'\\cite', flat) and not re.search(r'preprint|unrefereed', flat):
+            warns.append('MATH %s: "unconditional" next to a citation without saying whether it is a refereed result' % uid)
+        # 3f. delegated steps
+        for m in re.finditer(r'[Ss]imilarly|[Aa]nalogously|the same argument|the same expansion|the same proof|as in the proof of|as in the two-point case|mutatis mutandis|one checks|it is easy to see|easily seen|standard argument|by a standard|adaptation of|adapting|we omit|left to the reader|details are omitted', flat, re.I):   # also at the start of a sentence
+            if re.match(r'[^.]{0,20}(?:written out|proved|carried out) in (?:Lemma|Proposition|Theorem|\\S|Section|\\CGref|~)', flat[m.end():m.end() + 60]):
+                continue
+            warns.append('MATH %s: delegated step "%s" -- write the step out: %s' % (uid, m.group(0), c(m)))
+        # 3c. symbol given two different definitions
+        for m in re.finditer(r'(?<![A-Za-z\\_^{])([A-Z])\s*(?::=|=)\s*(e\^\{[^}]*\}|\\[a-z]+\{?[^,;$]{0,15}|[0-9][^,;$]{0,10})', flat):
+            defs.setdefault((chap, m.group(1)), {}).setdefault(re.sub(r'\s', '', m.group(2))[:20], uid)
+    for (chap, v), d in sorted(defs.items()):
+        if len(d) > 1:
+            warns.append('MATH symbol %s defined with %d different values (%s) -- one symbol, one meaning' % (v, len(d), '; '.join('%s in %s' % (k, u) for k, u in list(d.items())[:4])))
+    # 3c. TP: \mathrm/\mathcal names in a statement that its Setting never defines
+    if not paper:
+        byid = {u: b for u, _, b in entries(text)}
+        for uid, title, b in entries(text):
+            sp = setting_spans(b)
+            setting = setting_context(uid, byid)
+            stmt = tp_statement(b, sp)
+            for name in sorted(set(re.findall(r'\\mathrm\{([A-Z][A-Za-z]{1,4})\}', stmt))):
+                if name not in setting and not re.search(r'(?:say|define|denote|let|write)[^.]{0,80}\\mathrm\{%s\}' % name, stmt, re.I):
+                    warns.append('MATH %s: \\mathrm{%s} used in the statement but not defined in its Setting' % (uid, name))
+
+
+# ---------------------------------------------------------------------------
+# Deeper mathematical checks (first index values, reciprocals, domains,
+# definitions before use) and bibliography (registry of verified sources,
+# rendering of the bibliography pages of the PDF).
+
+import random
+
+def _to_py(expr):
+    """Very small LaTeX -> Python arithmetic converter (no sympy needed)."""
+    e = expr
+    e = re.sub(r'\\left|\\right|\\,|\;|\\!|\\big|\\Big|\\bigl|\\bigr|\\Bigl|\\Bigr', '', e)
+    e = re.sub(r'\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}', r'((\1)/(\2))', e)
+    e = re.sub(r'\\frac\s*(\w)\s*(\w)', r'((\1)/(\2))', e)
+    e = re.sub(r'\\cdot|\\times', '*', e)
+    e = re.sub(r'\\(log|exp|sqrt)\b', r'\1', e)
+    e = e.replace('{', '(').replace('}', ')').replace('^', '**')
+    e = re.sub(r'_\(?\w+\)?', '', e)                      # drop subscripts: a_1 -> a
+    if re.search(r'\\[A-Za-z]', e):
+        return None
+    e = re.sub(r'(?<=[0-9A-Za-z)])\s*(?=[A-Za-z(])', '*', e)   # implicit products
+    e = re.sub(r'\b(log|exp|sqrt)\*\(', r'\1(', e)
+    return e
+
+
+def _is_zero(expr, var, value):
+    """True if expr vanishes identically (for random values of the other letters) when var=value."""
+    py = _to_py(expr)
+    if not py:
+        return False
+    import math
+    vals = []
+    for seed in (1, 2):
+        rnd = random.Random(seed)
+        env = {k: rnd.uniform(1.3, 3.7) for k in sorted(set(re.findall(r'[A-Za-z]', py))) if k not in ('log', 'exp', 'sqrt')}
+        env.update(log=math.log, exp=math.exp, sqrt=math.sqrt)
+        env[var] = value
+        try:
+            vals.append(eval(re.sub(r'\b%s\b' % var, '(%r)' % value, py), {'__builtins__': {}}, env))
+        except ZeroDivisionError:
+            return True
+        except Exception:
+            return False
+    return all(abs(v) < 1e-12 for v in vals)
+
+
+def _lower_limit(sub):
+    """(variable, first value) of a summation/product subscript, if it can be read."""
+    for pat, shift in [(r'^\s*([a-zA-Z])\s*=\s*(-?\d+)', 0), (r'(-?\d+)\s*\\le(?:q|qslant)?\s*([a-zA-Z])(?![A-Za-z])', 0),
+                       (r'([a-zA-Z])\s*\\ge(?:q|qslant)?\s*(-?\d+)', 0), (r'(-?\d+)\s*<\s*([a-zA-Z])(?![A-Za-z])', 1),
+                       (r'([a-zA-Z])\s*>\s*(-?\d+)', 1)]:
+        m = re.search(pat, sub)
+        if m:
+            a, b = m.group(1), m.group(2)
+            var, start = (b, int(a)) if a.lstrip('-').isdigit() else (a, int(b))
+            return var, start + shift
+    return None
+
+
+def check_deep(text, paper, warns, errors):
+    for uid, kind, b in math_units(text, paper):
+        flat = re.sub(r'\s+', ' ', b)
+        # First value of every summation/product index: denominators and arithmetic arguments.
+        for m in re.finditer(r'\\(sum|prod)\s*_\s*\{((?:[^{}]|\{[^{}]*\})*)\}(\s*\^\s*(?:\{[^{}]*\}|\S))?', flat):
+            sub = re.sub(r'\\substack\{|\\\\', ' ', m.group(2))
+            ll = _lower_limit(sub)
+            if not ll:
+                continue
+            var, start = ll
+            summand = flat[m.end():m.end() + 160]
+            summand = re.split(r'\\end\{|\\label|\\quad|\\qquad|\.\s|,\s+(?:where|and|so)|\\tag', summand)[0]
+            dens = re.findall(r'\\frac\s*\{[^{}]*\}\s*\{([^{}]*)\}', summand) + re.findall(r'\\frac\s*\w\s*(\w)(?!\s*!)', summand) \
+                + re.findall(r'/\s*\(([^()]*)\)(?!\s*!)', summand) + re.findall(r'/\s*([A-Za-z0-9_]+)(?![A-Za-z0-9_]|\s*!)', summand)
+            # a factorial (j!, (j-1)!) is never zero
+            dens = [re.sub(r'(?:\([^()]*\)|[A-Za-z0-9_]+)\s*!', '1', d) for d in dens]
+            # an index excluded from the product or sum (j\ne i) never meets the excluded value
+            excl = re.findall(r'(?<![A-Za-z\\])%s\s*\\neq?\s*([A-Za-z])(?![A-Za-z])' % var, sub)
+            for d in dens:
+                if any(re.search(r'(?<![A-Za-z\\])%s(?![A-Za-z])' % e, d) for e in excl):
+                    continue
+                if re.search(r'(?<![A-Za-z\\])%s(?![A-Za-z])' % var, d) and _is_zero(d, var, start):
+                    errors.append('MATH %s: first value %s=%d makes the denominator %s zero in \\%s_{%s}' % (uid, var, start, d.strip(), m.group(1), m.group(2)[:40]))
+            # an arithmetic function, not a subscript (g_\omega(k-1/2) is a value of g_\omega)
+            for f, arg in re.findall(r'(?<!_)(?<!_\{)\\(lambda|mu|Lambda|Omega|omega|tau|sigma|varphi|log)\s*\(([^()]*)\)', summand):
+                if re.search(r'(?<![A-Za-z\\])%s(?![A-Za-z])' % var, arg):
+                    py = _to_py(arg)
+                    if py and not re.search(r'[A-Za-z]', re.sub(r'\b%s\b' % var, '', py)):
+                        try:
+                            val = eval(re.sub(r'\b%s\b' % var, '(%d)' % start, py), {'__builtins__': {}}, {})
+                        except Exception:
+                            continue
+                        if (f != 'log' and val < 1) or (f == 'log' and val <= 0):
+                            errors.append('MATH %s: first value %s=%d gives \\%s(%s) with argument %s' % (uid, var, start, f, arg.strip(), val))
+                    elif f != 'log' and not lambda_convention(text):
+                        warns.append('MATH %s: first value %s=%d in \\%s(%s): check the argument is >=1' % (uid, var, start, f, arg.strip()[:30]))
+        # Numerator/denominator: reciprocal of a min/max, and a ratio defined one way and used the other.
+        for m in re.finditer(r'\\(min|max)[^$]{0,60}?\\\}\s*\^\s*\{?-1|\\(min|max)[^$]{0,60}?\)\s*\^\s*\{?-1|(?:\\frac\s*\{?1\}?\s*\{|1/)\s*\\(min|max)', flat):
+            warns.append('MATH %s: reciprocal of a min/max (1/min = max of reciprocals) -- check numerator and denominator: %s' % (uid, flat[max(0, m.start() - 40):m.end() + 40]))
+    ratios = {}
+    for m in re.finditer(r'(\\?[A-Za-z]+(?:_\{?\w+\}?)?)\s*:=\s*\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}', text):
+        ratios[m.group(1)] = (re.sub(r'\s', '', m.group(2)), re.sub(r'\s', '', m.group(3)))
+    for name, (num, den) in ratios.items():
+        for m in re.finditer(re.escape(name) + r'\s*=\s*\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}', text):
+            if (re.sub(r'\s', '', m.group(1)), re.sub(r'\s', '', m.group(2))) == (den, num):
+                errors.append('MATH %s is defined as %s/%s but later written as %s/%s (numerator and denominator swapped)' % (name, num, den, den, num))
+
+    # Domains declared and symbols defined before use.
+    DOMAIN = r'(?:\\in|\\ge|\\geq|\\le|\\leq|>|<|\\ne|\\neq|:=|\\to|\\mid|\\subseteq|\\subset)'
+    if not paper:
+        byid = {u: b for u, _, b in entries(text)}
+        for uid, title, b in entries(text):
+            sp = setting_spans(b)
+            ctxt = setting_context(uid, byid)
+            stmt = tp_statement(b, sp)
+            known = ctxt + stmt
+            math = ' '.join(re.findall(r'\$([^$]+)\$', stmt))
+            math = re.sub(r'\\(?:mathrm|text|operatorname|label|ref|tag|mathbb|mathbf|mathcal|mathscr|mathfrak)\s*(?:\{[^{}]*\}|\w)', ' ', math)
+            math = re.sub(r'\\(?:rm|it|bf|sf|tt)\b\s*[A-Za-z]+', ' ', math)   # {\rm RVM}
+            math = re.sub(r'(?<![A-Za-z\\])[Oo]\s*(?:_\s*(?:\{[^{}]*\}|\\[A-Za-z]+|\w))?\s*\(', ' (', math)   # O(...), O_{p,q}(...)
+            math = re.sub(r'U\^\s*(?:\{[^{}]*\}|\w)', ' ', math)                               # Gowers norms U^k
+            bound = set(re.findall(r'\\(?:sum|prod|max|min|sup|inf|lim|int)\s*_\s*\{?\\?(?:substack\{)?\s*([a-zA-Z])', math))
+            letters = set(re.findall(r'(?<![\\A-Za-z])([A-Za-z])(?![A-Za-z])', math)) - bound - set('edio')
+            missing = []
+            for v in sorted(letters):
+                # a letter may be declared with a subscript (a_1,a_2\in\mathbb N, g_{\mathcal C}) and arguments (C_X(u):=)
+                SUB = r'(?:\s*[_^]\s*(?:\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+|\*)){0,3}(?:\s*\([^()]*\))?'
+                lst = r'(?<![A-Za-z\\])%s(?![A-Za-z])' % v + SUB + r'\s*(?:,\s*[A-Za-z]' + SUB + r'\s*)*'
+                v_ = r'(?<![A-Za-z\\])%s(?![A-Za-z])' % v + SUB
+                defined = (
+                    # symbol set equal to something after write/put/let/set/define/denote/the value/there is, or at the start of a display line
+                    # ($q=1$ after "when" or "if" is a condition, not a definition)
+                    re.search(r'(?:\\q?quad|&|\\\\|\\begin\{[a-z*]+\}(?:\s*\\tag\{[^{}]*\})?|(?:[Ww]rit(?:e|ing)|[Pp]ut|[Ll]et|[Ss]et|[Dd]efine|[Dd]enote|value|[Tt]here (?:is|are))\s+\$)\s*' + v_ + r'\s*=', known)
+                    # inside a leading tuple set equal to a tuple: $(A_1,B_1,Q)=(1,0,1)$ (not $(p,q)=1$, a gcd condition)
+                    or re.search(r'\$\s*\((?:[^()$]*[,(]\s*)?' + v_ + r'\s*[,)][^()$]*\)?\s*=\s*\(', known)
+                    # let/define ... be, maps g:A\to B
+                    or re.search(r'(?:[Ll]et|[Dd]efine|[Ww]rite|[Dd]enote)\s+\$\s*' + v_ + r'\s*(?::|\$\s*(?:be|denote|for))', known)
+                    or re.search(v_ + r'\s*:\s*(?:\\mathbb|\\\{|[A-Z])', known)
+                    # "let $q_j$, $\pi_q$ and $A^*$ be as in the Setting of Lemma ..."
+                    or re.search(r'[Ll]et\s[^.]{0,160}?\$\s*' + v_ + r'\s*\$[^.]{0,80}?\bbe as in\b', known)
+                    # defined by reference: $G_y$ of Definition 9.3, the twists $b_i$ of [2]
+                    or re.search(v_ + r'\s*\$\s*(?:of|as in|from|in)\s+(?:Definition|Lemma|Theorem|Proposition|Hypothesis|Subsection|Section|\\CG|\\ref|\\cite|\{?\\textnormal)', known)
+                    or re.search(r'(?:sets?|intervals?|functions?|maps?|twists?|cutoffs?|coefficients?|sequences?|vectors?|famil(?:y|ies)|class(?:es)?|residues?|norms?)\s+\$\s*' + v_, known))
+                if not defined and not re.search(lst + DOMAIN, known) and not re.search(r'(?:[A-Za-z]' + SUB + r'\s*,\s*)+%s' % v + SUB + r'\s*' + DOMAIN, known) \
+                        and not re.search(r'(?:integers?|reals?|real numbers?|primes?|numbers?|parameters?|fixed|every|each|all|any|constants?)\s*\$?\s*(?:[A-Za-z](?:_\{?\w+\}?)?\s*,\s*)*%s(?![A-Za-z])' % v, known):
+                    missing.append(v)
+            if missing:
+                warns.append('MATH %s: no domain/definition for %s in the statement or its Setting' % (uid, ', '.join(missing)))
+    else:
+        body = text.split('\\begin{document}', 1)[-1]
+        names = set(re.findall(r'\\math(?:rm|cal|scr|frak)\s*\{([A-Za-z]{1,6})\}', body)) - STANDARD_OPS
+        for nm in sorted(names):
+            pat = r'\\math(?:rm|cal|scr|frak)\s*\{%s\}' % nm
+            uses = [m.start() for m in re.finditer(pat, body)]
+            dm = re.search(r'(?:[Dd]efine|[Dd]enote|[Ll]et|[Ww]rite|[Ss]ay that|[Cc]all)[^.]{0,120}' + pat + r'|' + pat + r'[^$.]{0,40}?(?::=|\\coloneqq)|\\begin\{(?:hypothesis|definition|conjecture)\}\[[^\]]*' + pat, body)
+            if dm and uses and uses[0] < dm.start() - 200:
+                warns.append('MATH \\mathrm{%s} is used (offset %d) before it is defined (offset %d): %s' % (nm, uses[0], dm.start(), body[uses[0]:uses[0] + 80].replace('\n', ' ')))
+            if not dm and len(uses) > 1:
+                warns.append('MATH \\mathrm{%s} is used %d times and never defined' % (nm, len(uses)))
+
+
+def check_bib_registry(text, registry, warns):
+    """References already verified in the original are listed in the registry (e.g. claude/<paper>-fuentes-verificadas.md);
+    they are not re-checked.  The others must be checked once and added to the registry at once."""
+    reg = open(registry, encoding='utf-8', errors='replace').read()
+    keys = re.findall(r'\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}', text)
+    todo = [k for k in keys if k not in reg]
+    print('BIB registry %s: %d of %d references already verified (do not re-check them)' % (registry, len(keys) - len(todo), len(keys)))
+    for k in todo:
+        warns.append('BIB %s not in the registry of verified sources: check it once in LIBRARY TOTAL and record it' % k)
+
+
+def render_bib(pdf, outdir, errors, warns):
+    """Render the bibliography pages of the compiled PDF as PNG (to be looked at) and check their text."""
+    import subprocess, os
+    os.makedirs(outdir, exist_ok=True)
+    n = int(re.search(r'Pages:\s*(\d+)', subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout).group(1))
+    full = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
+    pages = full.split('\f')
+    for m in re.finditer(r'\?\?|\[\?\]', full):
+        errors.append('PDF: undefined reference or citation "%s": %s' % (m.group(0), full[max(0, m.start() - 60):m.end() + 20].replace('\n', ' ')))
+    start = None
+    for i in range(len(pages) - 1, -1, -1):
+        if re.search(r'^\s*(References|Bibliography|REFERENCES|BIBLIOGRAPHY)\s*$', pages[i], re.M):
+            start = i + 1
+            break
+    if not start:
+        warns.append('PDF: no References/Bibliography page found')
+        return
+    subprocess.run(['pdftoppm', '-png', '-r', '110', '-f', str(start), '-l', str(n), pdf, os.path.join(outdir, 'bib')], check=True)
+    bibtext = '\n'.join(pages[start - 1:])
+    bibtext = bibtext.split(re.search(r'(References|Bibliography|REFERENCES|BIBLIOGRAPHY)', bibtext).group(0), 1)[-1]
+    items = [x for x in re.split(r'\n\s*(?=\[\w[^\]]{0,30}\]\s)', bibtext) if x.strip()]
+    for it in items:
+        head = ' '.join(it.split())[:70]
+        if not re.search(r'doi|arXiv|arxiv', it):
+            warns.append('PDF bibliography: entry without DOI/arXiv as printed: %s' % head)
+        if not re.search(r'Cited on', it):
+            warns.append('PDF bibliography: entry without "(Cited on p. ...)": %s' % head)
+    for f in sorted(os.listdir(outdir)):
+        if f.startswith('bib') and f.endswith('.png'):
+            print('BIB PNG to look at:', os.path.join(outdir, f))
+
+
+
+def check_names_exponents(text, paper, warns, errors):
+    """Variable collisions, renamings between parts of the text, and exponent errors."""
+    body = text.split('\\begin{document}', 1)[-1] if paper else text
+    # Renaming: variant letters for the same role used side by side.
+    for a, b in [(r'\\epsilon\b', r'\\varepsilon\b'), (r'\\phi\b', r'\\varphi\b'), (r'\\rho\b', r'\\varrho\b'),
+                 (r'\\theta\b', r'\\vartheta\b'), (r'\\kappa\b', r'\\varkappa\b')]:
+        na, nb = len(re.findall(a, body)), len(re.findall(b, body))
+        if na and nb:
+            warns.append('MATH both %s (%d times) and %s (%d times) are used: same object renamed, or two objects too alike' % (a.strip('\\b').replace('\\\\', '\\'), na, b.strip('\\b').replace('\\\\', '\\'), nb))
+    # Renaming: a named hypothesis or object written with different parameter letters in different places.
+    sig = {}
+    for m in re.finditer(r'\\mathrm\{([A-Z][A-Za-z]{0,5})\}\s*_\s*\{?([A-Za-z0-9\']{1,4})\}?\s*\(([^()]{1,30})\)', body):
+        args = tuple(x.strip() for x in m.group(3).split(','))
+        if all(re.fullmatch(r'\\?[A-Za-z]+', x) for x in args):
+            sig.setdefault(m.group(1), {}).setdefault(args, body[:m.start()].count('\n') + 1)
+    for nm, d in sig.items():
+        if len(d) > 1:
+            warns.append('MATH \\mathrm{%s} appears with different parameter letters: %s -- renamed in part of the text?' % (nm, '; '.join('(%s) line %d' % (', '.join(k), v) for k, v in d.items())))
+    for uid, kind, b in math_units(text, paper):
+        if not paper:      # in TP the Setting is context, not part of the statement or proof of the entry
+            sp = setting_spans(b)
+            b = ''.join(b[i] for i in range(len(b)) if not any(x <= i < y for x, y in sp)) if sp else b
+        flat = re.sub(r'\s+', ' ', b)
+        # Collision: a letter fixed as a parameter and also used as a summation/product index in the same unit.
+        # "for every k" is a universal quantifier, not a fixed parameter: only Let / Fix / fixed fix a letter
+        fixed = set(re.findall(r'(?:[Ll]et|[Ff]ix|fixed)\s*\$\s*([A-Za-z])\s*(?:\\ge|\\geq|\\in|>|,|\$)', flat))
+        bound = set(re.findall(r'\\(?:sum|prod)\s*_\s*\{\s*(?:\\substack\{)?\s*(?:-?\d+\s*\\le(?:q)?\s*)?([A-Za-z])(?![A-Za-z])', flat))
+        for v in sorted(fixed & bound):
+            warns.append('MATH %s: %s is fixed as a parameter and also used as a summation index -- variable collision' % (uid, v))
+        # Collision: one letter declared in two different sets in the same unit.
+        doms = {}
+        for m in re.finditer(r'(?<![A-Za-z\\_])([A-Za-z])\s*\\in\s*(\\mathbb\s*\{?[NZQRC]\}?)', flat):   # a subscript (q_i) is not the letter declared
+            doms.setdefault(m.group(1), set()).add(re.sub(r'[\s{}]', '', m.group(2)))
+        for v, d in doms.items():
+            if len(d) > 1:
+                warns.append('MATH %s: %s is declared in different sets (%s) in the same unit' % (uid, v, ', '.join(sorted(d))))
+        # Exponents: braces, ambiguous 1/2+epsilon, statement vs end of proof.
+        for m in re.finditer(r'\^\s*-\s*[0-9A-Za-z]', flat):
+            errors.append('MATH %s: exponent without braces (renders only the sign): %s' % (uid, flat[max(0, m.start() - 20):m.end() + 10]))
+        for m in re.finditer(r'\^\s*\{?\s*1/2\s*\}\s*\+\s*\\varepsilon|\^\s*\\frac12\s*\+\s*\\varepsilon|\^\s*\\tfrac12\s*\+\s*\\varepsilon', flat):
+            errors.append('MATH %s: "+\\varepsilon" outside the exponent (x^{1/2}+eps instead of x^{1/2+eps}): %s' % (uid, flat[max(0, m.start() - 20):m.end() + 10]))
+        for m in re.finditer(r'\}\s*\^\s*\{[^{}]*\}\s*\^\s*[{\w]', flat):
+            warns.append('MATH %s: double superscript / nested exponent, check grouping: %s' % (uid, flat[max(0, m.start() - 20):m.end() + 10]))
+        if re.search(PROOF_MARK, flat):
+            stmt, proof = re.split(PROOF_MARK, flat, maxsplit=1)
+            def exps(t):
+                return set(re.sub(r'\s', '', x) for x in re.findall(r'(?:O\s*\(|\\ll|\\le|o\s*\()\s*[^$]{0,25}?(?<![A-Za-z])([XxNTBHY])\s*\^\s*\{([^{}]{1,25})\}', t) for x in [x[0] + '^' + x[1]])
+            es, ep = exps(stmt), exps(proof[-1500:])
+            for e in es:
+                base = e.split('^')[0]
+                ends = [x for x in ep if x.startswith(base + '^')]
+                if ends and e not in ends:
+                    warns.append('MATH %s: statement has %s but the end of the proof has %s -- check the exponent' % (uid, e, ', '.join(sorted(ends))))
+
+
+
+# ---------------------------------------------------------------------------
+# Unrequested changes, and review marks in LaTeX.
+
+REVIEWERS = {
+    # name: (macro, counter, colour name, rgb, label printed in the margin)
+    'claude': ('VCGreviewed', 'VCGreviewcount', 'VCGgreen', '0,0.45,0.15', 'Claude'),
+    'codex': ('VCGreviewedCodex', 'VCGreviewcountCodex', 'VCGblue', '0,0.25,0.7', 'Codex'),
+    'chatgpt': ('VCGreviewedChatGPT', 'VCGreviewcountChatGPT', 'VCGorange', '0.75,0.35,0', 'ChatGPT'),
+    'copilot': ('VCGreviewedCopilot', 'VCGreviewcountCopilot', 'VCGpurple', '0.45,0.1,0.55', 'Copilot'),
+}
+
+
+def review_preamble(reviewer='claude'):
+    """Preamble block defining one reviewer's mark; each reviewer has its own macro, counter, colour and final total.
+    The Claude block is exactly the one of checker v7, so files marked before stay recognised."""
+    mac, cnt, col, rgb, who = REVIEWERS[reviewer]
+    return (PREAMBLE_TEMPLATE.replace('@WHO@', who).replace('@MAC@', mac).replace('@CNT@', cnt)
+            .replace('@COL@', col).replace('@RGB@', rgb))
+
+
+PREAMBLE_TEMPLATE = r"""
+% CorrectVCG review marks: every statement reviewed by @WHO@ carries \@MAC@{n},
+% n = how many times that statement has been reviewed.  \VCGshowreviewsfalse hides the marks.
+\makeatletter
+\@ifundefined{@MAC@}{%
+\newcounter{@CNT@}
+\newif\ifVCGshowreviews \VCGshowreviewstrue
+\definecolor{@COL@}{rgb}{@RGB@}
+\newcommand{\@MAC@}[1]{\stepcounter{@CNT@}\ifVCGshowreviews\marginpar{\raggedright\tiny\textcolor{@COL@}{Reviewed by @WHO@\\ (review~#1)}}\fi}
+\AtEndDocument{\ifVCGshowreviews\par\medskip\noindent{\small\textcolor{@COL@}{Statements reviewed by @WHO@: \arabic{@CNT@}.}}\fi}
+}{}
+\makeatother
+"""
+
+
+REVIEW_PREAMBLE = review_preamble('claude')
+MARK_ANY = r'\\VCGreviewed(?:Codex|ChatGPT|Copilot)?\{\d+\}'
+
+
+def mark_re(reviewer):
+    return r'\\' + REVIEWERS[reviewer][0] + r'\{(\d+)\}'
+
+
+def strip_review_marks(text):
+    """Review marks and their preamble blocks are not text changes."""
+    for r in REVIEWERS:
+        text = text.replace(review_preamble(r) + '\n', '').replace(review_preamble(r), '')
+    return re.sub(MARK_ANY, '', text)
+
+
+def marks_by_unit(text, reviewer):
+    """(unit, n) for every mark of one reviewer."""
+    return sorted((unit_of(text, m.start()), int(m.group(1))) for m in re.finditer(mark_re(reviewer), text))
+
+REVIEW_ENVS = r'(?:theorem|lemma|proposition|corollary|conjecture|definition|remark|hypothesis|example)'
+
+
+def unit_of(text, pos):
+    """Label of the statement (or TP entry) that contains position pos."""
+    tp = [m for m in re.finditer(r'\\ResultHeading\{(U\d{5})\}', text[:pos])]
+    if tp:
+        return tp[-1].group(1)
+    lab = [m for m in re.finditer(r'\\label\{([^}]+)\}', text[:pos])]
+    return lab[-1].group(1) if lab else 'preamble'
+
+
+def check_diff(old_path, text, allowed_path, errors, warns, reviewer='claude'):
+    """Every change between the previous version and this one must be a requested correction.
+    allowed_path lists, one per line, the labels / TP ids whose text may change."""
+    import difflib
+    old_text = strip_embedded(open(old_path, encoding='utf-8', errors='replace').read())
+    for r in sorted(REVIEWERS):
+        if r != reviewer and marks_by_unit(old_text, r) != marks_by_unit(text, r):
+            errors.append('REVIEW marks of %s changed by %s: %s -> %s (only %s may touch them)' % (
+                r, reviewer, marks_by_unit(old_text, r), marks_by_unit(text, r), r))
+        if r != reviewer and (review_preamble(r) in old_text) != (review_preamble(r) in text):
+            errors.append('REVIEW preamble block of %s added or removed by %s' % (r, reviewer))
+    old = strip_review_marks(old_text).rstrip('\n').splitlines()
+    text = strip_review_marks(text)
+    new = text.rstrip('\n').splitlines()
+    allowed = set()
+    if allowed_path:
+        allowed = {x.strip() for x in open(allowed_path, encoding='utf-8').read().split() if x.strip()}
+    offsets, acc = [], 0
+    for ln in new:
+        offsets.append(acc)
+        acc += len(ln) + 1
+    n = 0
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+        if tag == 'equal':
+            continue
+        n += 1
+        where = unit_of(text, offsets[min(j1, len(new) - 1)] if new else 0)
+        snippet = (' '.join(old[i1:i2])[:90] + '  -->  ' + ' '.join(new[j1:j2])[:90]).replace('\t', ' ')
+        if allowed and where not in allowed:
+            errors.append('UNREQUESTED change in %s (lines %d-%d), not in the list of requested corrections: %s' % (where, j1 + 1, j2, snippet))
+        elif not allowed:
+            warns.append('CHANGE %d in %s (lines %d-%d): justify it with a requested correction or undo it: %s' % (n, where, j1 + 1, j2, snippet))
+    print('DIFF against %s: %d changed blocks' % (old_path, n))
+
+
+def mark_reviewed(path, out, which, reviewer='claude'):
+    """Write a copy of path in which every reviewed statement carries the reviewer's mark (n incremented on each review).
+    Only that reviewer's marks are added or incremented; every other reviewer's mark stays as it is."""
+    mac = REVIEWERS[reviewer][0]
+    full = open(path, encoding='utf-8').read()
+    t = strip_embedded(full)
+    tail = full[len(t):] if full.startswith(t) else ''
+    if '\\newcommand{\\%s}' % mac not in t:
+        t = t.replace('\\begin{document}', review_preamble(reviewer) + '\n\\begin{document}', 1)
+    sel = None if which == 'all' else {x.strip() for x in open(which, encoding='utf-8').read().split() if x.strip()}
+    count = [0]
+
+    def bump(block, key):
+        if sel is not None and key not in sel:
+            return block
+        count[0] += 1
+        m = re.search(mark_re(reviewer), block)
+        if m:
+            return block[:m.start()] + '\\%s{%d}' % (mac, int(m.group(1)) + 1) + block[m.end():]
+        return None
+
+    def env(m):
+        lab = re.search(r'\\label\{([^}]+)\}', m.group(0))
+        key = lab.group(1) if lab else None
+        b = bump(m.group(0), key)
+        if b is not None:
+            return b
+        head = re.match(r'\\begin\{' + REVIEW_ENVS + r'\}(?:\[(?:[^\[\]]|\[[^\]]*\])*\])?(?:\s*\\label\{[^}]+\})?', m.group(0))
+        rest = m.group(0)[head.end():]
+        own = re.match(r'(?:' + MARK_ANY + r')*', rest).end()   # after the marks already there
+        return m.group(0)[:head.end()] + rest[:own] + '\\%s{1}' % mac + rest[own:]
+    if '\\ResultHeading{' in t:
+        def entry(m):
+            b = bump(m.group(0), m.group(1))
+            if b is not None:
+                return b
+            i = m.start(2) - m.start(0) + len(m.group(2))
+            own = re.match(r'(?:' + MARK_ANY + r')*', m.group(0)[i:]).end()
+            return m.group(0)[:i + own] + '\\%s{1}' % mac + m.group(0)[i + own:]
+        t = re.sub(r'\\ResultHeading\{(U\d{5})\}(\{' + BRACED + r'\})(?:(?!\\ResultHeading\{).)*', entry, t, flags=re.S)
+    else:
+        t = re.sub(r'\\begin\{(' + REVIEW_ENVS + r')\}.*?\\end\{\1\}', env, t, flags=re.S)
+    head = EMBED_HEADER if full.startswith(EMBED_HEADER) else ''
+    i = full.find('\n' + EMBED_BEGIN)
+    open(out, 'w', encoding='utf-8').write(head + t + (full[i + 1:] if i >= 0 else ''))
+    print('MARKED %d statements reviewed by %s in %s' % (count[0], REVIEWERS[reviewer][4], out))
+
+
+def check_review_marks(text, paper, errors, reviewer='claude'):
+    """After a review, every statement must carry this reviewer's mark."""
+    own = '\\%s{' % REVIEWERS[reviewer][0]
+    if '\\ResultHeading{' in text:
+        for u, title, b in entries(text):
+            if own not in b:
+                errors.append('REVIEW mark of %s missing in %s (%s)' % (REVIEWERS[reviewer][4], u, title[:50]))
+    else:
+        for m in re.finditer(r'\\begin\{(' + REVIEW_ENVS + r')\}(.*?)\\end\{\1\}', text, re.S):
+            if own not in m.group(2):
+                lab = re.search(r'\\label\{([^}]+)\}', m.group(2))
+                errors.append('REVIEW mark of %s missing in %s %s' % (REVIEWERS[reviewer][4], m.group(1), lab.group(1) if lab else 'line %d' % (text[:m.start()].count('\n') + 1)))
+
+
+EMBED_BEGIN = '# BEGIN CORRECTVCG'
+EMBED_END = '# END CORRECTVCG'
+EMBED_HEADER = ('% CorrectVCG: after \\end{document} this file carries every correction rule and the checker (LaTeX ignores them).\n'
+                '% Never remove that block unless Doktor asks. Before any change run:\n'
+                "% sed -n '/^# BEGIN CORRECTVCG/,/^# END CORRECTVCG/p' THIS.tex > correctvcg_check.py && python3 correctvcg_check.py --rules && python3 correctvcg_check.py --paper THIS.tex\n")
+
+
+def strip_embedded(text):
+    """The checker never checks its own embedded copy (nor the header comment that announces it)."""
+    i = text.find('\n' + EMBED_BEGIN)
+    if i >= 0:
+        text = text[:i + 1]
+    return text.replace(EMBED_HEADER, '')
+
+
+def embed(path, out):
+    """Write a copy of path that carries this checker after \\end{document} and a header comment saying how to use it."""
+    full = open(path, encoding='utf-8').read()
+    i = full.find('\n' + EMBED_BEGIN)
+    old = re.search(r'CorrectVCG checker \(version (\d+)\)', full[i:]) if i >= 0 else None
+    mine = int(re.search(r'CorrectVCG checker \(version (\d+)\)', __doc__).group(1))
+    if old and int(old.group(1)) > mine:
+        raise SystemExit('%s already carries checker version %s, newer than this one (%d): extract and use that one' % (path, old.group(1), mine))
+    t = strip_embedded(full)
+    t = t.rstrip('\n') + '\n'
+    if '\\end{document}' not in t:
+        raise SystemExit('no \\end{document} in %s' % path)
+    me = open(os.path.abspath(__file__), encoding='utf-8').read()
+    # when run from a copy extracted with sed, drop its own BEGIN/END marker lines
+    me = '\n'.join(l for l in me.splitlines() if not (l.startswith(EMBED_BEGIN) or l.startswith(EMBED_END))) + '\n'
+    t = EMBED_HEADER + t + '\n' + EMBED_BEGIN + '  (CorrectVCG checker, ignored by LaTeX; extract with the sed line at the top)\n' + me.rstrip('\n') + '\n' + EMBED_END + '\n'
+    open(out, 'w', encoding='utf-8').write(t)
+    print('EMBEDDED checker (%d lines) in %s' % (me.count('\n') + 1, out))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('file', nargs='?')
+    ap.add_argument('--previous', help='previous version of the same chapter, to check that ids are stable')
+    ap.add_argument('--verified', help='registry of verified sources (markdown); listed references are not re-checked')
+    ap.add_argument('--bib-pdf', help='compiled PDF: render its bibliography pages as PNG and check them')
+    ap.add_argument('--diff', help='previous version: every changed block must be a requested correction')
+    ap.add_argument('--allowed', help='with --diff: labels / TP ids whose text may change (one per line)')
+    ap.add_argument('--mark', help='write a copy with the review marks of --reviewer (Claude \\VCGreviewed{n}, Codex \\VCGreviewedCodex{n}, ChatGPT \\VCGreviewedChatGPT{n}, Copilot \\VCGreviewedCopilot{n}) to this path (then stop)')
+    ap.add_argument('--mark-which', default='all', help='with --mark: "all" or a file of labels / TP ids reviewed')
+    ap.add_argument('--require-review', action='store_true', help='ERROR for every statement without the review mark of --reviewer')
+    ap.add_argument('--reviewer', default='claude', choices=sorted(REVIEWERS), help='who reviews: claude (default), codex, chatgpt or copilot; each has its own marks and never touches the others')
+    ap.add_argument('--rules', action='store_true', help='print every correction Doktor has made (read before working)')
+    ap.add_argument('--embed', help='write a copy of the .tex that carries this checker after \\end{document} (then stop)')
+    ap.add_argument('--paper', action='store_true', help='check one of his manuscripts (format rules) instead of a TP chapter')
+    ap.add_argument('--chapter', help='chapter number, e.g. 36 (inferred from tags if omitted)')
+    a = ap.parse_args()
+    if a.rules:
+        print(RULES)
+        return
+    if a.embed:
+        embed(a.file, a.embed)
+        return
+    if a.mark:
+        mark_reviewed(a.file, a.mark, a.mark_which, a.reviewer)
+        return
+    marked = strip_embedded(open(a.file, encoding='utf-8', errors='replace').read())
+    # review marks (of any reviewer) are invisible to every content check, so the result never depends on who reviewed
+    text = re.sub(MARK_ANY, '', marked)
+    errors, warns = [], []
+
+    tags = re.findall(r'\\tag\{([^}]*)\}', text)
+    ch = a.chapter or (Counter(t.split('.')[0] for t in tags).most_common(1)[0][0] if tags else None)
+    targets = set(re.findall(r'\\UniqueTarget\{([^}]+)\}', text)) | set(re.findall(r'\\label\{([^}]+)\}', text)) \
+        | set(re.findall(r'\\hypertarget\{([^}]+)\}', text)) | set(re.findall(r'\\NumberedFormula\{[^}]*\}\{([^}]+)\}', text))
+    ids = [u for u, _, _ in entries(text)]
+    idset = set(ids)
+
+    # 1. Equation tags: no duplicates, no gaps inside this chapter.
+    # Displays copied into Setting blocks repeat their tag; they must be identical to the original.
+    settings = setting_spans(text)
+    inside = lambda pos: any(a <= pos < b for a, b in settings)
+    disp = {}
+    for m in re.finditer(r'\\begin\{(equation\*?|align\*?|gather\*?|multline\*?)\}(.*?)\\end\{\1\}', text, re.S):
+        for t in re.findall(r'\\tag\{([^}]*)\}', m.group(2)):
+            body_eq = re.sub(r'\s+', '', m.group(2))
+            disp.setdefault(t, []).append((inside(m.start()), body_eq))
+    for t, lst in disp.items():
+        originals = [b for ins, b in lst if not ins]
+        if len(originals) > 1:
+            errors.append('equation tag (%s) is displayed %d times outside Setting blocks' % (t, len(originals)))
+        # A display that lives in source prose (not in an entry) appears in TP only inside Settings: allowed.
+        ref = originals[0] if originals else lst[0][1]
+        if any(b != ref for ins, b in lst if ins):
+            errors.append('Setting copy of (%s) differs from the original display' % t)
+    if ch and not a.paper:
+        nums = sorted(int(t.split('.')[1]) for t in tags if re.fullmatch(r'%s\.\d+' % re.escape(ch), t))
+        if nums:
+            missing = sorted(set(range(nums[0], nums[-1] + 1)) - set(nums))
+            if missing:
+                errors.append('equation numbers missing in chapter %s: %s' % (ch, ', '.join('(%s.%d)' % (ch, k) for k in missing)))
+        # every equation number quoted in the text must be displayed somewhere
+        quoted = set(re.findall(r'\((%s\.\d+)\)' % re.escape(ch), re.sub(r'\\tag\{[^}]*\}', '', text)))
+        for q in sorted(quoted - set(tags), key=lambda x: int(x.split('.')[1])):
+            errors.append('(%s) is quoted but never displayed in the chapter' % q)
+
+    # 2. Links must resolve.
+    for lb in sorted(set(re.findall(r'\\ResolvedLink\{([^}]+)\}', text))):
+        if lb not in targets:
+            errors.append('ResolvedLink to missing target %s' % lb)
+    for lb in sorted(set(re.findall(r'\\ref\{result:(U\d{5})\}', text))):
+        if lb not in idset:
+            warns.append('reference to entry %s outside this file (check it exists in the book)' % lb)
+    for lb in sorted(set(re.findall(r'\\(?:CG)?(?:eq)?ref\{((?!result:)[^}]+)\}', text))):
+        if lb not in targets:
+            errors.append('raw \\ref/\\eqref/\\CGref to unknown label %s (generator did not resolve it)' % lb)
+
+    # 3. Entry-level checks.
+    for uid, title, body in entries(text):
+        # an equation statement must not be replaced by the id of the theorem that contains it
+        # The symptom: an entry id printed bare, without "Theorem~", "Lemma~", ... in front,
+        # where the source referred to an equation inside that entry.
+        for m in re.finditer(r'(\S{0,25}?)~?\\ref\{result:(U\d{5})\}', body):
+            before = body[max(0, m.start() - 160):m.start() + len(m.group(1))]
+            ok_single = re.search('(?i:' + KINDS + r')s?(?:~|\s)*$', before)
+            ok_list = re.search('(?i:' + KINDS + r')s(?:~|\s)*(?:\\ref\{result:U\d{5}\}\s*(?:,|and|or|--)\s*)+(?:~|\s)*$', before)
+            if not (ok_single or ok_list):
+                errors.append('%s: bare entry id %s -- probably an equation reference resolved to the id of its theorem: %s'
+                              % (uid, m.group(2), body[max(0, m.start() - 50):m.end() + 30].replace('\n', ' ')))
+        sp = setting_spans(body)
+        no_setting = ''.join(body[i] for i in range(len(body)) if not any(x <= i < y for x, y in sp)) if sp else body
+        # only the entry itself counts: the context paragraphs before its heading may announce it
+        hpos = no_setting.find('\\ResultHeading{%s}' % uid)
+        if hpos > 0:
+            no_setting = no_setting[hpos:]
+        if re.search(r'\\ref\{result:%s\}' % uid, no_setting):
+            errors.append('%s: entry refers to itself (circular reference)' % uid)
+        for p in balance(re.sub(r'\\(?:begin|end)\{LitEntry\}', '', body)):
+            errors.append('%s (%s): %s' % (uid, title[:50], p))
+        sb = re.search(r'\\Setting(?:Block|AsIn)\{', body)
+        if 'PROOF INCLUDED' in body and not sb and not title.lower().startswith(('remark', 'definition')):
+            warns.append('%s (%s): no Setting block -- check that every symbol of the statement is defined' % (uid, title[:50]))
+
+    # 4. Duplicate ids, id stability.
+    for u, n in Counter(ids).items():
+        if n > 1:
+            errors.append('entry id %s used %d times' % (u, n))
+    if a.previous:
+        old = {t: u for u, t, _ in entries(strip_embedded(open(a.previous, encoding='utf-8', errors='replace').read()))}
+        new = {t: u for u, t, _ in entries(text)}
+        for t, u in new.items():
+            if t in old and old[t] != u:
+                errors.append('id changed for "%s": %s -> %s' % (t[:60], old[t], u))
+        new_ids = set(new.values())
+        for t in sorted(set(old) - set(new)):
+            if old[t] not in new_ids:      # same id with a new heading (e.g. a number added) has not disappeared
+                warns.append('entry disappeared since previous version: %s "%s"' % (old[t], t[:60]))
+
+    # 5. Forbidden content.
+    if a.paper:
+        check_paper(text, errors, warns)
+    else:
+        # rule C1 holds for every .tex: a TP display is numbered (equation* with \tag) or it is an error
+        _bd = text.find('\\begin{document}')
+        for m in re.finditer(r'(?<!\\)\\\[|\$\$', text):
+            if m.start() < _bd:
+                continue  # macro definitions in the preamble are not displays
+            where = unit_of(text, m.start())
+            errors.append('unnumbered display (\\[ or $$) in %s: every display must be numbered: %s' % (where, text[m.start():m.start() + 70].replace('\n', ' ')))
+    check_math(text, a.paper, warns, errors)
+    check_unconditional_titles(text, a.paper, errors, warns)
+    if not a.paper:
+        byid = {u: b for u, _, b in entries(text)}
+        units = []
+        for u, _, b in entries(text):
+            sp = setting_spans(b)
+            parts = re.split(PROOF_MARK, b, maxsplit=1)
+            units.append((u, setting_context(u, byid), tp_statement(b, sp), parts[1] if len(parts) > 1 else '', b))
+    else:
+        body = text.split('\\begin{document}', 1)[-1]
+        units = []
+        for m in re.finditer(r'\\begin\{(' + REVIEW_ENVS + r')\}(.*?)\\end\{\1\}\s*(\\begin\{proof\}.*?\\end\{proof\})?', body, re.S):
+            lab = re.search(r'\\label\{([^}]+)\}', m.group(2))
+            units.append((lab.group(1) if lab else m.group(1), body[max(0, m.start() - 2500):m.start()], m.group(2), m.group(3) or ''))
+    check_orphan_letters(units, errors if not a.paper else warns)
+    check_deep(text, a.paper, warns, errors)
+    check_names_exponents(text, a.paper, warns, errors)
+    if a.diff:
+        check_diff(a.diff, marked, a.allowed, errors, warns, a.reviewer)
+    if a.require_review:
+        check_review_marks(marked, a.paper, errors, a.reviewer)
+    if a.verified:
+        check_bib_registry(text, a.verified, warns)
+    if a.bib_pdf:
+        render_bib(a.bib_pdf, os.path.splitext(a.bib_pdf)[0] + '_bib_png', errors, warns)
+    for pat in FORBIDDEN_WORDS:
+        for m in re.finditer(pat, text, re.I):
+            ctx = text[max(0, m.start() - 90):m.end() + 90]
+            # allowed (Doktor, 2026-12-16): "clockwise"/"counterclockwise"; "ordinate" in its graph sense (vertical
+            # coordinate of points, vertices, a plot or an axis); quoted titles in the bibliography
+            if m.group(0).lower().startswith('clock') and text[m.end():m.end() + 4].lower() == 'wise':
+                continue
+            if 'ordinate' in m.group(0).lower() and re.search(r'vertex|vertices|second coordinate|plot|graph|axis|abscissa', ctx, re.I):
+                continue
+            # graph sense also when the ordinates belong to explicit points of the plane: "$(a,b)$ and $(1,0)$ have decreasing ordinates"
+            if 'ordinate' in m.group(0).lower() and re.search(r'\$\([^$()]+,[^$()]+\)\$\s+(?:and\s+\$\([^$()]+,[^$()]+\)\$\s+)?ha(?:ve|s)\s+(?:\w+\s+)?ordinates?$', text[max(0, m.start() - 160):m.end()]):
+                continue
+            line_start = text.rfind('\n', 0, m.start()) + 1
+            if re.search(r'\\bibitem|\\BibEntry|BibLabel|\\textit\{|\\emph\{', text[max(line_start - 300, 0):m.start()]) and re.search(r'(?i)\bzeros? of the riemann|J\. |Proc\.|Acta|Math\.', ctx):
+                continue
+            errors.append('forbidden word "%s" near: %s' % (m.group(0), text[max(0, m.start() - 40):m.end() + 40].replace('\n', ' ')))
+    # His own work is never cited and never imported: his drafts may contain errors.  In a manuscript
+    # his name is allowed only as author of the document itself, so only the bibliography and the citations are scanned.
+    own_scope = text
+    if not a.paper:
+        # TP: his name is allowed only as author of the book (title page; the PDF metadata are in the preamble).
+        # Everywhere else it is a citation or a mark of material imported from one of his drafts, which may contain
+        # errors and is never an authority: it must be re-proved in the book (rule 9). The whole body is scanned.
+        own_scope = re.sub(r'\\begin\{titlepage\}.*?\\end\{titlepage\}', ' ', text.split('\\begin{document}', 1)[-1], flags=re.S)
+    if a.paper:
+        own_scope = '\n'.join(re.findall(r'\\begin\{thebibliography\}.*?\\end\{thebibliography\}', text, re.S)) \
+            + '\n' + ' '.join(re.findall(r'\\cite[pt]?\*?(?:\[[^\]]*\])?\{([^}]*)\}', text))
+    for pat in OWN_NAMES:
+        for m in re.finditer(pat, own_scope):
+            errors.append("his own work cited or imported (never cite Casana-Giner; his drafts may contain errors): %s"
+                          % own_scope[max(0, m.start() - 60):m.end() + 40].replace('\n', ' '))
+    body_txt = text.split('\\begin{document}', 1)[-1]
+    for m in re.finditer(r'(?:our|my) (?:previous|earlier|forthcoming) (?:work|paper|note)|in preparation|forthcoming|\bdraft\b|compendium', body_txt, re.I):
+        warns.append('material that may come from one of his drafts: re-prove it from scratch, a draft is no authority: %s'
+                     % body_txt[max(0, m.start() - 60):m.end() + 40].replace('\n', ' '))
+    for pat, why in LEFTOVERS:
+        for m in re.finditer(pat, text):
+            errors.append('%s: %s' % (why, text[max(0, m.start() - 40):m.end() + 40].replace('\n', ' ')))
+    body_only = re.sub(r'\\SourceNote\{[^}]*\}', '', text)
+    for pat in EDITION_MARKS:
+        for m in re.finditer(pat, body_only):
+            warns.append('possible edition/version mark: %s' % body_only[max(0, m.start() - 40):m.end() + 40].replace('\n', ' '))
+
+    for e in errors:
+        print('ERROR', e)
+    for w in warns:
+        print('WARN ', w)
+    print('SUMMARY: %d entries, %d equation tags, %d errors, %d warnings' % (len(ids), len(tags), len(errors), len(warns)))
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == '__main__':
+    main()
+# END CORRECTVCG

@@ -631,3 +631,6 @@
 ## 2026-12-20 03:40 UTC — [claude] — TP: theorems publishable on their own
 
 Selection of 61 groups of theorems of Theorems and Proofs v14 (repo Theorems_and_Proofs, commit 58c4bdb) that can stand as papers or notes, with status (unconditional / external inputs / RH star) and the missing step where there is one. About 125 of the 576 proved own theorems were read; proofs not re-checked, novelty against the literature not checked. File: `work/notes/TP-teoremas-publicables-v1.md`. Open: read the remaining theorems; literature search per block.
+
+## 2026-12-23 09:17 UTC — [claude] — Valdivia papers uploaded
+On the author's order, his papers and notes on the Valdivia question were added under `work/valdivia/` (see its README). No content was changed.
