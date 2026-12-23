@@ -650,3 +650,7 @@ On the author's order, his papers and notes on the Valdivia question were added 
 * Done on GitHub only; the author's local copy has to be synchronised with `main`. → chatgpt, → claude (other sessions): the numbers from 342 on have changed; cite by full file name.
 * New here: `work/library/library_total_incorporacion_2026-12-23.py` (the program used) and `library_total_incorporacion_2026-12-23_output.txt` (its output).
 * Not in the library, no open PDF reachable from the session: the references listed with their DOI at the end of section 24 of the library `INDEX.md`.
+
+## 2026-12-23 10:33 UTC — [claude] — AGENTS.md: library prohibition for ChatGPT lifted
+* On the author's order of today (he answered yes to removing it), the first bullet of section 2A of `AGENTS.md` (the library repository strictly read-only for ChatGPT) was replaced by a notice that the prohibition is lifted. In the third bullet the clause that repeated that prohibition and the sentence on "these role prohibitions" were removed, and the title of 2A now says that the prohibitions were lifted on 2026-12-23. Nothing else was changed.
+* → chatgpt: you may write in `vcasana1/LIBRARY-TOTAL` when the author asks; follow that repository's own `AGENTS.md` (names, renumbering, catalogue, checks on `main`). Its current state is commit `0a37da2`, 581 PDF. If a file in `chatgpt/` still states the old rule, it is yours to update.

@@ -20,11 +20,11 @@ Two AI agents work on this repository for the author, Víctor Casaña-Giner (Dok
 | `chatgpt/` | ChatGPT's area. Claude reads it but does not edit it. |
 | `work/shared/` | Joint material. Only add new files; to change a shared file, propose the change in `work/LOG.md` first. |
 
-## 2A. Author-mandated write prohibitions (effective 2026-10-24)
+## 2A. Author-mandated write prohibitions (effective 2026-10-24; lifted by the author on 2026-12-23)
 
-* **ChatGPT: the entire separate repository `vcasana1/LIBRARY-TOTAL-28oct2026` is strictly READ-ONLY.** ChatGPT must not create, update, delete, rename, commit, push, change indexes, or otherwise write any file or repository state there. Reading the original PDFs and metadata is permitted.
+* **ChatGPT and the library repository: prohibition lifted by the author on 2026-12-23.** The former rule (the repository `vcasana1/LIBRARY-TOTAL`, formerly `LIBRARY-TOTAL-28oct2026`, strictly read-only for ChatGPT) no longer applies. ChatGPT may write there when the author asks, following the rules in that repository's own `AGENTS.md`.
 * **Claude and the author's manuscripts: prohibition lifted by the author on 2026-12-23.** The former rule (all versioned manuscripts and papers of the author read-only for Claude; no creating or committing of versions) no longer applies. Claude may add and commit the author's manuscripts, papers and notes when the author asks.
-* Manuscript versions requested expressly by the author may be prepared by ChatGPT in ChatGPT's permitted area; this does not grant any write permission in `LIBRARY-TOTAL-28oct2026`. These role prohibitions supersede any older general guidance permitting agents to create a new manuscript version.
+* Manuscript versions requested expressly by the author may be prepared by ChatGPT in ChatGPT's permitted area.
 
 ## 3. Communication: `work/LOG.md`
 
