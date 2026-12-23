@@ -1,0 +1,75 @@
+Synchronisation of the local folder "LIBRARY TOTAL" (Mac) with vcasana1/LIBRARY-TOTAL main
+2026-12-23. Output of the checks and of the program library_total_sync_mac_2026-12-23.py.
+Hashes are SHA-256; where 16 hexadecimal digits are shown they are the first 16.
+"List hash" = SHA-256 of the names of the PDF, byte-sorted, one per line.
+
+== 1. State of the folder before ==
+PDF: 573
+Hpre baac7b7d926bba9e6b0233b65d2016611144bda6c49355db8191efcd40a57ef3
+no numerados: 0
+16e981039272d542 INDEX.md
+ef1560f17216b529 FUENTES.json
+1a523162f6ed11c2 REFERENCIAS_TP-v13.md
+3f02b343108e7543 PENDIENTES_DOI_TP-v13.txt
+otros: CAMBIOS_2026-12-20.md CAMBIOS_2026-12-21.md FUENTES.json INDEX.md PENDIENTES_DOI_TP-v13.txt REFERENCIAS_TP-v13.md
+
+Reference values computed from the repository at library commit 563f289:
+H573 baac7b7d926bba9e6b0233b65d2016611144bda6c49355db8191efcd40a57ef3  n=573
+16e981039272d542 INDEX.md
+ef1560f17216b529 FUENTES.json
+1a523162f6ed11c2 REFERENCIAS_TP-v13.md
+3f02b343108e7543 PENDIENTES_DOI_TP-v13.txt
+Result: the folder was exactly at the state of 563f289.
+
+== 2. Files copied into the folder ==
+New (did not exist in the folder):
+342_Koszmider-Shelah_2013_Independent_Families_Boolean_Algebras_Separation_Properties.pdf
+438_Nygaard_2014_Uniform_Boundedness_Deciding_Sets_Question_of_Valdivia_withdrawn.pdf
+472_Poveda_2026_Failure_of_the_Ultimate_L_Conjecture.pdf
+520_Sobota-Zdomskyy_2019_Convergence_of_Measures_in_Forcing_Extensions.pdf
+521_Sobota-Zdomskyy_2023_Minimally_Generated_Boolean_Algebras_Nikodym_Property.pdf
+522_Sobota-Zdomskyy_2024_Convergence_of_Measures_After_Adding_a_Real.pdf
+523_Sobota-Zuchowski_2025_Nikodym_Grothendieck_Properties_Boolean_Algebras_Rings_Ideals.pdf
+577_Zuchowski_2025_Nikodym_Property_and_Filters_on_omega.pdf
+CAMBIOS_2026-12-22.md
+CAMBIOS_2026-12-23.md
+AGENTS.md
+Replaced by the version of main (the previous versions were those of 563f289, which stay in the repository history):
+INDEX.md
+FUENTES.json
+REFERENCIAS_TP-v13.md
+PENDIENTES_DOI_TP-v13.txt
+Nothing was deleted.
+
+== 3. Output of the program ==
+renombrados 232 | PDF 581 | contiguos True
+Hpost eddca1188bd530dc80d157492d420710e09fcd27558a8db7622c1fb91acf9ebc
+temporales restantes 0
+
+== 4. Checks after ==
+List hash of main (581 names):
+H581 eddca1188bd530dc80d157492d420710e09fcd27558a8db7622c1fb91acf9ebc
+Result: the list of names of the folder is the list of main.
+
+Files of the folder, equal to the files of main:
+ee58c17e204cf46e INDEX.md
+6dfe1ca142b528a9 FUENTES.json
+58f2a91bcb90cba2 REFERENCIAS_TP-v13.md
+3f02b343108e7543 PENDIENTES_DOI_TP-v13.txt
+e45b8ee4d6fe52e5 CAMBIOS_2026-12-22.md
+775b72e44b54f1c1 AGENTS.md
+42dacbf17622dc1b 472_Poveda_2026_Failure_of_the_Ultimate_L_Conjecture.pdf
+3c26cf3b6b8421f2 523_Sobota-Zuchowski_2025_Nikodym_Grothendieck_Properties_Boolean_Algebras_Rings_Ideals.pdf
+CAMBIOS_2026-12-23.md: 9e7b9f59e1eaffcd on both sides when copied; afterwards one sentence
+was corrected on both sides (it said that the change had been made on GitHub only);
+690df0a68b9e5d42 on both sides after the correction (library commit 2bd44dc).
+
+FUENTES.json against the files of the folder (every entry: the file exists and has the SHA-256 recorded in the entry):
+entradas 91 | sha256 coincide 91 | distinto 0 | sin sha256 0 | faltan 0
+
+Rename table (library_total_sync_mac_2026-12-23_rename_map.tsv, old name <TAB> new name):
+232 lines. SHA-256 9e083ba1fd648810 both for the table written by the program on the Mac
+and for the table recomputed from the repository (names at 563f289 -> names at 2bd44dc).
+
+Final state of the repositories at the time of the checks:
+vcasana1/LIBRARY-TOTAL main 2bd44dc (590 entries, 581 PDF).

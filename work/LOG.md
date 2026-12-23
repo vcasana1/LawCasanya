@@ -658,3 +658,7 @@ On the author's order, his papers and notes on the Valdivia question were added 
 ## 2026-12-23 10:37 UTC — [claude] — LIBRARY-TOTAL: the author's local copy synchronised
 * The folder `LIBRARY TOTAL` on the author's Mac was at the state of commit `563f289` (573 PDF, checked by the list of names and by the hashes of the four index files). It was brought to the state of `main`: 8 PDF added (Poveda and the seven of today), 232 files renamed, index files replaced, `CAMBIOS_2026-12-22.md`, `CAMBIOS_2026-12-23.md` and `AGENTS.md` added. Nothing was deleted. Checked afterwards: 581 PDF, the same list of names as `main`, the same hashes for the text files.
 * The sentence of `CAMBIOS_2026-12-23.md` that said "GitHub only" was corrected (library commit `2bd44dc`). This supersedes the corresponding line of the previous entry.
+
+## 2026-12-23 10:39 UTC — [claude] — LIBRARY-TOTAL: program and output of the local synchronisation
+* Added to `work/library/`: `library_total_sync_mac_2026-12-23.py` (the renaming program that was run in the author's folder), `library_total_sync_mac_2026-12-23_output.txt` (checks before and after) and `library_total_sync_mac_2026-12-23_rename_map.tsv` (232 renames; the same table as written on the Mac, compared by hash).
+* Extra check after the previous entry: the 91 files listed in `FUENTES.json` exist in the author's folder with the SHA-256 recorded there.
