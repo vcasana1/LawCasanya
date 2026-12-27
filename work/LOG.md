@@ -669,3 +669,8 @@ On the author's order, his papers and notes on the Valdivia question were added 
 ## 2026-12-27 00:16 UTC — [claude] — Valdivia/Nikodym paper v2
 
 Added `work/valdivia/Casana-Giner_Valdivia_Nikodym_v2.{tex,txt,pdf}` and its list of checked sources. Main changes with respect to v1: Theorem 8.2 gives filters at every level Pi^0_xi, xi>=3, except xi=4 and successors of limit ordinals; Corollary 4.5 bound raised to 2^{aleph_1}; symbol clashes removed. LIBRARY-TOTAL updated the same day (590 PDFs, new INDEX.md). Open: the levels xi=4 and gamma+1.
+
+## 2026-12-27 10:10 UTC — [claude] — Valdivia/Nikodym paper v3; LIBRARY-TOTAL completed
+
+* `work/valdivia/Casana-Giner_Valdivia_Nikodym_v3.{tex,txt,pdf}` replaces v2 (v2 stays in the Git history). Only two changes: Calbrix 1988 is no longer in the bibliography (Lemma 8.1 now cites Kechris, Exercise 23.4, and Filipów–Kwela), and Ferrando 2002 is cited by Corollary 2.6 instead of Theorem 2.5. List of checked sources updated.
+* LIBRARY-TOTAL, commit `5130b12`: 594 numbered PDFs, none truncated; numbers from 189 on have changed (map in `CAMBIOS_2026-12-27b.md`). Three commercial editions (Ferrando 2002, Kechris 1995, Valdivia 2013) are only in the author's local copy, because the repository is public.

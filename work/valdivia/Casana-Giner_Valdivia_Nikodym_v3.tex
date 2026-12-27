@@ -89,7 +89,6 @@
 \expandafter\gdef\csname CGTip@eq:branch\endcsname{I\_P = \{A⊆2\textasciicircum{}(<ω) : A∖⋃\{B\_z : z∈F\} is finite for some finite F⊆P\}}
 \expandafter\gdef\csname CGTip@lem:branch\endcsname{Lemma. If 3≤η<ω₁ and P⊆2\textasciicircum{}ω is Π⁰\_η-complete, then I\_P is Π⁰\_η-complete}
 \expandafter\gdef\csname CGTip@thm:ranks\endcsname{Theorem. For 3≤ξ<ω₁, ξ≠4 and ξ not the successor of a limit ordinal, there is a free filter ℱ on ω with ℱ and 𝒜\_ℱ Π⁰\_ξ-complete, where 𝒜\_ℱ has (wN) and fails (G)}
-\expandafter\gdef\csname CGBib@Calbrix1988\endcsname{J. Calbrix, Filtres boréliens sur l'ensemble des entiers et espaces des applications continues, Rev. Roumaine Math. Pures Appl. 33 (1988), 655–661}
 \expandafter\gdef\csname CGBib@DrewnowskiEtAl1994\endcsname{L. Drewnowski, M. Florencio, P. J. Paúl, Barrelled subspaces of spaces with subseries decompositions or Boolean rings of projections, Glasgow Math. J. 36 (1994), 57–69}
 \expandafter\gdef\csname CGBib@DrewnowskiPaul2000\endcsname{L. Drewnowski, P. J. Paúl, The Nikodým property for ideals of sets defined by matrix summability methods, Rev. Real Acad. Cienc. Exactas Fís. Natur. 94 (2000), 485–503}
 \expandafter\gdef\csname CGBib@Ferrando2002\endcsname{J. C. Ferrando, On sets of density zero, Results Math. 41 (2002), 270–274}
@@ -437,7 +436,7 @@ Section projection is onto $J_k$, proving necessity. Conversely, for a sequence 
 
 \section{Density zero and the Grothendieck property}\label{sec:density}
 
-Write $\dens(A)=\limsup_{n\to\infty}|A\cap n|/n$ for $A\subseteq\omega$, write $d(A)$ for the limit when it exists, and put $\Z=\{A\subseteq\omega:\dens(A)=0\}$. The following input is due to Drewnowski, Florencio and Pa\'ul \CGcite[Proposition~6]{DrewnowskiEtAl1994}. Ferrando proved the web form in \CGcite[Theorem~2.5]{Ferrando2002}. We include a direct proof of the ordinary property to make the filter construction independent of criteria for P-ideals.
+Write $\dens(A)=\limsup_{n\to\infty}|A\cap n|/n$ for $A\subseteq\omega$, write $d(A)$ for the limit when it exists, and put $\Z=\{A\subseteq\omega:\dens(A)=0\}$. The following input is due to Drewnowski, Florencio and Pa\'ul \CGcite[Proposition~6]{DrewnowskiEtAl1994}. Ferrando proved the web form in \CGcite[Corollary~2.6]{Ferrando2002}. We include a direct proof of the ordinary property to make the filter construction independent of criteria for P-ideals.
 
 \begin{lemma}\label{lem:zero}
 The ideal $\Z$ has $\N$.
@@ -576,7 +575,7 @@ By Theorem~\CGref{thm:fubini} the inner ideal in $\Z\otimes J$ need not have $\N
 \begin{equation}\label{eq:branch}
   I_P=\Big\{A\subseteq2^{<\omega}:A\setminus\bigcup_{z\in F}B_z\text{ is finite for some finite }F\subseteq P\Big\}.
 \end{equation}
-This is a proper ideal on $2^{<\omega}$ containing all finite sets. The next lemma is due to Calbrix \CGcite{Calbrix1988}, see \CGcite[p.~26]{FilipowKwela2023}. We include a proof.
+This is a proper ideal on $2^{<\omega}$ containing all finite sets. The next lemma is \CGcite[Exercise~23.4]{Kechris1995}, whose hint on p.~362 uses the same ideal. It is attributed to Calbrix in \CGcite[p.~26]{FilipowKwela2023}. We include a proof.
 
 \begin{lemma}\label{lem:branch}
 If $3\le\eta<\omega_1$ and $P\subseteq2^\omega$ is $\PiB{\eta}$-complete, then $I_P$ is $\PiB{\eta}$-complete.
@@ -609,11 +608,6 @@ It remains to see that $\unit\Delta$ fails $\G$. The map $A\mapsto A_0$ is a Boo
 These examples separate descriptive complexity from the obstruction in Theorem~\CGref{thm:perfect}. The filters have unbounded Borel ranks, yet their algebras all have empty exceptional set for the web property. Indeed, Theorem~\CGref{thm:val} rules out every filter algebra as a counterexample to Valdivia's implication.
 
 \begin{thebibliography}{99}
-
-\bibitem{Calbrix1988}
-J. Calbrix, \emph{Filtres bor\'eliens sur l'ensemble des entiers et espaces des applications continues},
-Rev. Roumaine Math. Pures Appl. \textbf{33} (1988), no.~8, 655--661.
-MR~962412.
 
 \bibitem{DrewnowskiEtAl1994}
 L. Drewnowski, M. Florencio and P. J. Pa\'ul,
