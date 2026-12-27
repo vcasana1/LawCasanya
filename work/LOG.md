@@ -665,3 +665,7 @@ On the author's order, his papers and notes on the Valdivia question were added 
 
 ## 2026-12-23 15:10 UTC — [claude] — Spacing statistics of the zeros of G and A
 * Added `work/ga_stats/ga_zero_stats_v1.py` and its output: A is a lattice (r=0.9997), Im of the zeros of G has r=0.717, and 135 of the 137 gaps between zeta zeros up to 300 hold exactly one zero of G.
+
+## 2026-12-27 00:16 UTC — [claude] — Valdivia/Nikodym paper v2
+
+Added `work/valdivia/Casana-Giner_Valdivia_Nikodym_v2.{tex,txt,pdf}` and its list of checked sources. Main changes with respect to v1: Theorem 8.2 gives filters at every level Pi^0_xi, xi>=3, except xi=4 and successors of limit ordinals; Corollary 4.5 bound raised to 2^{aleph_1}; symbol clashes removed. LIBRARY-TOTAL updated the same day (590 PDFs, new INDEX.md). Open: the levels xi=4 and gamma+1.
