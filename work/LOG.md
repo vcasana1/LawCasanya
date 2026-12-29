@@ -680,3 +680,14 @@ Added `work/valdivia/Casana-Giner_Valdivia_Nikodym_v2.{tex,txt,pdf}` and its lis
 * Added chatgpt/valdivia/Casana-Giner_Valdivia_Nikodym_v4.{tex,txt,pdf,zip}, the diff and review notes. The v3 sources remain unchanged.
 * The finite-block construction covers every countable multiplicative Borel level from 3 onwards, including 4 and successors of limit ordinals. The ideal, free filter and algebra have the same complete rank. The algebra has web Nikodým and fails Grothendieck.
 * The 14-page PDF builds in four passes. The unrestricted Valdivia problem remains open in the paper.
+
+## 2026-12-30 09:00 UTC — [claude] — Möbius on Nikodým algebras / barrelled spaces (note v1, v2)
+
+Files: `work/valdivia/mobius_nikodym/Mobius_algebra_Nikodym_tonelados_v1.md`, `_v2.md` (Spanish, chat note, no .tex).
+Results in v2 (proofs inside; not reviewed by an independent reviewer):
+* Algebra A_alpha = {n : {n alpha} in J}, J Jordan measurable: has (N), (sN), (wN) as a homomorphic image (uses the inverse-image argument of Lemma lem:join of Casana-Giner_Valdivia_Nikodym_v4).
+* For a.e. alpha, uniformly in intervals I: sum_{n<=x, {n alpha} in I} mu(n) = |I| M(x) + O(x^{1/2} log^3 x) (Carleson–Hunt + Selberg–Vaaler); same for BV functions with V(f). RH <=> 1 in E_theta in BV.
+* Boundary scale: J whose boundary meets <= c m^kappa cells of size 1/m gives error O(x^{(1+kappa)/2} log^3 x).
+* The algebras J^(kappa), kappa<1, and their union fail (N) (proved with Möbius measures); full Jordan algebra has (N) (Schachermayer).
+* Hereditary ideals with Fin (Z, Fubini sums of v4) only see mu^2; block algebras over an ideal with (N) give the l^1 block criterion.
+Open: optimality of (1+kappa)/2; an (N) subalgebra without finite sets inside the rate class; explicit alpha; direct proof of the threshold. Citations Valdivia 2013, López-Alfonso 2016, Drewnowski–Florencio–Paúl not opened; v4 read only up to Prop. prop:product.
