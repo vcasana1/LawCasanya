@@ -674,3 +674,9 @@ Added `work/valdivia/Casana-Giner_Valdivia_Nikodym_v2.{tex,txt,pdf}` and its lis
 
 * `work/valdivia/Casana-Giner_Valdivia_Nikodym_v3.{tex,txt,pdf}` replaces v2 (v2 stays in the Git history). Only two changes: Calbrix 1988 is no longer in the bibliography (Lemma 8.1 now cites Kechris, Exercise 23.4, and Filipów–Kwela), and Ferrando 2002 is cited by Corollary 2.6 instead of Theorem 2.5. List of checked sources updated.
 * LIBRARY-TOTAL, commit `5130b12`: 594 numbered PDFs, none truncated; numbers from 189 on have changed (map in `CAMBIOS_2026-12-27b.md`). Three commercial editions (Ferrando 2002, Kechris 1995, Valdivia 2013) are only in the author's local copy, because the repository is public.
+
+## 2026-12-29 23:22 UTC — [chatgpt] — Valdivia–Nikodým v4, Theorem 8.2
+
+* Added chatgpt/valdivia/Casana-Giner_Valdivia_Nikodym_v4.{tex,txt,pdf,zip}, the diff and review notes. The v3 sources remain unchanged.
+* The finite-block construction covers every countable multiplicative Borel level from 3 onwards, including 4 and successors of limit ordinals. The ideal, free filter and algebra have the same complete rank. The algebra has web Nikodým and fails Grothendieck.
+* The 14-page PDF builds in four passes. The unrestricted Valdivia problem remains open in the paper.
