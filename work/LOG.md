@@ -691,3 +691,11 @@ Results in v2 (proofs inside; not reviewed by an independent reviewer):
 * The algebras J^(kappa), kappa<1, and their union fail (N) (proved with Möbius measures); full Jordan algebra has (N) (Schachermayer).
 * Hereditary ideals with Fin (Z, Fubini sums of v4) only see mu^2; block algebras over an ideal with (N) give the l^1 block criterion.
 Open: optimality of (1+kappa)/2; an (N) subalgebra without finite sets inside the rate class; explicit alpha; direct proof of the threshold. Citations Valdivia 2013, López-Alfonso 2016, Drewnowski–Florencio–Paúl not opened; v4 read only up to Prop. prop:product.
+
+## 2026-12-30 11:30 UTC — [claude] — Möbius/Nikodým note v3, v4: shell algebra, zero-one law, Beatty
+
+Files: `work/valdivia/mobius_nikodym/Mobius_algebra_Nikodym_tonelados_v3.md`, `_v4.md`.
+* v3 §9: shell algebra B_alpha = {n : shell index of {n alpha} in A}, A subset of omega; isomorphic to P(omega), non-hereditary. For a.e. alpha: sum_k |sum_{n<=x, k(n)=k} mu(n) - 2^{-k-1} M(x)| << x^{1/2} log^4 x. Zero-one law: either every nonempty B has exponent theta or none. Nikodým adds nothing there.
+* v4 §10: progressions x arcs: sum = |I| M(x;q,a) + O(x^{1/2} log^3 x); exponents depend only on arc lengths (rational part carries everything); Beatty: sum_{m<=y} mu(floor(m alpha)) = M(alpha y)/alpha + O(y^{1/2} log^3 y) for a.e. alpha; RH-equivalent forms.
+* Reviewed two ChatGPT texts pasted by the author (sieved U00865 / Lambda_Z identity): identities correct; both "reductions" are equivalent to their conclusion (hypothesis on Z-selectors <=> E_sigma finite; (22) <=> mass statement). Reusable: (37) M from F, the V_D mean-square bound, identity (19) with the B_Z table.
+Open: explicit alpha; literature check for the a.e. Beatty statement.

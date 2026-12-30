@@ -1,0 +1,181 @@
+# Álgebra de Nikodým para Möbius y paso a espacios tonelados (v3, 30-12-2026)
+
+Etiquetas: [LIT] literatura, [DED] deducido aquí, [ADAPT] método conocido sobre objeto nuevo.
+Cambios respecto de v2: §9 nueva (álgebra de capas, no hereditaria; ley cero-uno). Lo demás, sin cambios.
+
+## Variables
+
+| Símbolo | Significado |
+|---|---|
+| $\alpha$ | irracional fijo; «casi todo $\alpha$» es respecto de Lebesgue en $[0,1)$ |
+| $\mathcal J$ | álgebra de los Jordan-medibles de $[0,1)$ |
+| $A_J$ | $\{n\ge1:\{n\alpha\}\in J\}$; $\mathcal A_\alpha$ el álgebra de los $A_J$ |
+| $M(x)$, $Q(x)$ | $\sum_{n\le x}\mu(n)$, $\sum_{n\le x}\mu^2(n)$ |
+| $S_x(\beta)$ | $\sum_{n\le x}\mu(n)e(n\beta)$ |
+| $C(\beta)$ | $\sup_{x\ge2}\lvert S_x(\beta)\rvert/(x^{1/2}\log x)$ |
+| $D_H(\alpha)$ | $\sum_{1\le k\le H}C(k\alpha)/k$ |
+| $\theta$ | exponente de la cota; $\Theta=\sup\Re\rho$ |
+| $\omega$ | función $\omega(N)\to\infty$ |
+| $\kappa$ | exponente de recuento de la frontera, $0\le\kappa\le1$ |
+| $\mathcal J^{(\kappa)}$ | $J$ cuya frontera toca $\le c_Jm^\kappa$ celdas $[i/m,(i+1)/m)$, para todo $m$ |
+| $V(f)$ | variación total de $f$ en $[0,1)$ |
+| $B_k$, $y_k$, $\Delta_k$ | bloques $[y_k,y_{k+1})$ y $\Delta_k=\sum_{n\in B_k}\mu(n)$ |
+| $\mathcal Z$ | ideal de densidad cero en $\omega$ |
+| (N), (sN), (wN) | propiedades de Nikodým ordinaria, fuerte y de red |
+
+## 0. Corrección a lo dicho antes en el chat
+
+Dije que (N) «no tiene por qué pasar a la imagen» del álgebra de Jordan. Es falso: (N), (sN) y (wN) pasan a toda imagen homomorfa (argumento de imagen inversa del Lema `lem:join` de Casana-Giner_Valdivia_Nikodym_v4).
+
+## 1. El álgebra
+
+$$A_J=\{n\ge1:\ \{n\alpha\}\in J\},\qquad \mathcal A_\alpha=\{A_J:\ J\in\mathcal J\}.\tag{1}$$
+
+**Teorema 1.** $\mathcal A_\alpha$ tiene (N), (sN) y (wN); $\ell^\infty_0(\mathcal A_\alpha)$ es tonelado y no completo.
+
+*Prueba.* [LIT] $\mathcal J$ tiene (N): Schachermayer 1982, Dissertationes Math. 214, Prop. 3.2–3.3 (comprobado por citas secundarias: Sobota; Głodkowski–Widz). [LIT] (sN): Valdivia 2013; (wN): López-Alfonso 2016 (de memoria, sin abrir). [DED] paso a la imagen: §0. $\square$
+
+Hechos [DED]: $\mathcal A_\alpha$ contiene los conjuntos finitos; $A_J$ tiene densidad $\lvert J\rvert$.
+
+## 2. Las medidas de Möbius
+
+$$\nu^{\omega}_N(A)=\frac{\omega(N)}{N}\sum_{n\le N,\ n\in A}\mu(n).\tag{2}$$
+
+**Lema 2 [DED].** $\sup_{A\in\mathcal A_\alpha}\lvert\nu^\omega_N(A)\rvert\ge\frac{\omega(N)}{N}\#\{n\le N:\mu(n)=1\}\sim\frac{3}{\pi^2}\omega(N)$. (Tomar $J=\{\{n\alpha\}:n\le N,\mu(n)=1\}$, finito.)
+
+**Teorema 3 (sin tasa).** Para toda $\omega\to\infty$ existe $J\in\mathcal J$ con
+
+$$\sum_{n\le N,\ \{n\alpha\}\in J}\mu(n)\ne O\big(N/\omega(N)\big),\tag{3}$$
+
+y para todo $J\in\mathcal J$ la suma es $o(N)$. (Teorema 1 + Lema 2; $o(N)$ por Davenport [LIT] y aproximación por intervalos. También sale a mano con $J$ cerrado numerable.)
+
+**Corolario 4 [DED].** Para $\theta<1$, $\mathcal G_\theta=\{A:\sum_{n\le N,n\in A}\mu(n)=O_A(N^\theta)\}$ no es conjunto de Nikodým para $ba(\mathcal A_\alpha)$.
+
+**Teorema 5 (uniformidad) [DED].** Si $\mathcal B$ tiene (N) y $\mathcal B\subset\mathcal G_\theta$, existe $C$ con
+
+$$\sum_i\Big\lvert\sum_{n\le N,\ n\in B_i}\mu(n)\Big\rvert\le C\,N^\theta\tag{4}$$
+
+para toda partición finita $\{B_i\}\subset\mathcal B$.
+
+## 3. El espacio de Banach $E=\mathbb C\mathbb 1\oplus A_w$
+
+$$\lVert f\rVert_w=\sum_{k\ne0}\lvert c_k\rvert\,\lvert k\rvert^{1/2+\delta},\qquad f(t)=\sum_{k\ne0}c_ke(kt).\tag{5}$$
+
+**Lema 6 [ADAPT: Carleson–Hunt].** $\int_0^1C(\beta)^2\,d\beta=B<\infty$.
+
+*Prueba.* $M_j=\max_{x\le2^j}\lvert S_x\rvert$ cumple $\lVert M_j\rVert_2\le c\,Q(2^j)^{1/2}\le c\,2^{j/2}$ (desigualdad maximal de Carleson–Hunt). Para $x\in[2^{j-1},2^j]$, $j\ge2$: $\lvert S_x\rvert/(x^{1/2}\log x)\le M_j/(2^{(j-1)/2}(j-1)\log2)$. Sumar cuadrados en $j$. $\square$
+
+**Teorema 7.** Para casi todo $\alpha$ y toda $f\in A_w$:
+
+$$\Big\lvert\sum_{n\le x}\mu(n)f(n\alpha)\Big\rvert\le K_\alpha\lVert f\rVert_w\,x^{1/2}\log x.\tag{6}$$
+
+*Prueba.* $\mathrm{med}\{C(k\alpha)>\lvert k\rvert^{1/2+\delta}\}\le B\lvert k\rvert^{-1-2\delta}$; Borel–Cantelli en $k$; sumar $\sum_kc_kS_x(k\alpha)$. $\square$
+
+## 4. Intervalos y variación acotada: raíz cuadrada
+
+**Lema 8 [DED].** Para casi todo $\alpha$ existe $K_\alpha$ con $D_H(\alpha)\le K_\alpha(\log 2H)^2$ para todo $H\ge1$.
+
+*Prueba.* $\lVert D_H\rVert_2\le\sqrt B(1+\log H)$ por Minkowski y el Lema 6 ($\beta\mapsto k\beta$ conserva la medida). $\mathrm{med}\{D_{2^j}>j^2\}\ll j^{-2}$, sumable; $D_H$ es creciente en $H$. $\square$
+
+**Teorema 9 [ADAPT: polinomios de Selberg–Vaaler].** Para casi todo $\alpha$ existe $K_\alpha$ tal que, para todo intervalo $I\subset[0,1)$ y todo $x\ge2$,
+
+$$\sum_{n\le x,\ \{n\alpha\}\in I}\mu(n)=\lvert I\rvert\,M(x)+R_I(x),\qquad\lvert R_I(x)\rvert\le K_\alpha\,x^{1/2}(\log x)^3.\tag{7}$$
+
+*Prueba.* Sea $H=\lfloor x^{1/2}\rfloor$. [LIT] (Selberg; Vaaler 1985; Montgomery, Ten Lectures, cap. 1) Hay polinomios trigonométricos $S^\pm$ de grado $\le H$ con $S^-\le\mathbb 1_I\le S^+$, $\widehat{S^\pm}(0)=\lvert I\rvert\pm\frac1{H+1}$ y $\lvert\widehat{S^\pm}(k)\rvert\le\frac1{H+1}+\frac1{\pi\lvert k\rvert}\le\frac2{\lvert k\rvert}$ para $0<\lvert k\rvert\le H$. Como $0\le S^+-\mathbb 1_I\le S^+-S^-$,
+
+$$\sum_{n\le x}\mu(n)\mathbb 1_I(n\alpha)=\sum_{n\le x}\mu(n)S^+(n\alpha)+O\Big(\sum_{n\le x}(S^+-S^-)(n\alpha)\Big).\tag{8}$$
+
+Primer sumando: $\widehat{S^+}(0)M(x)+\sum_{0<\lvert k\rvert\le H}\widehat{S^+}(k)S_x(k\alpha)$. El primer término es $\lvert I\rvert M(x)+O(x/H)$; el segundo es $\le4D_H(\alpha)x^{1/2}\log x\le4K_\alpha x^{1/2}\log x(\log2H)^2$ (Lema 8; $C(-\beta)=C(\beta)$).
+Término de error: $S^+-S^-\ge0$ tiene integral $\frac2{H+1}$, luego coeficientes de módulo $\le\frac2{H+1}$, y
+
+$$\sum_{n\le x}(S^+-S^-)(n\alpha)\le\frac{2x}{H+1}+\frac2{H+1}\sum_{0<\lvert k\rvert\le H}\frac1{2\lVert k\alpha\rVert}.\tag{9}$$
+
+Para casi todo $\alpha$, $\lVert k\alpha\rVert\ge c_\alpha/(k\log^2(k+1))$ (Khinchin), los puntos $\lVert k\alpha\rVert$, $k\le H$, están separados $\ge c_\alpha/(2H\log^2(2H+1))$, y la suma es $\ll_\alpha H\log^3H$. Total: $x^{1/2}+x^{1/2}(\log x)^3+\log^3x$. Las constantes no dependen de $I$. $\square$
+
+**Corolario 10 (variación acotada).** Para casi todo $\alpha$ y toda $f$ de variación acotada en $[0,1)$:
+
+$$\Big\lvert\sum_{n\le x}\mu(n)f(\{n\alpha\})-\Big(\int_0^1f\Big)M(x)\Big\rvert\le K_\alpha\,V(f)\,x^{1/2}(\log x)^3.\tag{10}$$
+
+*Prueba.* $f-f(0)$ es superposición $\int\mathbb 1_{(s,1)}\,d\nu_1(s)+\int\mathbb 1_{[s,1)}\,d\nu_2(s)$ con $\lvert\nu_1\rvert+\lvert\nu_2\rvert=V(f)$ (repartiendo cada salto en su parte izquierda y derecha); aplicar (7) dentro de la integral. $\square$
+
+**Corolario 11 (RH en el espacio $BV$).** Con $E=BV[0,1)$, norma $\lvert\int f\rvert+V(f)$ (Banach, luego tonelado), y $L^\theta_x(f)=x^{-\theta}\sum_{n\le x}\mu(n)f(\{n\alpha\})$: el hiperplano $\{\int f=0\}$ está en $E_\theta$ para todo $\theta>\tfrac12$, con constante uniforme, sin hipótesis; y $\text{RH}\iff\mathbb 1\in E_\theta\ \forall\theta>\tfrac12\iff T_\theta$ es un tonel de $E$ para todo $\theta>\tfrac12$. En general $E_\theta=E$ si y solo si $\theta>\Theta$ (o $\theta=\Theta$ con $M(x)=O(x^\Theta)$).
+
+La norma correcta para Möbius es la variación, no el supremo: con el supremo no hay tasa (Teorema 3), con la variación hay raíz cuadrada.
+
+## 5. Escala por dimensión de la frontera
+
+$\mathcal J^{(\kappa)}$: los $J\subset[0,1)$ tales que, para todo $m\ge1$, la frontera $\partial J$ toca a lo sumo $c_Jm^\kappa$ celdas $[i/m,(i+1)/m)$. Es un álgebra ($\partial(J\cup J')\subset\partial J\cup\partial J'$, y $J^c$ tiene la misma frontera), contenida en $\mathcal J$ si $\kappa<1$, creciente en $\kappa$; contiene los conjuntos finitos y las uniones finitas de intervalos ($\kappa=0$).
+
+**Teorema 12 [DED].** Para casi todo $\alpha$, todo $\kappa\in[0,1)$ y todo $J\in\mathcal J^{(\kappa)}$:
+
+$$\sum_{n\le x,\ \{n\alpha\}\in J}\mu(n)=\lvert J\rvert\,M(x)+O_{\alpha,c_J}\big(x^{(1+\kappa)/2}(\log x)^3\big).\tag{11}$$
+
+*Prueba.* $m=\lceil x^{1/2}\rceil$. Una celda que no toca $\partial J$ está dentro de $J$ o fuera. Sea $J^-$ la unión de las celdas interiores: consta de a lo sumo $c_Jm^\kappa+1$ intervalos, y $J\setminus J^-$ está en la unión $F$ de las $\le c_Jm^\kappa$ celdas de frontera. Por (7), $\sum\mu\mathbb 1_{J^-}=\lvert J^-\rvert M(x)+O(m^\kappa x^{1/2}\log^3x)$. Por discrepancia (casi todo $\alpha$: $\#\{n\le x:\{n\alpha\}\in I\}=x\lvert I\rvert+O_\alpha(\log^2x)$ [LIT], Khinchin), $\#\{n\le x:\{n\alpha\}\in F\}\ll m^{\kappa-1}x+m^\kappa\log^2x$. Y $(\lvert J\rvert-\lvert J^-\rvert)\lvert M(x)\rvert\le c_Jm^{\kappa-1}x$. $\square$
+
+El exponente de $J$ queda acotado por $\max(\Theta,\tfrac{1+\kappa}2)$: va de $\tfrac12$ ($\kappa=0$) a «sin tasa» ($\kappa=1$, Teorema 3). Si $(1+\kappa)/2$ es óptimo: abierto.
+
+**Teorema 13 (umbral de Nikodým en el álgebra de Jordan) [DED].** Para todo $\kappa<1$ el álgebra $\mathcal J^{(\kappa)}$ no tiene (N). Tampoco la tiene $\mathcal J^{(<1)}=\bigcup_{\kappa<1}\mathcal J^{(\kappa)}$. En cambio $\mathcal J$ sí (Schachermayer).
+
+*Prueba.* Fijar un $\alpha$ del Teorema 12. $d(A_J)=\lvert J\rvert$ es aditiva, luego
+
+$$\tilde\nu_N(J)=N^{-\theta_N}\Big(\sum_{n\le N,\ \{n\alpha\}\in J}\mu(n)-\lvert J\rvert M(N)\Big)\tag{12}$$
+
+es una medida finitamente aditiva acotada sobre $\mathcal J$. Con $\theta_N=\theta\in(\tfrac{1+\kappa}2,1)$ fijo, (11) da acotación puntual en $\mathcal J^{(\kappa)}$; con $\theta_N=1-(\log N)^{-1/2}$, acotación puntual en $\mathcal J^{(<1)}$ (para $J\in\mathcal J^{(\kappa)}$, $N^{(1+\kappa)/2}\log^3N\le N^{\theta_N}$ desde un $N$ en adelante). Pero el conjunto finito $J_N=\{\{n\alpha\}:n\le N,\mu(n)=1\}\in\mathcal J^{(0)}$ da $\tilde\nu_N(J_N)\sim\frac3{\pi^2}N^{1-\theta_N}\to\infty$. $\square$
+
+Lectura: la cadena creciente de álgebras $\mathcal J^{(1-1/m)}$ no tiene ningún miembro con (N), y su unión tampoco; (N) aparece solo al llegar a toda $\mathcal J$. Una prueba directa (sin Möbius) no la he buscado.
+
+## 6. Los ideales de v4
+
+**Proposición 14 [DED].** Si $R\subset\mathcal P(\mathbb N)$ es un anillo hereditario que contiene los finitos (los ideales $\mathcal Z$, $\mathcal Z\otimes\mathcal Z$, las sumas de Fubini de v4), toda medida $\lambda(A)=\sum_{n\in A,\,n\le N}a_n\mu(n)$ tiene en $R$ norma $\sum_{n\le N}\lvert a_n\rvert\mu^2(n)$. En esos anillos Möbius solo se ve a través de $\mu^2$: con (N), si $\sum_{n\in Z}a_n\mu(n)$ tiene sumas parciales acotadas para todo $Z\in R$, entonces $\sum\lvert a_n\rvert\mu^2(n)<\infty$.
+
+Por tanto las álgebras útiles para Möbius no son hereditarias. Los ideales de v4 entran a través de bloques:
+
+**Teorema 15 (bloques) [DED].** Sean $1=y_0<y_1<\dots$ enteros, $B_k=[y_k,y_{k+1})$, $\Delta_k=\sum_{n\in B_k}\mu(n)$, e $I$ un ideal en $\omega$ con (N) que contiene $\mathrm{Fin}$. Entonces $\mathcal B_I=\{\bigcup_{k\in A}B_k:A\in I\cup I^*\}$ es un álgebra no hereditaria con (N)=(sN)=(wN) (Teorema `thm:val` de v4), y: si para cada $A\in I$
+
+$$\sum_{k\in A,\ k<K}\Delta_k=O_A(y_K^\theta),\tag{13}$$
+
+entonces
+
+$$\sum_{k<K}\lvert\Delta_k\rvert=O(y_K^\theta).\tag{14}$$
+
+*Prueba.* $\lambda_K(A)=y_K^{-\theta}\sum_{k\in A,k<K}\Delta_k$ son medidas en el anillo $I$, puntualmente acotadas por (13); su norma es $y_K^{-\theta}\sum_{k<K}\lvert\Delta_k\rvert$ porque $\mathrm{Fin}\subset I$. $\square$
+
+Con $I=\mathcal Z$: la variación de $M$ a lo largo de los bloques queda controlada por las familias de bloques de densidad cero. Con $y_k=2^k$, (14) para todo $\theta>\tfrac12$ equivale a RH. Que $\mathcal Z$ tiene (N): Drewnowski–Florencio–Paúl (de memoria, sin abrir); las secciones de densidad y de rangos de Borel de v4 siguen sin revisar por mí.
+
+## 7. Búsqueda en la literatura
+
+- Teoremas 7 y 9 (casi todo $\alpha$, raíz cuadrada): no encontrado. Lo que aparece son cotas uniformes en $\alpha$: Davenport $x(\log x)^{-A}$; condicionales de Hajela–Smith y Baker–Harman; Murty–Sankaranarayanan y arXiv:2504.06726 según el exponente de irracionalidad ($x^{4/5+\varepsilon}$). Dos búsquedas; evidencia débil de novedad. El ingrediente (Carleson–Hunt + Borel–Cantelli) es estándar.
+- Teorema 3 y Teorema 13: no encontrado en dos búsquedas; no buscado más.
+
+## 8. Abierto
+
+1. Optimalidad de $(1+\kappa)/2$ en (11).
+2. Si existe una subálgebra con (N) de $\mathcal A_\alpha$, sin conjuntos finitos, contenida en $\mathcal G_\theta$ módulo $\lvert J\rvert M(x)$ para algún $\theta<1$.
+3. Prueba directa del Teorema 13 y versión (sN)/(wN).
+4. Pasar de «casi todo $\alpha$» a un $\alpha$ explícito (pide controlar $C(k\alpha)$ para ese $\alpha$).
+
+Recuento de rutas: [LIT]/[ADAPT] 4 (Teorema 1, Lema 6–Teorema 7, Teorema 9, Davenport); [DED] 9 (Lema 2, Cor. 4, Teor. 5, Lema 8, Cor. 10–11, Teor. 12, Teor. 13, Prop. 14, Teor. 15). Fuera del mapa conocido, hasta donde he buscado: Teorema 13 (umbral de Nikodým probado con sumas de Möbius) y Corolario 11.
+
+## 9. Álgebra de capas (no hereditaria) y ley cero-uno
+
+Símbolos nuevos: $I_k=[2^{-k-1},2^{-k})$, $k\ge0$ (capas); $k(n)$ el índice de la capa que contiene a $\{n\alpha\}$; $\lambda(A)=\sum_{k\in A}2^{-k-1}$ para $A\subset\omega$; $h(A)=\{n\ge1:k(n)\in A\}$; $\mathcal B_\alpha=\{h(A):A\subset\omega\}$.
+
+$\{n\alpha\}\ne0$ para todo $n\ge1$, así que $k(n)$ está definido y $h$ es un isomorfismo de $\mathcal P(\omega)$ sobre $\mathcal B_\alpha$.
+
+**Proposición 16 [DED].** $\mathcal B_\alpha$ es un álgebra de subconjuntos de $\mathbb N$, $\sigma$-completa, no hereditaria (todo elemento no vacío es infinito y tiene densidad $\lambda(A)>0$), con (N), (sN) y (wN) ([LIT] Nikodým–Grothendieck; Valdivia 1979; López-Pellicer 1997, Teorema 3.1, citados en v4). Es subálgebra de $\mathcal A_\alpha$: la frontera de $\bigcup_{k\in A}I_k$ está en $\{2^{-k}\}\cup\{0\}$.
+
+**Teorema 17 (capas) [DED].** Para casi todo $\alpha$ existe $K_\alpha$ tal que, para todo $x\ge2$,
+
+$$\sum_{k\ge0}\Big\lvert\sum_{n\le x,\ k(n)=k}\mu(n)-2^{-k-1}M(x)\Big\rvert\le K_\alpha\,x^{1/2}(\log x)^4.\tag{15}$$
+
+En particular, uniformemente en $A\subset\omega$,
+
+$$\sum_{n\le x,\ k(n)\in A}\mu(n)=\lambda(A)\,M(x)+O_\alpha\big(x^{1/2}(\log x)^4\big).\tag{16}$$
+
+*Prueba.* Para casi todo $\alpha$, $\{n\alpha\}\ge\lVert n\alpha\rVert\ge c_\alpha/(n\log^2(n+1))$ (Khinchin), luego las capas con $k>k_0:=\log_2(x\log^2(x+1)/c_\alpha)$ no contienen ningún $n\le x$; su contribución a (15) es $\sum_{k>k_0}2^{-k-1}\lvert M(x)\rvert\le2^{-k_0}x\le c_\alpha$. Para $k\le k_0$ (son $\ll\log x$ capas) el Teorema 9 da $\le K_\alpha x^{1/2}\log^3x$ cada una. (16): sumar en $k\in A$. $\square$
+
+**Corolario 18 (ley cero-uno).** Para casi todo $\alpha$ y todo $\theta>\tfrac12$: o bien $\sum_{n\le x,\,n\in B}\mu(n)=O(x^\theta)$ para todo $B\in\mathcal B_\alpha$, o bien para ningún $B\ne\varnothing$. La primera alternativa equivale a $M(x)=O(x^\theta)$. Así, RH equivale a que un solo $B\in\mathcal B_\alpha$ no vacío (cualquiera) tenga cota $O(x^{1/2+\varepsilon})$ para todo $\varepsilon$.
+
+**Qué hace Nikodým aquí.** Nada adicional: (15) ya es la cota de norma de las medidas $\tilde\nu_x(B)=x^{-\theta}(\sum_{n\le x,n\in B}\mu(n)-d(B)M(x))$ sobre $\mathcal B_\alpha$, obtenida directamente porque la constante del Teorema 9 no depende del intervalo. Y para las medidas con $M$ dentro, la ley cero-uno no deja ningún conjunto con cota incondicional desde el que propagar.
+
+**Lo que haría falta para que (N) trabaje sobre $M$.** Un conjunto de Nikodým $Q\subset\mathcal B$ (su envoltura lineal densa y tonelada en $\ell_0^\infty(\mathcal B)$; basta codimensión numerable y densidad) que no contenga a $\mathbb N$ en su envoltura lineal y con cota incondicional en cada elemento. En $\mathcal B_\alpha$ no existe por el Corolario 18. En el espacio de funciones, el hiperplano $\{\int f=0\}$ tiene la cota incondicional, pero es cerrado en la norma del supremo (núcleo de la densidad), luego no es denso. Abierto: un álgebra donde la densidad natural no sea una medida acotada sobre ella.
