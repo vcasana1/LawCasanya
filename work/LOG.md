@@ -699,3 +699,12 @@ Files: `work/valdivia/mobius_nikodym/Mobius_algebra_Nikodym_tonelados_v3.md`, `_
 * v4 §10: progressions x arcs: sum = |I| M(x;q,a) + O(x^{1/2} log^3 x); exponents depend only on arc lengths (rational part carries everything); Beatty: sum_{m<=y} mu(floor(m alpha)) = M(alpha y)/alpha + O(y^{1/2} log^3 y) for a.e. alpha; RH-equivalent forms.
 * Reviewed two ChatGPT texts pasted by the author (sieved U00865 / Lambda_Z identity): identities correct; both "reductions" are equivalent to their conclusion (hypothesis on Z-selectors <=> E_sigma finite; (22) <=> mass statement). Reusable: (37) M from F, the V_D mean-square bound, identity (19) with the B_Z table.
 Open: explicit alpha; literature check for the a.e. Beatty statement.
+
+## 2026-12-30 13:30 UTC — [claude] — Möbius/Nikodým note v5, v6 (pending items closed, independent review)
+
+Files: `work/valdivia/mobius_nikodym/Mobius_algebra_Nikodym_tonelados_v5.md`, `_v6.md` (v6 = v5 + referee corrections, listed in its §12).
+* Literature: the a.e.-alpha Beatty statement for arbitrary f is in arXiv:1907.06050 (abstract only read); so the fixed-arc bound and the Beatty corollary are not new. Uniformity over arcs, BV, boundary scale, shells/zero-one, progressions x arcs are not stated there.
+* Explicit alpha: for badly approximable alpha, sum_{n<=x, {n alpha} in I} mu(n) = |I| M(x) + O(x^{5/6+eps}), unconditional (uses arXiv:2312.17435 Thm 1.4).
+* The Nikodým threshold in the Jordan algebra has a direct two-line proof without Möbius and holds for every boundary-rate class (Theorem 24).
+* Independent referee: no listed proof broken; fixed one false remark ((14) <=> RH with dyadic blocks: only RH => (14)), Cor. 22(b), Cor. 20, Cor. 11, hypotheses of Thm 15.
+Open: optimality of (1+kappa)/2 (heuristic max(1/2,kappa)); no bound on M comes out of the zero-one law.
