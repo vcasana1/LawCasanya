@@ -10,7 +10,8 @@ The question is not settled in ZFC.
 | `nikodym_strong_v4.{tex,txt,pdf}` | Paper, version 4 |
 | `nikodym_strong_v5.{tex,txt,pdf}` | Paper, version 5 (latest) |
 | `Casana-Giner_Valdivia_Nikodym_v3.{tex,txt,pdf}` | Paper: (N), (sN) and (wN) coincide for ideals of σ-complete algebras; Fubini criterion; answer to Question 8.3 of Sobota–Żuchowski; filters at higher Borel levels |
-| `Casana-Giner_Valdivia_Nikodym-fuentes-verificadas.md` | Checked sources of that paper (in Spanish) |
+| `Casana-Giner_Valdivia_Nikodym-fuentes-verificadas.md` | Checked sources of that paper and of `Valdivia_Nikodym` (in Spanish) |
+| `Valdivia_Nikodym/` | Paper "Valdivia's question and webs of Nikodým sets", versions 3, 4 and 5 (latest: `Valdivia_Nikodym_v5`), checker reports and the programs that produced v4 and v5 |
 | `Valdivia.pdf` | Note: the problem and the cofinality of the null ideal (in Spanish) |
 | `Valdivia_rejillas.pdf` | Note: measures on finite grids (in Spanish) |
 | `valdivia_status_v1.{tex,txt,pdf}` | Status report |

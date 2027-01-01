@@ -708,3 +708,14 @@ Files: `work/valdivia/mobius_nikodym/Mobius_algebra_Nikodym_tonelados_v5.md`, `_
 * The Nikodým threshold in the Jordan algebra has a direct two-line proof without Möbius and holds for every boundary-rate class (Theorem 24).
 * Independent referee: no listed proof broken; fixed one false remark ((14) <=> RH with dyadic blocks: only RH => (14)), Cor. 22(b), Cor. 20, Cor. 11, hypotheses of Thm 15.
 Open: optimality of (1+kappa)/2 (heuristic max(1/2,kappa)); no bound on M comes out of the zero-one law.
+
+## 2027-01-01 22:25 UTC — [claude] — Valdivia_Nikodym v3, v4, v5 (revision of the 51-page paper "Valdivia's question and webs of Nikodým sets")
+
+Files: `work/valdivia/Valdivia_Nikodym/` (`Valdivia_Nikodym_v3`, `_v4`, `_v5` as .tex/.txt/.pdf, `CorrectVCG_report_v4.txt`, `_v5.txt`, `build/`, `README.md`); `work/valdivia/Casana-Giner_Valdivia_Nikodym-fuentes-verificadas.md` (extended).
+* Input: `Valdivia_Nikodym_v2`, uploaded by the author in the chat (not in the repository). Pushed on his order ("sube git").
+* v3 = v2 + "In 2013" + the proposition on the exceptional set of the CH algebra (L_sN = L_wN = S; Proposition 13.5 in v5).
+* v4: corrections of the review; one list of symbols as Section 2 (after the Introduction), "Conclusions" and the bibliography last, no Annex (the paper has no code or outputs); the symbols of the list have one meaning in the whole paper (about 350 blocks changed, almost all by a renamed letter); Lemma 5.1 (homomorphic images), Lemma 13.1 for subalgebras of arbitrary products, new Lemma 13.2 (disjoint humps), Propositions 21.3 and 22.3 as explicit equivalences; preamble with `pdfcomment` and all tooltips regenerated.
+* v5: ten remaining letter collisions removed (listed in the README of the folder); "Frolík". 52 pages, pdflatex four passes without errors; CorrectVCG checker: 0 ERROR, 50 WARN.
+* Review status: the 17 "if and only if / equivalent" claims flagged by the checker were checked by hand, both directions (Lemma 4.4, Theorems 5.2, 6.4, 10.2, 17.1(a), Propositions 7.1, 18.1, Lemma 9.1, and the classical barrelledness characterization in Corollary 13.4 and Proposition 15.1). Not re-derived in depth: Theorem 20.1, the fusion lemmas of Section 19, Sections 21–22.
+* Sources read for v5 in the arXiv text: Hrušák et al. 2607.25095v2 (Theorem 3.5), Kąkol–López-Pellicer–Śliwa 2601.19873v1 (Theorems 3 and 9), Głodkowski–Widz 2401.13145v4 (Definition 3.1), Mejía 1305.4740v4 (Theorem 2.1). Not read: López-Alfonso 2016 (Theorem 1), López-Alfonso–López-Pellicer 2020 (Theorem 3, Corollary 4); Bartoszyński–Judah Theorem 2.3.9 only through Mejía's citation.
+Open: Valdivia's question in ZFC; the in-depth check of the proofs listed above.
